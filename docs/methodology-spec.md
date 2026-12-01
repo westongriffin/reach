@@ -1,13 +1,13 @@
-# Toward Compatibility Methodology Spec
+# Reach Compatibility Methodology Spec
 
 Version 1.0 (draft for pilot). Author: Eve, relationship science. Date: 2026-11-30.
 
-This document defines what Toward's compatibility questionnaire measures, the exact questions, the exact scoring, what users see, and how we will check whether any of it works. Sections 1 to 3 and 8 to 9 are for the founder. Sections 4, 6 and 7 are for engineering and the test agent: they are exact, and the code in `scoring.js` must match them.
+This document defines what Reach's compatibility questionnaire measures, the exact questions, the exact scoring, what users see, and how we will check whether any of it works. Sections 1 to 3 and 8 to 9 are for the founder. Sections 4, 6 and 7 are for engineering and the test agent: they are exact, and the code in `scoring.js` must match them.
 
 Evidence grades used throughout:
 - **Strong**: replicated or meta-analytic.
 - **Moderate**: a few good studies, usually with established couples.
-- **Speculative**: theory, or Toward's own extrapolation.
+- **Speculative**: theory, or Reach's own extrapolation.
 
 ---
 
@@ -26,10 +26,10 @@ Be clear-eyed here, because the research is.
 
 - **It does not predict attraction or chemistry.** In a speed-dating study using more than 100 self-report measures collected before people met, machine-learning models could not predict which specific pairs would desire each other (Joel, Eastwick and Finkel, 2017). *Strong.*
 - **It does not predict whether a relationship will last.** In 43 longitudinal datasets (11,196 couples), relationship-specific perceptions (commitment, appreciation, conflict) were the best predictors of relationship quality, and these only exist once a relationship does. Individual traits measured beforehand, such as negative affect and attachment anxiety and avoidance, predicted less, and *change* in quality over time was largely unpredictable (Joel et al., 2020). *Strong.*
-- **Most of what a pre-meeting questionnaire captures is about each person, not the pair.** Traits like neuroticism predict a person's own satisfaction, with small effects (Malouff et al., 2010). That is why Toward scores skills at the pair level but is honest that this mostly reflects "two people who each bring good habits," not unique chemistry.
+- **Most of what a pre-meeting questionnaire captures is about each person, not the pair.** Traits like neuroticism predict a person's own satisfaction, with small effects (Malouff et al., 2010). That is why Reach scores skills at the pair level but is honest that this mostly reflects "two people who each bring good habits," not unique chemistry.
 - **Actual similarity matters less once people know each other.** In a meta-analysis of 313 studies, actual similarity predicted attraction in no-interaction and short-interaction studies but not in existing relationships, where perceived similarity still did (Montoya, Horton and Kirchner, 2008). *Strong.* So our similarity constructs are a weak signal and are weighted accordingly.
-- **No matching algorithm has been shown to work.** A major review of online dating found little evidence that matching algorithms can predict whether people are good matches. After reviewing the evidence, it concluded that dating sites' claims to have special matching formulas are unsubstantiated and likely false (Finkel et al., 2012, as summarized by its publisher, the Association for Psychological Science, 2012a, 2012b). The lead author put it more strongly in the publisher's press release: "To date, there is no compelling evidence that any online dating matching algorithm actually works" (Eli Finkel, quoted in Association for Psychological Science, 2012b). That is an interview quote, not the paper's wording. *Strong.* Toward should not claim otherwise until our own validation plan (Section 8) says so.
-- **Gottman's own predictions came from watching established couples, not from strangers' questionnaires.** The famous accuracy figures (for example 83% for divorce versus stability in 130 newlyweds; Gottman, Coan, Carrère and Swanson, 1998) came from coded lab interactions, and similar divorce-prediction equations lose much of their accuracy when tested on new samples (Heyman and Slep, 2001). Toward is extrapolating Gottman's observed-behavior findings to self-reported tendencies in single people. That extrapolation is **speculative** and is the main thing our validation plan has to test.
+- **No matching algorithm has been shown to work.** A major review of online dating found little evidence that matching algorithms can predict whether people are good matches. After reviewing the evidence, it concluded that dating sites' claims to have special matching formulas are unsubstantiated and likely false (Finkel et al., 2012, as summarized by its publisher, the Association for Psychological Science, 2012a, 2012b). The lead author put it more strongly in the publisher's press release: "To date, there is no compelling evidence that any online dating matching algorithm actually works" (Eli Finkel, quoted in Association for Psychological Science, 2012b). That is an interview quote, not the paper's wording. *Strong.* Reach should not claim otherwise until our own validation plan (Section 8) says so.
+- **Gottman's own predictions came from watching established couples, not from strangers' questionnaires.** The famous accuracy figures (for example 83% for divorce versus stability in 130 newlyweds; Gottman, Coan, Carrère and Swanson, 1998) came from coded lab interactions, and similar divorce-prediction equations lose much of their accuracy when tested on new samples (Heyman and Slep, 2001). Reach is extrapolating Gottman's observed-behavior findings to self-reported tendencies in single people. That extrapolation is **speculative** and is the main thing our validation plan has to test.
 
 ### 1.3 Exact wording users may see
 
@@ -37,11 +37,11 @@ Approved copy (use verbatim or get Eve's review for changes):
 
 - Meter caption: **"How your answers fit together."**
 - Explainer (one line): **"Built on research about how couples handle disagreement and stay connected. It's a conversation starter, not a prediction."**
-- Longer explainer (About page): **"Toward's questions draw on decades of relationship research, especially the work of John and Julie Gottman on conflict, repair and connection. Your match meter shows how your answers line up. It can't measure chemistry, and no questionnaire can tell you whether a relationship will work. Use it as a way into a good first conversation."**
+- Longer explainer (About page): **"Reach's questions draw on decades of relationship research, especially the work of John and Julie Gottman on conflict, repair and connection. Your match meter shows how your answers line up. It can't measure chemistry, and no questionnaire can tell you whether a relationship will work. Use it as a way into a good first conversation."**
 - Quiz intro: **"There are no right answers. Answer for how you actually are, not how you'd like to be. If you haven't been in a relationship, answer for your closest relationships, or for how you honestly expect you'd act."**
 - Quiz intro, item count and time: the quiz intro screen may also show **"30 questions, about 5 to 7 minutes."** above the approved explainer. This line is factual, not a claim, and needs no review, but it must match Section 3.1. If the number of items or the time estimate changes, update this line too.
 
-Toward must never say (see also Section 9):
+Reach must never say (see also Section 9):
 - any percentage or number ("87% compatible")
 - "predicts," "guarantees," "scientifically proven," "soulmate," "the one"
 - anything implying endorsement by, affiliation with, or certification from the Gottman Institute or the Gottmans
@@ -118,9 +118,9 @@ Weights sum to 1.00. Weight rationale (a **hypothesis to test**, not an evidence
 
 **Gottman anchor.** Accepting influence. In the newlywed study, husbands who accepted influence from their wives were more likely to be in stable, happy marriages (Gottman, Coan, Carrère and Swanson, 1998).
 
-**Complicating.** Single sample, heterosexual newlyweds, finding specific to husbands. Toward applies it to all users regardless of gender, which is an extrapolation.
+**Complicating.** Single sample, heterosexual newlyweds, finding specific to husbands. Reach applies it to all users regardless of gender, which is an extrapolation.
 
-**Grade.** Moderate (one well-known study) for its original population. Speculative for Toward's use.
+**Grade.** Moderate (one well-known study) for its original population. Speculative for Reach's use.
 
 ### 2.6 `steadiness`: Steadiness (skill)
 
@@ -140,7 +140,7 @@ Weights sum to 1.00. Weight rationale (a **hypothesis to test**, not an evidence
 
 **Gottman anchor.** Meta-emotion philosophy (emotion coaching versus emotion dismissing), developed in research on parents and children (Gottman, Katz and Hooven, 1996). Gottman later applied the idea to couples, arguing that partners with clashing meta-emotion philosophies struggle.
 
-**Complicating.** The core research is on parenting. Evidence for meta-emotion matching between romantic partners is thin; Toward is extrapolating.
+**Complicating.** The core research is on parenting. Evidence for meta-emotion matching between romantic partners is thin; Reach is extrapolating.
 
 **Grade.** Speculative. Hence the lowest weight (0.05).
 
@@ -175,6 +175,7 @@ Weights sum to 1.00. Weight rationale (a **hypothesis to test**, not an evidence
 - **Scenario items** have 4 options valued 0 to 3. Options are displayed **in the order listed below** (deliberately not ranked). Do not shuffle at runtime in v1, so the display is reproducible.
 - **Reverse-scored items** (`reverse: true`) are rating items where agreeing means *less* of the construct. Scoring handles this (rule S2); option values stay 0 to 4.
 - One question per screen. Users may go back and change answers.
+- **All 30 items are mandatory** (founder decision, 2026-11-30). A user cannot skip a question or start swiping until every item is answered. The missing-answer rules in Section 4 stay in place as a safety net, for example if items are added later and existing users haven't answered them yet.
 
 ### 3.2 Guarding against picking the answer that sounds best
 
@@ -779,7 +780,7 @@ Input: A = MID except sd1 = 0. B = MID except sd1 = 4.
 
 ## 8. Validation plan
 
-Nothing in this spec is validated for Toward's use yet. This plan is how we find out.
+Nothing in this spec is validated for Reach's use yet. This plan is how we find out.
 
 ### 8.1 Pilot psychometrics (before or alongside launch)
 
@@ -831,14 +832,14 @@ Nothing in this spec is validated for Toward's use yet. This plan is how we find
 - that the score predicts relationship success, satisfaction or divorce
 - any number, percentage or ranking of compatibility
 - that the method is "proven," "scientific matching," or validated, until Section 8 results support a specific, narrower claim
-- any affiliation with or endorsement by the Gottman Institute or the Gottmans; Toward may say its questions "draw on" their published research
+- any affiliation with or endorsement by the Gottman Institute or the Gottmans; Reach may say its questions "draw on" their published research
 - that a "Some overlap" result means a relationship won't work
 
 ---
 
 ## 10. Established instruments
 
-Toward's v1 items are Toward's own wording, so no license is needed for them. The table below covers instruments for validation now and possible adoption later. Item text from copyrighted instruments must not be copied into the app without written permission.
+Reach's v1 items are Reach's own wording, so no license is needed for them. The table below covers instruments for validation now and possible adoption later. Item text from copyrighted instruments must not be copied into the app without written permission.
 
 | Instrument | What it measures | Items | Evidence | License and commercial use | Suits strangers? | Recommendation |
 |---|---|---|---|---|---|---|

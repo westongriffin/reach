@@ -1,6 +1,6 @@
-// Toward compatibility scoring.
+// Reach compatibility scoring.
 // Implements docs/methodology-spec.md (sections 2-5). Rule ids in comments (S0-S10) refer to that spec.
-// Runs in the browser (window.TowardScoring) and in Node (require('./scoring.js')).
+// Runs in the browser (window.ReachScoring) and in Node (require('./scoring.js')).
 (function (root) {
   'use strict';
 
@@ -211,5 +211,5 @@
 
   const api = { ITEMS, CONSTRUCTS, LIKERT, BANDS, scorePair, band, categoryWord };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.TowardScoring = api;
+  else root.ReachScoring = api;
 })(typeof window !== 'undefined' ? window : globalThis);

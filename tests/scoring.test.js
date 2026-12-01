@@ -1,5 +1,5 @@
 'use strict';
-// Toward compatibility score: conformance tests against docs/methodology-spec.md.
+// Reach compatibility score: conformance tests against docs/methodology-spec.md.
 // Run from the project root:  node --test tests/
 // No dependencies. Independent of the UI.
 //

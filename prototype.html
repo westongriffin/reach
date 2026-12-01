@@ -2,87 +2,174 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Toward prototype</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230F7B6C'/%3E%3Crect x='17' y='14' width='13' height='38' rx='6.5' fill='%23fff' transform='rotate(14 23.5 33)'/%3E%3Crect x='34' y='14' width='13' height='38' rx='6.5' fill='%23E1F5EE' transform='rotate(-14 40.5 33)'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reach prototype</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Reach for someone real. A prototype of an honest dating app.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
+<!-- Opens full screen, without browser bars, when saved to an iPhone or Android home screen. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reach">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- Nunito is the brand typeface on every platform (docs/brand.md). It loads without blocking the page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'">
+<!-- Icons load without blocking the page, so a slow network never leaves a blank screen. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#EFEDE8; --surface:#FFFFFF; --sunken:#F4F2EE; --text:#161514; --muted:#6B6862; --line:rgba(0,0,0,.12);
-  --accent:#0F7B6C; --on-accent:#fff; --radius:24px; --font-head:ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;
-  --ok:#1C7C54; --ok-soft:rgba(28,124,84,.14);
+  --accent:#0F7B6C; --on-accent:#fff; --radius:24px;
+  /* Type standard (docs/brand.md): one typeface, seven sizes, three weights. */
+  --font-head:Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-body:Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-micro:11px; --fs-small:13px; --fs-body:15px; --fs-lead:17px; --fs-title:20px; --fs-headline:28px; --fs-display:40px;
+  --fw-regular:400; --fw-semi:600; --fw-bold:700;
+  --ok:#1C7C54; --ok-soft:rgba(28,124,84,.14); --danger:#B3261E;
   --accent-soft:color-mix(in srgb,var(--accent) 14%,transparent);
 }
 :root[data-theme="dark"]{
   --bg:#0E0D0D; --surface:#191817; --sunken:#232120; --text:#F3F1EC; --muted:#A29E96; --line:rgba(255,255,255,.14);
-  --ok:#6FD3A5; --ok-soft:rgba(111,211,165,.16);
+  --ok:#6FD3A5; --ok-soft:rgba(111,211,165,.16); --danger:#F2B8B5;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;gap:32px;padding:20px;flex-wrap:wrap}
-h1,h2,h3,.wordmark{font-family:var(--font-head);font-weight:600;margin:0;letter-spacing:-.01em}
-h1{font-size:28px;line-height:1.15} h2{font-size:21px} h3{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fw-regular) var(--fs-body)/1.45 var(--font-body);display:flex;align-items:center;justify-content:center;gap:32px;padding:20px;flex-wrap:wrap}
+h1,h2,h3,.wordmark{font-family:var(--font-head);font-weight:var(--fw-bold);line-height:1.2;margin:0;letter-spacing:-.01em}
+b,strong{font-weight:var(--fw-bold)}
+h1{font-size:var(--fs-headline)} h2{font-size:var(--fs-title)} h3{font-size:var(--fs-lead)}
 .wordmark{text-transform:lowercase}
-h1.wordmark{font-size:40px}
+h1.wordmark{font-size:var(--fs-display)}
 p{margin:0}
-.muted{color:var(--muted)} .small{font-size:13px}
+.muted{color:var(--muted)} .small{font-size:var(--fs-small)}
 .phone{width:384px;height:min(800px,calc(100vh - 40px));background:var(--surface);border:1px solid var(--line);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-#screen{flex:1;overflow-y:auto;padding:22px 18px 18px;display:flex;flex-direction:column;gap:14px}
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px 9px;border-bottom:1px solid var(--line);min-height:54px}
+/* Page headers are lowercase to mirror the logo. Names of people and places keep their capital. */
+#topbar .tb-title,.hero h1{text-transform:lowercase}
+.tb-title .proper,.hero h1 .proper{text-transform:none}
+#topbar .tb-title{font:var(--fw-bold) var(--fs-title)/1.2 var(--font-head);letter-spacing:-.01em}
+#topbar .btn.sm.icon{padding:7px 10px}
+#topbar .wordmark{font-size:var(--fs-title)}
+#screen{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
 .tabbar{display:flex;border-top:1px solid var(--line);background:var(--surface)}
-.tabbar button{flex:1;background:none;border:0;color:var(--muted);padding:10px 0 12px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative}
+.tabbar button{flex:1;min-width:0;background:none;border:0;color:var(--muted);padding:10px 0 12px;font-size:var(--fs-micro);font-weight:var(--fw-semi);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative}
 .tabbar button i{font-size:22px}
 .tabbar button.on{color:var(--accent)}
-.dot{position:absolute;top:6px;left:calc(50% + 6px);background:var(--accent);color:var(--on-accent);font-size:10px;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.dot{position:absolute;top:6px;left:calc(50% + 6px);background:var(--accent);color:var(--on-accent);font-size:var(--fs-micro);font-weight:var(--fw-bold);min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 button{font:inherit;color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:var(--radius);padding:11px 16px;cursor:pointer;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:var(--radius);padding:11px 16px;cursor:pointer;font-weight:var(--fw-semi)}
 .btn:hover{background:var(--sunken)}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .btn.primary:hover{filter:brightness(1.07)}
 .btn.block{width:100%}
-.btn.sm{padding:6px 12px;font-size:13px}
+.btn.sm{padding:6px 12px;font-size:var(--fs-small)}
 .btn.icon{padding:11px 14px}
-.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px;font-size:13px}
-input[type=text]{width:100%;font:inherit;color:inherit;background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;outline:none}
-input[type=text]:focus{border-color:var(--accent)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px;font-size:var(--fs-small)}
+input[type=text],input[type=date],textarea{width:100%;resize:none;font:inherit;color:inherit;background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;outline:none}
+input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--accent)}
 .card{border:1px solid var(--line);border-radius:var(--radius);padding:14px}
 .step{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .step:first-of-type{border-top:0}
 .step>i{font-size:24px;color:var(--accent)} .step.done>i{color:var(--ok)}
 .step .grow,.grow{flex:1;min-width:0}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--sunken);color:var(--muted);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-small);padding:3px 10px;border-radius:999px;background:var(--sunken);color:var(--muted);white-space:nowrap}
 .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.acc{background:var(--accent-soft);color:var(--accent)}
 .track{height:8px;border-radius:4px;background:var(--sunken);overflow:hidden}
 .track>i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .5s ease}
-.bars{display:grid;grid-template-columns:118px 1fr;gap:8px 10px;align-items:center;font-size:13px}
+.bars{display:grid;grid-template-columns:118px 1fr;gap:8px 10px;align-items:center;font-size:var(--fs-small)}
 .meter{--k:9px;position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,var(--line)),var(--accent))}
 .meter s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--surface);opacity:.7}
 .meter b{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--text);transform:translate(-50%,-50%)}
-.cats{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:13px;align-items:baseline}
-.cats .w{font-weight:600;text-align:right}
-.cats .talk{grid-column:1/-1;color:var(--muted);font-size:12px;margin:-4px 0 2px}
-.meter-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
-.photo{height:230px;border-radius:var(--radius);position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font:600 54px var(--font-head);flex:none;overflow:hidden}
-.photo .tl{position:absolute;top:10px;left:10px} .photo .bl{position:absolute;bottom:10px;left:10px}
-.photo .pill{background:rgba(0,0,0,.55);color:#fff;font-family:system-ui,sans-serif;font-weight:400;border:0;cursor:default}
-.photo button.pill{cursor:pointer;padding:6px 12px;font-size:13px}
+.cats{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:var(--fs-small);align-items:baseline}
+.cats .w{font-weight:var(--fw-semi);text-align:right}
+.cats .talk{grid-column:1/-1;color:var(--muted);font-size:var(--fs-small);margin:-4px 0 2px}
+.photo.big{height:500px;align-items:flex-start;padding-top:120px}
+.acts{display:flex;align-items:center;gap:12px;width:100%}
+.photo .acts{margin-top:4px}
+/* A light outline keeps on-photo controls visible on very dark pictures. */
+.photo .acts .rb{width:50px;height:50px;background:rgba(0,0,0,.5);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.photo .pill{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.photo .acts .rb.big{width:auto;background:#fff;color:#085041}
+.photo.big .tl,.photo.big .tr{top:22px}
+.photo .over{position:absolute;left:0;right:0;bottom:0;padding:56px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.74));text-align:left;font:var(--fw-regular) var(--fs-body)/1.4 var(--font-body);display:flex;flex-direction:column;gap:8px}
+.photo .nm{font:var(--fw-bold) var(--fs-headline)/1.1 var(--font-head);letter-spacing:-.01em}
+.segs{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.45)} .segs i.on{background:#fff}
+.actions{position:sticky;bottom:0;margin:0 -18px -18px;padding:10px 18px 14px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:14px;z-index:2}
+.rb{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;color:var(--muted);flex:none}
+.rb.big{width:auto;flex:1;height:56px;border-radius:999px;gap:10px;background:var(--accent);color:var(--on-accent);border-color:transparent;font-size:var(--fs-lead);font-weight:var(--fw-bold)}
+.rb.big:hover{filter:brightness(1.07)}
+.pick{width:100%;text-align:left;background:transparent;cursor:pointer;font:inherit;color:inherit}
+.pick.sel{border-color:var(--accent);background:var(--accent-soft)}
+.seg{display:flex;gap:6px}
+.hero{margin:-14px -18px -18px;padding:36px 24px 28px;background:var(--accent);color:var(--on-accent);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.hero .quote{background:color-mix(in srgb,var(--on-accent) 14%,transparent);border-radius:var(--radius);padding:12px 14px;text-align:left;width:100%}
+.hero .btn{background:var(--on-accent);color:var(--accent);border-color:transparent;font-weight:var(--fw-bold)}
+.hero .link{color:var(--on-accent)}
+.hero.short{flex:none;margin-bottom:0;padding:34px 24px 30px;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.steps>div{background:var(--sunken);border-radius:var(--radius);padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.steps i{font-size:28px;color:var(--accent)}
+.steps b{font-size:var(--fs-body)}
+.quote-line{font:var(--fw-bold) var(--fs-title)/1.3 var(--font-head);border-left:4px solid var(--accent);padding:4px 0 4px 14px;letter-spacing:-.01em}
+.promise{display:grid;grid-template-columns:40px 1fr;gap:2px 8px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.promise .num{font:var(--fw-bold) var(--fs-headline)/1 var(--font-head);color:var(--accent)}
+.promise b{font-size:var(--fs-lead)}
+.promise span{grid-column:2;color:var(--muted);font-size:var(--fs-body)}
+.wont{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-body);padding:6px 0}
+.wont i{color:var(--muted);font-size:18px;margin-top:2px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label{font-size:var(--fs-small);font-weight:var(--fw-semi)}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:var(--fs-small);text-align:left}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{overflow:hidden;aspect-ratio:3/4;border-radius:calc(var(--radius) * .6);position:relative;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font:var(--fw-bold) var(--fs-headline) var(--font-head)}
+.tile.add{background:var(--sunken);border:1px dashed var(--line);color:var(--muted);cursor:pointer;font:inherit}
+.tile button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tile .pill{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.55);color:#fff;font:var(--fw-semi) var(--fs-micro) var(--font-body)}
+.err{color:var(--danger);font-size:var(--fs-small)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+/* 16px stops iPhone Safari zooming the page when a field is focused. */
+input[type=text],input[type=date],textarea{font-size:16px}
+/* Screens scroll instead of squeezing their contents, and multi-line boxes keep a box shape. */
+#screen>*{flex-shrink:0}
+textarea{border-radius:min(var(--radius),18px);min-height:92px}
+.prompt .a{font-size:var(--fs-lead);margin-top:4px;line-height:1.35}
+.about{background:var(--accent-soft);border-radius:var(--radius);padding:16px 18px}
+.about .small{color:var(--accent);font-weight:var(--fw-semi)}
+.about .a{font:var(--fw-bold) var(--fs-title)/1.3 var(--font-head);letter-spacing:-.01em;margin-top:6px}
+.meter-ends{display:flex;justify-content:space-between;font-size:var(--fs-micro);color:var(--muted);margin-top:8px}
+.photo{height:320px;border-radius:var(--radius);position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font:var(--fw-bold) var(--fs-display) var(--font-head);flex:none;overflow:hidden}
+.photo img,.av img,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .tl{position:absolute;top:10px;left:10px} .photo .tr{position:absolute;top:10px;right:10px} .photo .bl{position:absolute;bottom:10px;left:10px}
+.photo .pill{background:rgba(0,0,0,.55);color:#fff;font-family:var(--font-body);font-weight:var(--fw-semi);border:0;cursor:default}
+.photo button.pill{cursor:pointer;padding:6px 12px;font-size:var(--fs-small)}
 .photo .play{position:absolute;left:0;bottom:0;height:4px;background:#fff;width:0}
 .photo.playing .play{width:100%;transition:width 4s linear}
 .row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
-.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.av{position:relative;overflow:hidden;width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:var(--fw-bold);flex:none}
 .between{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hstack{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .opt{width:100%;text-align:left;justify-content:flex-start}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
-.note{background:var(--sunken);border-radius:var(--radius);padding:12px 14px;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+.note{background:var(--sunken);border-radius:var(--radius);padding:12px 14px;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:var(--fs-small)}
 .note i{font-size:20px}
 .viewfinder{height:300px;border-radius:var(--radius);background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
 .viewfinder i{font-size:40px;opacity:.7}
-.rec{position:absolute;top:12px;left:12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.rec{position:absolute;top:12px;left:12px;font-size:var(--fs-small);display:flex;align-items:center;gap:6px}
 .rec:before{content:"";width:10px;height:10px;border-radius:50%;background:#E24B4A}
 .bubble{max-width:78%;padding:9px 13px;border-radius:18px;background:var(--sunken);align-self:flex-start}
 .bubble.me{background:var(--accent);color:var(--on-accent);align-self:flex-end}
 .thread{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;min-height:120px}
-.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:8px 16px;border-radius:999px;font-size:var(--fs-small);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
 .center{text-align:center;align-items:center;justify-content:center;flex:1;display:flex;flex-direction:column;gap:14px}
 .spacer{flex:1}
@@ -90,20 +177,23 @@ input[type=text]:focus{border-color:var(--accent)}
 .switch:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
 .switch.on{background:var(--accent)} .switch.on:after{left:21px}
 .panel{width:260px;display:flex;flex-direction:column;gap:14px}
-.panel label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.panel label{font-size:var(--fs-small);color:var(--muted);display:block;margin-bottom:6px}
 .swatch{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer}
 .swatch.on{border-color:var(--text)}
 .swatch b{width:22px;height:22px;border-radius:50%;flex:none}
 @media (max-width:480px){
-  body{padding:0;gap:0}
-  .phone{width:100%;height:100dvh;border:0;border-radius:0}
-  .panel{width:100%;padding:20px}
+  body{padding:0;gap:0;overscroll-behavior-y:none}
+  /* 100vh first for older Android browsers; safe-area padding keeps content clear of notches and gesture bars. */
+  .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .panel{display:none}
+  body{background:var(--surface)}
 }
 </style>
 </head>
 <body>
 
 <div class="phone">
+  <header id="topbar"></header>
   <div id="screen"></div>
   <nav class="tabbar" id="tabbar"></nav>
   <div class="toast" id="toast"></div>
@@ -126,10 +216,11 @@ input[type=text]:focus{border-color:var(--accent)}
   <button class="link" data-act="reset" style="text-align:left">Reset prototype</button>
 </aside>
 
-<script src="scoring.js"></script>
+<script src="scoring.js?v=2"></script>
 <script>
 const PRICE = '$4.99';
-const {ITEMS, CONSTRUCTS, BANDS, scorePair, band, categoryWord} = window.TowardScoring;
+const MIN_REACH = 10; // a reach must carry at least this many characters (founder decision, 2026-12-01)
+const {ITEMS, CONSTRUCTS, BANDS, scorePair, band, categoryWord} = window.ReachScoring;
 // Draft first-date prompts for "Worth talking about" (spec 5.2). Copy needs Eve's review.
 const TALK = {
   conflict_style:'Ask: when something bugs you, do you like to talk it out right away or let it cool first?',
@@ -140,42 +231,139 @@ const TALK = {
   meta_emotion:'Ask: when you have a rough day, do you want to talk about it or get your mind off it?',
   shared_meaning:'Ask: what does a really good ordinary week look like for you?'
 };
-const HOME = 'Austin';
-const CITIES = ['Denver','Chicago','Nashville'];
-const SOC = {instagram:'Instagram',spotify:'Spotify',tiktok:'TikTok',linkedin:'LinkedIn'};
-const P = [
-  {id:'maya',n:'Maya',a:29,city:'Austin',d:2,hue:345,lean:0.75,soc:['instagram','spotify'],back:true,bio:'Trail runner, amateur baker, will absolutely judge your taco order.',replies:['Ha, okay, you pass the vibe check.','Saturday works. Tacos are on you though.']},
-  {id:'dev',n:'Devon',a:32,city:'Austin',d:5,hue:210,lean:0.45,soc:['instagram','linkedin'],back:false,bio:'Architect. Board games, live music, and one very spoiled dog.',replies:['Hey, good to meet you.']},
-  {id:'priya',n:'Priya',a:27,city:'Austin',d:3,hue:280,lean:0.8,soc:['tiktok','spotify'],back:true,bio:'Nurse on nights. If we match, expect memes at 3am.',replies:['Finally someone who answers the question properly.','What are you up to this weekend?']},
-  {id:'cole',n:'Cole',a:30,city:'Austin',d:8,hue:150,lean:0.15,soc:['instagram'],back:false,bio:'Climber, line cook, part-time van resident.',replies:['Hey!']},
-  {id:'ines',n:'Inés',a:31,city:'Denver',d:1,hue:25,lean:0.7,soc:['instagram','spotify'],back:true,bio:'Ski season is my whole personality from November to April.',replies:['Welcome to Denver. How long are you in town?','I know a great spot near Union Station.']},
-  {id:'theo',n:'Theo',a:28,city:'Denver',d:4,hue:190,lean:0.4,soc:['spotify'],back:false,bio:'Brewer. Bad at pool, good at trivia.',replies:['Hey there.']},
-  {id:'nora',n:'Nora',a:33,city:'Chicago',d:2,hue:320,lean:0.6,soc:['linkedin','instagram'],back:true,bio:'Lawyer by day, improv on Thursdays.',replies:['Deep dish or tavern style? Choose carefully.']},
-  {id:'ezra',n:'Ezra',a:29,city:'Chicago',d:6,hue:60,lean:0.25,soc:['tiktok'],back:false,bio:'Bike messenger turned designer.',replies:['Hi!']},
-  {id:'lena',n:'Lena',a:26,city:'Nashville',d:3,hue:10,lean:0.65,soc:['spotify','instagram'],back:true,bio:'Session singer. Yes, I will ask what you listen to.',replies:['Okay, your music taste checks out.']},
-  {id:'jordan',n:'Jordan',a:31,city:'Austin',d:4,hue:230,lean:0.75,soc:['instagram','spotify'],likes:true,msg:'Your intro video made me laugh. Tacos this week?',bio:'Product designer, weekend cyclist.',replies:['Great, I was hoping you\'d say yes.','Thursday at 7?']},
-  {id:'alex',n:'Alex',a:28,city:'Austin',d:6,hue:170,lean:0.85,soc:['linkedin'],likes:true,msg:'Your answer about Sunday dinners sold me. What\'s your favorite tradition?',bio:'Teacher. Big on Sunday farmers markets.',replies:['Good answer. Mine is honesty, every time.']},
-  {id:'sam',n:'Sam',a:33,city:'Austin',d:9,hue:95,lean:0.35,soc:['instagram','tiktok'],likes:true,msg:'',bio:'Photographer. Coffee snob, sorry in advance.',replies:['Hey, glad we matched.']}
+const GOALS = {long:'Long-term relationship', open:'Open to seeing where it goes'};
+const KIDS = {want:'Wants kids', no:"Doesn't want kids", open:'Open on kids'};
+const GENDERS = {w:'Woman', m:'Man', nb:'Nonbinary'};
+const ORIENT = ['Straight','Gay','Lesbian','Bisexual','Pansexual','Queer','Asexual','Questioning'];
+const INTO = {w:'Women', m:'Men', nb:'Nonbinary people'};
+const STYLE = {mono:'Monogamous', enm:'Open relationship', poly:'Polyamorous', unsure:'Figuring it out'};
+const PROMPTS = ['A perfect Sunday looks like','I geek out on','The way to win me over is'];
+const REASONS = ['Fake profile or bot','Inappropriate photos or video','Harassing or abusive messages','Seems under 18','Something else'];
+const PROMISES = [
+  ['Real people.','Every profile has verified photos and an intro video recorded in the app, without filters.'],
+  ['One payment, everything included.','No subscription, no premium tier, no features held back. Travel mode is included.'],
+  ['Every reach gets seen.','Everyone who reaches out to you appears under Reaching for you, which is always free to see.'],
+  ['Every reach comes with words.',`Nobody can reach out to you without writing a message of at least ${MIN_REACH} characters.`],
+  ['No numbers on people.','The match meter uses words. It will never give you or anyone else a percentage.'],
+  ['Your answers stay yours.','Other people never see your individual answers to the relationship questions. You can retake them or delete them.'],
+  ["The meter doesn't decide who you see.","Today, the match meter is shown to you and that's all. It doesn't hide or rank anyone. If that ever changes, we'll tell you first."],
+  ["We'll check our own work.","We're studying whether the questions and meter actually help people connect, and we'll report honestly on what we find."]
 ];
+const WONT = [
+  "That we'll find you a soulmate or \"the one,\" or that anyone will reach back.",
+  'That our questions or our match meter are "scientifically proven" or validated. They draw on research, and we\'re testing them now.',
+  'Any compatibility number, percentage or ranking.',
+  "That a lower match meter result means a relationship can't work. Plenty of good couples answer differently."
+];
+const HOME = 'Austin';
+const CITIES = ['Denver','Chicago','Nashville','New York','Seattle','Miami','Portland','Boston','Los Angeles','Atlanta'];
+const INTENTS = {meet:'Meet up while I\'m there', move:'Getting to know people before I move', look:'Just looking around'};
+const WHEN = {arrive:'When I arrive', week:'A week before', now:'As soon as I save'};
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays = n => { const d=new Date(TODAY); d.setDate(d.getDate()+n); return d; };
+const dfmt = v => new Date(v+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const span = t => t.from===t.to ? dfmt(t.from) : `${dfmt(t.from)} to ${dfmt(t.to)}`;
+// Demo visitors: people from other cities with a trip to your home city.
+// Demo visitors are marked on the cast below.
+const SOC = {instagram:'Instagram',spotify:'Spotify',tiktok:'TikTok',linkedin:'LinkedIn'};
+const PHOTO = n => `https://i.pravatar.cc/900?img=${n}`;
+// ----- Demo cast: 48 made-up people, generated the same way every time so saved demos keep working. -----
+const ALLG = ['w','m','nb'];
+// Orientation label that fits a gender and who they're interested in.
+function orientFor(g, into){
+  const has = x => into.includes(x);
+  if(g==='nb') return into.length===3 ? 'Pansexual' : 'Queer';
+  const own = g, other = g==='w' ? 'm' : 'w';
+  if(into.length===3) return 'Pansexual';
+  if(has(own) && has(other)) return 'Bisexual';
+  if(has('nb')) return 'Queer';
+  if(has(own)) return g==='w' ? 'Lesbian' : 'Gay';
+  return 'Straight';
+}
+const CAST = {
+  names: {
+    w: ['Maya','Priya','Inés','Nora','Lena','Sofia','Hannah','Zoe','Aaliyah','Camille','Grace','Mei','Tessa','Naomi','Elena','Ruby','Imani','Clara','Jade','Freya'],
+    m: ['Devon','Cole','Theo','Jordan','Sam','Marcus','Diego','Owen','Kai','Luca','Andre','Felix','Noah','Mateo','Ravi','Elias','Jonah','Miles','Omar','Finn'],
+    nb: ['Alex','Ezra','Rowan','Sage','Quinn','River','Avery','Emery']
+  },
+  // Placeholder stock portraits (pravatar.cc image numbers).
+  img: {
+    w: [26,16,44,36,32,5,9,19,20,21,23,24,27,28,29,30,31,34,38,40],
+    m: [13,53,12,59,58,3,8,11,14,18,33,51,54,55,56,57,60,61,64,68],
+    nb: [45,25,41,42,43,46,48,10]
+  },
+  jobs: ['Physical therapist','Architect','Nurse','Line cook','Ski instructor','Brewer','Lawyer','Designer','Session singer','Product designer','Teacher','Photographer','Software engineer','Vet tech','Florist','Journalist','Carpenter','Barista','Data analyst','Paramedic','Librarian','Chef','Yoga teacher','Electrician'],
+  bios: ['Trail runner, amateur baker, will absolutely judge your taco order.','Board games, live music, and one very spoiled dog.','Night shifts. If we connect, expect memes at 3am.','Climber and part-time van resident.','Snow season is my whole personality from November to April.','Bad at pool, good at trivia.','Improv on Thursdays, crosswords on Sundays.','Bike routes with no traffic lights, please.','Yes, I will ask what you listen to.','Weekend cyclist. Calls my mom every Sunday.','Big on farmers markets and slow dinners.','Coffee snob, sorry in advance.','I will beat you at Mario Kart and feel bad about it.','Three plants alive and counting.','Looking for someone to split the last dumpling with.','Reads the plaque at every historical marker.','Makes a great playlist and a decent omelette.','Recovering night owl. Morning hikes are growing on me.','Will plan the whole trip, including snacks.','Always up for a long walk and a longer conversation.','Karaoke enthusiast with one reliable song.','Building a tiny library on my street.','Cooks for a crowd, even when it is just two of us.','Lake days, dive bars, and bad puns.'],
+  ans: [
+    ['Farmers market, a long run, then baking something too ambitious.','Dog park, record store, cooking for friends.','Up early, on a wall by nine, tacos by two.','Trivia brunch and a nap I do not apologize for.','Riding until we find a good bakery.','Slow coffee, a thrift store, live music at night.','Long ride, big breakfast, calling my mom.','Farmers market, then a slow dinner with friends.','Pancakes, a paperback, and nowhere to be.','A hike that ends at a taco truck.','Flea market, then repotting something I should not have bought.','Sleeping in, then a museum with someone curious.'],
+    ['Mid-century buildings and complicated board games.','True crime podcasts and houseplants I cannot keep alive.','Knife sharpening. I know.','Snow forecasts. I will show you the radar.','Yeast. It is more interesting than it sounds.','Improv, crosswords, and a well-argued point.','Typefaces and quiet bike routes.','Chairs. Ask me about chairs.','Film cameras and single-origin anything.','Bird calls. I am getting better.','Old maps and where the streets got their names.','Sourdough starters, each with a name.'],
+    ['Remember the small thing I mentioned last week.','Bring snacks and ask how my day really went.','Say yes to a last-minute road trip.','Make me laugh when I am being too serious.','Send me a song and tell me why.','Be kind to the waiter and curious about everything.','Let me take your portrait.','Plan one thing and let me plan the next.','Share your fries without being asked.','Text me the thing that made you think of me.','Show up five minutes early with coffee.','Tell me what you are actually excited about.']
+  ],
+  socs: [['instagram','spotify'],['instagram','linkedin'],['tiktok','spotify'],['instagram'],['spotify'],['linkedin','instagram'],['tiktok'],['spotify','instagram','tiktok']],
+  replies: [['Ha, okay, you pass the vibe check.','Saturday works for me. You pick the place.'],['Hey, good to meet you. Good question, give me a second.','Okay, your turn. Same question.'],['Finally, someone who writes a real message.','What are you up to this weekend?'],['That made me smile. Tell me more.','I know a great spot for that.'],['Bold opener. I respect it.','Coffee first, and we see how it goes?'],['Okay, you got my attention.','So what is your answer to that?']],
+  msgs: ['Your intro video made me laugh. Tacos this week?','Coffee, a bookstore, and no plans? Same. Which bookstore?','Bad puns are my love language. Give me your worst one.','New in town? I know every good taco spot. Want the tour?','Long walks and no plans after noon sounds perfect. Sunday?','Your video won me over in ten seconds. What are you reading?','A bookstore person. What is the last book you gave someone?','You seem easy to talk to. What is your favorite walk here?'],
+  // Who each Austin person is interested in. The mix means any demo user sees a full Discover.
+  pat: {
+    w: [['m'],['m'],['w'],['w','m'],['m'],['w'],['w','m','nb'],['w','nb'],['m','nb']],
+    m: [['w'],['w'],['m'],['w','m'],['w'],['m'],['w','m','nb'],['m','nb'],['w','nb']],
+    nb: [['w','m','nb'],['w','m','nb'],['w','nb'],['m','nb']]
+  }
+};
+const P = (() => {
+  let seed = 20261201;
+  const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = a => a[Math.floor(R() * a.length)];
+  const used = {w:0, m:0, nb:0}, out = [];
+  const add = (g, city, into, extra) => {
+    const i = used[g]++, k = out.length, c = CAST;
+    out.push(Object.assign({
+      id: g + i, n: c.names[g][i], a: 24 + Math.floor(R() * 15), g, img: c.img[g][i], city, d: 1 + Math.floor(R() * 18),
+      hue: Math.floor(R() * 360), lean: 0.2 + R() * 0.7, into, orient: orientFor(g, into),
+      style: R() < 0.75 ? 'mono' : pick(['enm','poly','unsure']), goal: R() < 0.6 ? 'long' : 'open', kids: pick(['want','no','open']),
+      job: c.jobs[k % c.jobs.length], bio: c.bios[k % c.bios.length],
+      pr: [[PROMPTS[k % 3], c.ans[k % 3][Math.floor(k / 3) % 12]], [PROMPTS[(k + 1) % 3], c.ans[(k + 1) % 3][(Math.floor(k / 3) + 5) % 12]]],
+      soc: c.socs[k % c.socs.length], back: k % 3 !== 1, replies: c.replies[k % c.replies.length]
+    }, extra || {}));
+  };
+  // Home city: 22 people in Discover.
+  for(let i = 0; i < 9; i++){ add('w','Austin',CAST.pat.w[i]); add('m','Austin',CAST.pat.m[i]); if(i < 4) add('nb','Austin',CAST.pat.nb[i]); }
+  // 8 people who have already reached out to you.
+  ['w','m','nb','w','m','w','m','nb'].forEach((g, j) => add(g, 'Austin', ALLG, {likes:true, msg:CAST.msgs[j], lean:0.35 + 0.07 * j}));
+  // Four travel cities.
+  ['Denver','Chicago','Nashville','New York'].forEach((city, j) => {
+    add('w', city, ['m']); add('m', city, ['w']);
+    add('w', city, ALLG, j === 2 ? {visit:{city:'Austin', from:iso(addDays(2)), to:iso(addDays(6))}} : null);
+    add('m', city, ALLG, j === 1 ? {visit:{city:'Austin', from:iso(addDays(9)), to:iso(addDays(12))}} : null);
+    if(j < 2) add('nb', city, ALLG);
+  });
+  return out;
+})();
+// Sample profiles for the demo user, by gender.
+const PERSONA = {
+  w: {name:'Jamie', age:'30', img:47, job:'Designer'},
+  m: {name:'Chris', age:'32', img:52, job:'Teacher'},
+  nb: {name:'Riley', age:'29', img:49, job:'Illustrator'}
+};
 const BRANDS = {
   warm:{label:'Warm',desc:'Serif, coral, soft corners',l:'#C8502A',d:'#F08A66',head:'Georgia,"Times New Roman",serif',r:16},
   bold:{label:'Bold',desc:'Heavy sans, violet, tight corners',l:'#6B2FD9',d:'#A98BFF',head:'"Arial Black","Helvetica Neue",Arial,sans-serif',r:8},
-  calm:{label:'Calm',desc:'Rounded sans, teal, pill shapes',l:'#0F7B6C',d:'#5DCAA5',head:'ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif',r:24},
+  calm:{label:'Calm',desc:'Nunito, teal, pill shapes (the brand standard)',l:'#0F7B6C',d:'#5DCAA5',head:'Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',body:'Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',r:24},
   mono:{label:'Minimal',desc:'System sans, ink, square',l:'#141414',d:'#F2F2F2',head:'system-ui,-apple-system,sans-serif',r:4}
 };
 
-const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver'},soc:{instagram:true,spotify:false,tiktok:false},brand:'calm',name:'Toward',theme:null});
+const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver',sel:'',trips:[],when:'arrive',showDates:true,homeVisible:false,intent:'',visitors:true},soc:{instagram:true,spotify:false,tiktok:false},me:{name:'',age:'',g:'',gdesc:'',orient:'',into:[],style:'',job:'',bio:'',photos:[],prompts:{},goal:'',kids:'',done:false},prefs:{style:'any',ageMin:21,ageMax:40,dist:25,goal:'any',kids:'any'},blocked:[],reports:[],rr:'',dg:'',di:[],sent:[],rc:0,lt:'in',paused:false,notif:{likes:true,msgs:true},brand:'calm',name:'Reach',theme:null});
 let S = fresh();
-try{ const saved = JSON.parse(localStorage.getItem('proto4')||'null'); if(saved) S = Object.assign(fresh(),saved); }catch(e){}
+try{ const saved = JSON.parse(localStorage.getItem('proto10')||'null'); if(saved) S = Object.assign(fresh(),saved); }catch(e){}
 if(!S.theme) S.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-const save = () => { try{ localStorage.setItem('proto4',JSON.stringify(S)); }catch(e){} };
+const save = () => { try{ localStorage.setItem('proto10',JSON.stringify(S)); }catch(e){} };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId = id => P.find(p=>p.id===id);
 const quizDone = () => ITEMS.every(it=>S.answers[it.id]!=null);
 const answered = () => ITEMS.filter(it=>S.answers[it.id]!=null).length;
-const setupDone = () => S.paid && S.verified && S.video && quizDone();
+const setupDone = () => S.paid && S.me.done && S.verified && S.video && quizDone();
 const here = () => S.travel.on ? S.travel.city : HOME;
 const color = p => `hsl(${p.hue} 45% 48%)`;
 
@@ -199,11 +387,41 @@ function meter(b){
   if(i<0) return `<div class="meter" role="img" aria-label="${esc(b.label)}"></div><p class="small muted" style="margin-top:8px">${esc(b.label)}</p>`;
   return `<div class="meter" role="img" aria-label="${esc(b.label)}">${BANDS.slice(1).map((_,k)=>`<s style="left:${(k+1)*20}%"></s>`).join('')}<b style="left:${(i+0.5)*100/BANDS.length}%"></b></div>`;
 }
-const deck = () => P.filter(p=>!p.likes && p.city===here() && !S.seen.includes(p.id));
-const likesYou = () => P.filter(p=>p.likes && !S.matches[p.id] && !S.seen.includes(p.id));
+// Preferences are the user's own dealbreakers. They never use the match meter (mission: the meter doesn't decide who you see).
+const fits = p => { const f=S.prefs; return S.me.into.includes(p.g) && (f.style==='any'||p.style===f.style) && p.a>=f.ageMin && p.a<=f.ageMax && (S.travel.on||visiting(p)||p.d<=f.dist) && (f.goal==='any'||p.goal===f.goal) && (f.kids==='any'||p.kids===f.kids); };
+// You're only shown to people who are interested in your gender, and they're only shown to you.
+const mutual = p => p.into.includes(S.me.g);
+// Old saved demos can point at people who no longer exist.
+const known = id => P.some(p=>p.id===id);
+const visiting = p => !!p.visit && p.visit.city===here() && p.city!==here();
+const tripState = t => { const a=new Date(t.from+'T00:00'), b=new Date(t.to+'T00:00'); return b<TODAY ? 'past' : a<=TODAY ? 'now' : 'next'; };
+const peopleIn = c => P.filter(p=>!p.likes && p.city===c && mutual(p) && !S.blocked.includes(p.id)).length;
+const pool = () => P.filter(p=>!p.likes && (p.city===here() || (S.travel.visitors && visiting(p))) && !S.seen.includes(p.id) && !S.blocked.includes(p.id) && mutual(p));
+const deck = () => pool().filter(fits);
+const likesYou = () => P.filter(p=>p.likes && !S.matches[p.id] && !S.seen.includes(p.id) && !S.blocked.includes(p.id) && mutual(p) && S.me.into.includes(p.g));
+const chips = (map, sel, act) => Object.entries(map).map(([k,v])=>`<button class="chip ${sel===k?'sel':''}" data-act="${act}" data-id="${k}">${v}</button>`).join('');
+const rowlink = (route,icon,title,sub) => `<button class="row" style="align-items:center" data-act="go" data-id="${route}"><i class="ti ti-${icon}" style="font-size:22px;color:var(--accent)"></i><span class="grow"><b>${title}</b><span class="small muted" style="display:block">${sub}</span></span><i class="ti ti-chevron-right muted"></i></button>`;
+const chipsM = (map, arr, act) => Object.entries(map).map(([k,v])=>`<button class="chip ${arr.includes(k)?'sel':''}" data-act="${act}" data-id="${k}" aria-pressed="${arr.includes(k)}">${v}</button>`).join('');
+const face = p => `${p.n[0]}<img src="${PHOTO(p.img)}" alt="" loading="lazy" onerror="this.remove()">`;
+// A photo of mine is a URL or data URL; a number is a legacy colour tile.
+const myImg = x => typeof x==='string' ? `<img src="${esc(x)}" alt="" onerror="this.remove()">` : '';
+const myHue = x => typeof x==='number' ? x : 170;
+const basics = p => [p.job, p.gdesc||GENDERS[p.g], p.orient, STYLE[p.style], GOALS[p.goal], KIDS[p.kids]].filter(Boolean).map(t=>`<span class="pill">${esc(t)}</span>`).join('');
+// The "about me" text leads the profile as a tinted statement card, set apart from the prompt cards.
+const aboutCard = (n,bio) => `<div class="about"><div class="small">About ${esc(n)}</div><div class="a">${esc(bio)}</div></div>`;
+const promptCard = (q,a) => `<div class="card prompt"><div class="small muted">${esc(q)}</div><div class="a">${esc(a)}</div></div>`;
+// Reads the profile form into state so chip taps and photo changes don't lose typed text.
+function stash(){
+  if(!$('#f-name')) return;
+  const m = S.me; m.name=$('#f-name').value.trim(); m.age=$('#f-age').value.trim(); m.job=$('#f-job').value.trim(); m.bio=$('#f-bio').value.trim(); m.gdesc=$('#f-gdesc').value.trim();
+  PROMPTS.forEach((_,i)=>{ const v=$('#f-p'+i).value.trim(); if(v) m.prompts[i]=v; else delete m.prompts[i]; });
+}
+function stay(){ const y=$('#screen').scrollTop; save(); render(); $('#screen').scrollTop=y; }
 
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),1600); }
-function go(r){ S.route=r; save(); render(); $('#screen').scrollTop=0; }
+function go(r){ const same = r===S.route; S.route=r; save(); render(); $('#screen').scrollTop=0; if(!same) history.pushState({r},''); }
+// Android's back button and the iPhone back swipe step back through screens.
+window.addEventListener('popstate', e => { const r = e.state && e.state.r; if(!r) return; S.route=r; save(); render(); $('#screen').scrollTop=0; });
 
 function applyBrand(){
   const b = BRANDS[S.brand], dark = S.theme==='dark', r = document.documentElement;
@@ -211,8 +429,9 @@ function applyBrand(){
   r.style.setProperty('--accent', dark?b.d:b.l);
   r.style.setProperty('--on-accent', dark?'#111':'#fff');
   r.style.setProperty('--font-head', b.head);
+  r.style.setProperty('--font-body', b.body || 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif');
   r.style.setProperty('--radius', b.r+'px');
-  $('#brands').innerHTML = Object.entries(BRANDS).map(([k,v])=>`<button class="swatch ${k===S.brand?'on':''}" data-act="brand" data-id="${k}"><b style="background:${dark?v.d:v.l}"></b><span><span style="display:block;font-weight:500">${v.label}</span><span class="small muted">${v.desc}</span></span></button>`).join('');
+  $('#brands').innerHTML = Object.entries(BRANDS).map(([k,v])=>`<button class="swatch ${k===S.brand?'on':''}" data-act="brand" data-id="${k}"><b style="background:${dark?v.d:v.l}"></b><span><span style="display:block;font-weight:var(--fw-semi)">${v.label}</span><span class="small muted">${v.desc}</span></span></button>`).join('');
   document.title = S.name + ' prototype';
 }
 
@@ -221,29 +440,41 @@ const V = {
     <div class="center">
       ${logo(88)}
       <h1 class="wordmark">${esc(S.name)}</h1>
-      <p class="muted" style="max-width:260px">Real people, verified. Pay once, then everything is included.</p>
+      <button data-act="go" data-id="about" style="background:none;border:0;cursor:pointer;font-size:var(--fs-lead);padding:4px">Reach for someone real. <i class="ti ti-arrow-right" style="color:var(--accent);vertical-align:-2px"></i></button>
+      <p class="muted small" style="max-width:260px">Real people, verified. Pay once, then everything is included.</p>
     </div>
     <div class="card small" style="display:flex;flex-direction:column;gap:8px">
-      <div class="hstack"><i class="ti ti-check" style="color:var(--ok)"></i>See who likes you</div>
-      <div class="hstack"><i class="ti ti-check" style="color:var(--ok)"></i>Send a message with every like</div>
+      <div class="hstack"><i class="ti ti-check" style="color:var(--ok)"></i>See who's reaching for you</div>
+      <div class="hstack"><i class="ti ti-check" style="color:var(--ok)"></i>A few words with every reach</div>
       <div class="hstack"><i class="ti ti-check" style="color:var(--ok)"></i>Travel mode</div>
       <div class="hstack"><i class="ti ti-check" style="color:var(--ok)"></i>No subscription</div>
     </div>
     <button class="btn primary block" data-act="go" data-id="setup">Get started</button>
-    <button class="link" data-act="skip">Skip setup (demo shortcut)</button>`,
+    <button class="btn block" data-act="go" data-id="demo">Try the demo</button>`,
+
+  demo: () => `${back('welcome')}
+    <h2>Try the demo</h2>
+    <p class="muted">Two quick choices, and we'll set up a sample profile for you and people who fit.</p>
+    <div class="field"><label>I am</label><div class="hstack">${chips(GENDERS,S.dg,'dg')}</div></div>
+    <div class="field"><label>Show me <span class="muted" style="font-weight:400">(choose any)</span></label><div class="hstack">${chipsM(INTO,S.di,'di')}</div></div>
+    <p class="err" id="d-err" role="alert"></p>
+    <div class="spacer"></div>
+    <button class="btn primary block" data-act="startdemo">Start the demo</button>
+    <p class="small muted" style="text-align:center">Everyone you'll see is made up, and the photos are stock placeholders. You can change both choices later.</p>`,
 
   setup: () => {
-    const step = (done,icon,title,sub,act,label) => `<div class="step ${done?'done':''}"><i class="ti ti-${done?'circle-check':icon}"></i><div class="grow"><div style="font-weight:500">${title}</div><div class="small muted">${sub}</div></div>${done?'<span class="pill ok">Done</span>':`<button class="btn sm" data-act="go" data-id="${act}">${label}</button>`}</div>`;
+    const step = (done,icon,title,sub,act,label) => `<div class="step ${done?'done':''}"><i class="ti ti-${done?'circle-check':icon}"></i><div class="grow"><div style="font-weight:var(--fw-semi)">${title}</div><div class="small muted">${sub}</div></div>${done?'<span class="pill ok">Done</span>':`<button class="btn sm" data-act="go" data-id="${act}">${label}</button>`}</div>`;
     const n = answered();
     return `<h2>Finish setting up</h2>
-      <p class="muted small">Swiping unlocks when all four steps are done.</p>
+      <p class="muted small">Discover unlocks when all five steps are done.</p>
       <div>
         ${step(S.paid,'credit-card','One-time purchase',`${PRICE}, once. Keeps bots and fake profiles out.`,'pay','Unlock')}
+        ${step(S.me.done,'user-circle','Your profile','Name, photos, and a few prompts.','editme','Create')}
         ${step(S.verified,'camera','Photo verification','A live selfie checked against your photos.','verify','Verify')}
         ${step(S.video,'video','Intro video','Recorded in the app. No filters, no uploads.','record','Record')}
         ${step(quizDone(),'list-check','Relationship questions',`${n} of ${ITEMS.length} answered. Grounded in couples research.`,n?'quiz':'quizintro',n?'Continue':'Start')}
       </div>
-      <div class="track"><i style="width:${25*(S.paid+S.verified+S.video+quizDone())}%"></i></div>
+      <div class="track"><i style="width:${20*(S.paid+S.me.done+S.verified+S.video+quizDone())}%"></i></div>
       <div class="spacer"></div>
       ${setupDone()?`<button class="btn primary block" data-act="go" data-id="discover">Start swiping</button>`:`<div class="note"><i class="ti ti-lock"></i><span>Discover is locked until every step is complete.</span></div>`}`;
   },
@@ -251,7 +482,7 @@ const V = {
   pay: () => `${back('setup')}
     <h2>Unlock ${esc(S.name)}</h2>
     <p class="muted">One payment of ${PRICE}. No subscription and no paid tiers.</p>
-    <div class="card"><div class="between"><span>Lifetime access</span><b>${PRICE}</b></div><p class="small muted" style="margin-top:6px">Includes likes, messages with likes, and travel mode.</p></div>
+    <div class="card"><div class="between"><span>Lifetime access</span><b>${PRICE}</b></div><p class="small muted" style="margin-top:6px">Includes reaching out, seeing who's reaching for you, and travel mode.</p></div>
     <div class="note"><i class="ti ti-shield-check"></i><span>A small charge makes fake accounts expensive to create.</span></div>
     <div class="spacer"></div>
     <button class="btn primary block" data-act="pay">Pay ${PRICE} (simulated)</button>`,
@@ -270,8 +501,28 @@ const V = {
     <div class="spacer"></div>
     <button class="btn primary block" data-act="record" id="rbtn"><i class="ti ti-player-record"></i> Start recording</button>`,
 
+  editme: () => { const m = S.me; return `${back(setupDone()?'me':'setup')}
+    <h2>Your profile</h2>
+    <div class="field"><label for="f-name">First name</label><input type="text" id="f-name" maxlength="20" value="${esc(m.name)}" placeholder="Jamie"></div>
+    <div class="field"><label for="f-age">Age</label><input type="text" inputmode="numeric" id="f-age" maxlength="2" value="${esc(m.age)}" placeholder="29"></div>
+    <div class="field"><label>I am</label><div class="hstack">${chips(GENDERS,m.g,'meg')}</div><input type="text" id="f-gdesc" maxlength="30" value="${esc(m.gdesc)}" placeholder="In your own words (optional)" aria-label="Gender in your own words (optional)"></div>
+    <div class="field"><label>Orientation <span class="muted" style="font-weight:400">(optional)</span></label><div class="hstack">${ORIENT.map(o=>`<button class="chip ${m.orient===o?'sel':''}" data-act="meorient" data-id="${o}">${o}</button>`).join('')}</div></div>
+    <div class="field"><label>Interested in <span class="muted" style="font-weight:400">(choose any)</span></label><div class="hstack">${chipsM(INTO,m.into,'meinto')}</div><p class="small muted">This is the same setting as in Preferences. Change it in either place.</p></div>
+    <div class="field"><label>Relationship style</label><div class="hstack">${chips(STYLE,m.style,'mestyle')}</div></div>
+    <div class="field"><label>Photos <span class="muted" style="font-weight:400">(at least 2)</span></label>
+      <div class="grid3">${m.photos.map((h,i)=>`<div class="tile" style="background:hsl(${myHue(h)} 45% 48%)">${myImg(h)}${i===0?'<span class="pill">Main</span>':''}<button data-act="delphoto" data-id="${i}" aria-label="Remove photo"><i class="ti ti-x"></i></button></div>`).join('')}${m.photos.length<6?`<button class="tile add" data-act="addphoto"><i class="ti ti-plus" style="font-size:22px"></i><span class="small">Add</span></button>`:''}</div>
+      <input type="file" id="f-file" accept="image/*" hidden>
+      <p class="small muted">Pick real photos from this device. In this prototype they stay in your browser and are never uploaded.</p></div>
+    <div class="field"><label for="f-job">Work</label><input type="text" id="f-job" maxlength="40" value="${esc(m.job)}" placeholder="Teacher"></div>
+    <div class="field"><label for="f-bio">About you</label><textarea id="f-bio" maxlength="200" rows="3" placeholder="New in town. Big on long walks and bad puns.">${esc(m.bio)}</textarea></div>
+    <div class="field"><label>Prompts <span class="muted" style="font-weight:400">(answer at least 1)</span></label>${PROMPTS.map((q,i)=>`<div class="small muted" style="margin-top:6px">${q}</div><input type="text" id="f-p${i}" maxlength="120" value="${esc(m.prompts[i]||'')}">`).join('')}</div>
+    <div class="field"><label>Looking for</label><div class="hstack">${chips(GOALS,m.goal,'megoal')}</div></div>
+    <div class="field"><label>Kids <span class="muted" style="font-weight:400">(optional)</span></label><div class="hstack">${chips(KIDS,m.kids,'mekids')}</div></div>
+    <p class="err" id="f-err" role="alert"></p>
+    <button class="btn primary block" data-act="saveme">Save profile</button>`; },
+
   quizintro: () => `${back('setup')}
-    <h2>How matching works</h2>
+    <h2>How the questions work</h2>
     <p class="muted">${ITEMS.length} questions, about 5 to 7 minutes.</p>
     <p class="muted">Built on research about how couples handle disagreement and stay connected. It's a conversation starter, not a prediction.</p>
     <p class="muted">There are no right answers. Answer for how you actually are, not how you'd like to be. If you haven't been in a relationship, answer for your closest relationships, or for how you honestly expect you'd act.</p>
@@ -293,51 +544,219 @@ const V = {
 
   discover: () => {
     const d = deck();
-    const head = `<div class="between"><span class="hstack" style="flex-wrap:nowrap">${logo(30)}<h2 class="wordmark">${esc(S.name)}</h2></span><span class="pill ${S.travel.on?'acc':''}"><i class="ti ti-${S.travel.on?'plane':'map-pin'}"></i>${here()}</span></div>`;
+    const head = '';
+    if(S.paused) return head + `<div class="center"><i class="ti ti-player-pause" style="font-size:40px;color:var(--muted)"></i><h3>Your profile is paused</h3><p class="muted small">You're hidden from Discover, and you won't see new people until you turn it back on. Your connections are still here.</p><button class="btn sm" data-act="pause">Turn back on</button></div>`;
+    if(!d.length && pool().length) return head + `<div class="center"><i class="ti ti-adjustments-horizontal" style="font-size:40px;color:var(--muted)"></i><h3>No one fits your preferences right now</h3><p class="muted small">${pool().length} more ${pool().length===1?'person is':'people are'} nearby outside them.</p><button class="btn sm" data-act="go" data-id="prefs">Adjust preferences</button></div>`;
     if(!d.length) return head + `<div class="center"><i class="ti ti-cards" style="font-size:40px;color:var(--muted)"></i><h3>You've seen everyone in ${here()}</h3><p class="muted small">Try travel mode, or reshuffle the demo profiles.</p><div class="hstack"><button class="btn sm" data-act="go" data-id="travel">Travel mode</button><button class="btn sm" data-act="reshuffle">Reshuffle</button></div></div>`;
     return head + profile(d[0]);
   },
 
+  prefs: () => { const f = S.prefs; return `${back('discover')}
+    <h2>Preferences</h2>
+    <p class="muted small">Your dealbreakers decide who you see. They never change anyone's match meter.</p>
+    <div class="field"><label>Interested in <span class="muted" style="font-weight:400">(choose any)</span></label><div class="hstack">${chipsM(INTO,S.me.into,'meinto')}</div><p class="small muted">You're only shown to people who are interested in your gender too.</p></div>
+    <div class="field"><label>Relationship style</label><div class="hstack">${chips({any:'Any',...STYLE},f.style,'pstyle')}</div></div>
+    <div class="field"><label>Age: <span id="ageL">${f.ageMin} to ${f.ageMax}</span></label><input type="range" id="r-min" min="18" max="70" step="1" value="${f.ageMin}" aria-label="Youngest age"><input type="range" id="r-max" min="18" max="70" step="1" value="${f.ageMax}" aria-label="Oldest age"></div>
+    <div class="field"><label>Distance: <span id="distL">up to ${f.dist} miles</span></label><input type="range" id="r-dist" min="1" max="100" step="1" value="${f.dist}" aria-label="Maximum distance">${S.travel.on?'<p class="small muted">Distance is ignored while travel mode is on.</p>':''}</div>
+    <div class="field"><label>Looking for</label><div class="hstack">${chips({any:'Any',...GOALS},f.goal,'pgoal')}</div></div>
+    <div class="field"><label>Kids</label><div class="hstack">${chips({any:'Any',...KIDS},f.kids,'pkids')}</div></div>
+    <div class="spacer"></div>
+    <p class="small muted" id="fitN">${fitText()}</p>
+    <button class="btn primary block" data-act="go" data-id="discover">Show people</button>`; },
+
+  safety: id => { const p = byId(id), matched = !!S.matches[id]; return `${back(matched?'chat:'+id:(p.likes?'view:'+id:'discover'))}
+    <h2><span class="proper">${p.n}</span></h2>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn opt" data-act="go" data-id="report:${id}"><i class="ti ti-flag"></i>Report ${p.n}</button>
+      <button class="btn opt" data-act="block" data-id="${id}"><i class="ti ti-ban"></i>Block ${p.n}</button>
+      ${matched?`<button class="btn opt" data-act="unmatch" data-id="${id}"><i class="ti ti-heart-off"></i>Remove connection</button>`:''}
+    </div>
+    <div class="note"><i class="ti ti-shield-check"></i><span>${p.n} won't be told. Blocking hides you from each other, and reports go to our safety team.</span></div>`; },
+
+  report: id => { const p = byId(id); return `${back('safety:'+id)}
+    <h2>Report <span class="proper">${p.n}</span></h2>
+    <p class="muted small">What's going on? ${p.n} won't see this.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">${REASONS.map(r=>`<button class="btn opt ${S.rr===r?'sel':''}" data-act="reason" data-id="${r}">${r}</button>`).join('')}</div>
+    <div class="field"><label for="rdetail">Anything else we should know? <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="rdetail" rows="3" maxlength="300"></textarea></div>
+    <p class="err" id="r-err" role="alert"></p>
+    <div class="spacer"></div>
+    <button class="btn primary block" data-act="sendreport" data-id="${id}">Send report and block</button>`; },
+
   view: id => back('likes') + profile(byId(id), true),
 
   likes: () => {
-    const l = likesYou();
-    return `<h2>Likes you</h2><p class="muted small">${l.length?`${l.length} ${l.length===1?'person likes':'people like'} you. Always free to see.`:'Free to see, always.'}</p>
-      ${l.length?`<div>${l.map(p=>`<button class="row" data-act="view" data-id="${p.id}"><span class="av" style="background:${color(p)}">${p.n[0]}</span><span class="grow"><span class="between"><b>${p.n}, ${p.a}</b><span class="pill acc">${score(p).band.label}</span></span><span class="small muted" style="display:block;margin-top:2px">${p.msg?'“'+esc(p.msg)+'”':'Liked you without a message'}</span></span></button>`).join('')}</div>`
-      :`<div class="center"><i class="ti ti-heart" style="font-size:40px;color:var(--muted)"></i><h3>You're all caught up</h3><p class="muted small">New likes show up here with their message.</p></div>`}`;
+    const l = likesYou(), sent = S.sent.filter(x=>!S.blocked.includes(x.id));
+    const seg = `<div class="seg"><button class="chip ${S.lt==='in'?'sel':''}" data-act="lt" data-id="in">For you${l.length?', '+l.length:''}</button><button class="chip ${S.lt==='sent'?'sel':''}" data-act="lt" data-id="sent">Sent${sent.length?', '+sent.length:''}</button></div>`;
+    if(S.lt==='sent') return `<h2>Your reaches</h2>${seg}
+      ${sent.length?`<div>${sent.map(x=>{ const p=byId(x.id); return `<div class="row" style="cursor:default"><span class="av" style="background:${color(p)}">${face(p)}</span><span class="grow"><span class="between"><b>${p.n}, ${p.a}</b><span class="pill">Waiting</span></span><span class="small muted" style="display:block;margin-top:2px">You: “${esc(x.msg)}”</span></span></div>`; }).join('')}</div>`
+      :`<div class="center"><i class="ti ti-hand-stop" style="font-size:40px;color:var(--muted)"></i><h3>Reach out to someone</h3><p class="muted small">People you've reached out to wait here until they reach back.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
+    return `<h2>Reaching for you</h2>${seg}<p class="muted small">${l.length?`${l.length} ${l.length===1?'person is':'people are'} reaching for you. Always free to see.`:'Free to see, always.'}</p>
+      ${l.length?`<div>${l.map(p=>`<button class="row" data-act="view" data-id="${p.id}"><span class="av" style="background:${color(p)}">${face(p)}</span><span class="grow"><span class="between"><b>${p.n}, ${p.a}</b><span class="pill acc">${score(p).band.label}</span></span><span class="small muted" style="display:block;margin-top:2px">“${esc(p.msg)}”</span></span></button>`).join('')}</div>`
+      :`<div class="center"><i class="ti ti-hand-stop" style="font-size:40px;color:var(--muted)"></i><h3>You're all caught up</h3><p class="muted small">When someone reaches out, their words show up here.</p></div>`}`;
   },
 
-  match: id => { const p = byId(id); return `<div class="center">
-      <div class="hstack" style="gap:0"><span class="av" style="background:var(--accent);color:var(--on-accent);width:72px;height:72px;font-size:24px">You</span><span class="av" style="background:${color(p)};width:72px;height:72px;font-size:28px;margin-left:-14px;border:3px solid var(--surface)">${p.n[0]}</span></div>
-      <h1>You and ${p.n} matched</h1>
-      <p class="muted">${score(p).band.label}.${strengths(p)}</p>
-      <div style="width:100%;max-width:280px">${meter(score(p).band)}</div>
-    </div>
-    <button class="btn primary block" data-act="go" data-id="chat:${p.id}">Send a message</button>
-    <button class="btn block" data-act="go" data-id="discover">Keep swiping</button>`; },
+  reach: id => { const p = byId(id), opts = [...p.pr, ['Intro video','Something '+p.n+' said in the video']]; return `${back(p.likes?'view:'+id:'discover')}
+    <div class="hstack" style="flex-wrap:nowrap"><span class="av" style="background:${color(p)};width:52px;height:52px">${face(p)}</span><h2>${p.likes?'Reach back to':'Reach out to'} ${p.n}</h2></div>
+    ${p.likes?`<div class="note" style="color:var(--text)"><i class="ti ti-hand-stop" style="color:var(--accent)"></i><span>“${esc(p.msg)}”</span></div>`
+      :`<p class="muted small">A reach is a few words about something real. Pick what caught your eye.</p>
+        ${opts.map(([q,a],i)=>`<button class="card prompt pick ${S.rc===i?'sel':''}" data-act="rc" data-id="${i}" aria-pressed="${S.rc===i}"><div class="small muted">${esc(q)}</div><div>${esc(a)}</div></button>`).join('')}`}
+    <div class="spacer"></div>
+    <textarea id="reachMsg" rows="3" maxlength="200" aria-label="Your words" aria-describedby="rc-count" placeholder="${p.likes?'Answer '+p.n:'Say something about it'}"></textarea>
+    <p class="small muted" id="rc-count">At least ${MIN_REACH} characters. 0 so far.</p>
+    <p class="err" id="rc-err" role="alert"></p>
+    <button class="btn primary block" data-act="sendreach" data-id="${id}"><i class="ti ti-hand-stop"></i>${p.likes?'Reach Back':'Reach Out'}</button>
+    <p class="small muted" style="text-align:center">Every reach comes with real words. No blank taps.</p>`; },
 
+  match: id => { const p = byId(id), m = S.matches[id]||[], theirs = p.likes && p.msg; return `<div class="hero">
+      <svg width="130" height="104" viewBox="0 0 120 96" role="img" aria-label="Two shapes leaning toward each other"><rect x="30" y="8" width="26" height="80" rx="13" fill="var(--on-accent)" transform="rotate(14 43 48)"/><rect x="64" y="8" width="26" height="80" rx="13" fill="var(--on-accent)" opacity=".62" transform="rotate(-14 77 48)"/></svg>
+      <h1>You reached each other</h1>
+      <p>${theirs?`${p.n} reached out. You reached back.`:`You reached out. ${p.n} reached back.`}${strengths(p)}</p>
+      <div class="hstack" style="gap:0;justify-content:center"><span class="av" style="background:var(--surface);color:var(--text);width:64px;height:64px;font-size:var(--fs-title);border:3px solid var(--on-accent)">${esc((S.me.name||'Y')[0])}${myImg(S.me.photos[0])}</span><span class="av" style="background:${color(p)};width:64px;height:64px;font-size:var(--fs-title);margin-left:-12px;border:3px solid var(--on-accent)">${face(p)}</span></div>
+      <div class="quote"><div class="small" style="opacity:.8">How your answers fit together</div><div style="font-weight:var(--fw-bold)">${score(p).band.label}</div></div>
+      <p class="small" style="opacity:.85">${p.n} is now in your Connections.</p>
+      <button class="btn block" data-act="go" data-id="chat:${p.id}">Keep talking</button>
+      <button class="link" data-act="go" data-id="discover">Keep looking</button>
+    </div>`; },
+
+  // Connections: a reach that was answered with a reach back. Each one has a profile and a chat.
   chats: () => {
     const ids = Object.keys(S.matches);
-    return `<h2>Chats</h2>${ids.length?`<div>${ids.map(id=>{const p=byId(id),m=S.matches[id],last=m[m.length-1];return `<button class="row" data-act="go" data-id="chat:${id}"><span class="av" style="background:${color(p)}">${p.n[0]}</span><span class="grow"><b>${p.n}</b><span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${last?esc((last.me?'You: ':'')+last.t):'Say hello'}</span></span></button>`}).join('')}</div>`
-      :`<div class="center"><i class="ti ti-message" style="font-size:40px;color:var(--muted)"></i><h3>Start a conversation</h3><p class="muted small">Matches land here, along with the message that came with the like.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
+    return `<h2>Connections</h2>
+      ${ids.length?`<p class="muted small">${ids.length===1?'One reach, answered.':ids.length+' reaches, answered.'}</p><div>${ids.map(id=>{ const p=byId(id), m=S.matches[id], last=m[m.length-1]; return `<div class="row" style="align-items:center;cursor:default">
+          <button class="av" style="border:0;cursor:pointer;font:var(--fw-bold) var(--fs-lead) var(--font-head);background:${color(p)};width:54px;height:54px" data-act="go" data-id="person:${id}" aria-label="View ${p.n}'s profile">${face(p)}</button>
+          <button class="grow" style="background:none;border:0;padding:0;text-align:left;cursor:pointer" data-act="go" data-id="chat:${id}" aria-label="Chat with ${p.n}">
+            <span class="between"><b>${p.n}, ${p.a}</b><span class="pill acc">${score(p).band.label}</span></span>
+            <span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px">${last?esc((last.me?'You: ':'')+last.t):'Say hello'}</span></button></div>`; }).join('')}</div>
+        <p class="small muted">Tap a photo for their profile, or their name to chat.</p>`
+      :`<div class="center"><i class="ti ti-heart-handshake" style="font-size:40px;color:var(--muted)"></i><h3>No connections yet</h3><p class="muted small">A connection starts when you reach out and they reach back, or the other way round. Each one keeps their profile and your chat together.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
   },
 
+  person: id => back('chat:'+id) + profile(byId(id), false, true),
+
   chat: id => { const p = byId(id), m = S.matches[id]||[]; return `
-    <div class="hstack"><button class="btn sm icon" data-act="go" data-id="chats" aria-label="Back"><i class="ti ti-arrow-left"></i></button><span class="av" style="background:${color(p)};width:36px;height:36px">${p.n[0]}</span><div class="grow"><b>${p.n}</b><div class="small muted">${score(p).band.label}</div></div></div>
-    <div class="thread">${m.length?m.map(x=>`<div class="bubble ${x.me?'me':''}">${esc(x.t)}</div>`).join(''):`<p class="muted small" style="text-align:center">You matched. Say hello.</p>`}</div>
+    <div class="hstack" style="flex-wrap:nowrap"><button class="btn sm icon" data-act="go" data-id="chats" aria-label="Back to connections"><i class="ti ti-arrow-left"></i></button>
+      <button class="grow hstack" style="flex-wrap:nowrap;background:none;border:0;padding:0;text-align:left;cursor:pointer" data-act="go" data-id="person:${p.id}" aria-label="View ${p.n}'s profile"><span class="av" style="background:${color(p)};width:40px;height:40px">${face(p)}</span><span><b>${p.n}</b><span class="small muted" style="display:block">View profile</span></span></button>
+      <button class="btn sm icon" data-act="go" data-id="safety:${p.id}" aria-label="More options"><i class="ti ti-dots"></i></button></div>
+    <div class="thread"><p class="muted small" style="text-align:center">${p.likes?`${p.n} reached out, and you reached back.`:`You reached out, and ${p.n} reached back.`}</p>${m.map(x=>`<div class="bubble ${x.me?'me':''}">${esc(x.t)}</div>`).join('')}</div>
+    ${m.filter(x=>x.me).length>1?'':`<div><p class="small muted" style="margin-bottom:6px">Conversation starter</p><button class="chip" data-act="starter" data-id="${esc(starter(p))}">${esc(starter(p))}</button></div>`}
     <div class="hstack" style="flex-wrap:nowrap"><input type="text" id="chatMsg" placeholder="Message ${p.n}" data-id="${p.id}"><button class="btn primary icon" data-act="send" data-id="${p.id}" aria-label="Send"><i class="ti ti-send"></i></button></div>`; },
 
-  travel: () => `<h2>Travel mode</h2><p class="muted small">Included with your purchase.</p>
-    <div class="card between"><div><b>Swipe in another city</b><div class="small muted">${S.travel.on?`Showing people in ${S.travel.city}`:`Showing people near ${HOME}`}</div></div><button class="switch ${S.travel.on?'on':''}" data-act="travel" aria-label="Toggle travel mode"></button></div>
-    <div><p class="small muted" style="margin-bottom:8px">Destination</p><div style="display:flex;flex-direction:column;gap:8px">${CITIES.map(c=>`<button class="btn opt ${S.travel.city===c?'sel':''}" data-act="city" data-id="${c}"><i class="ti ti-map-pin"></i>${c}</button>`).join('')}</div></div>
-    ${S.travel.on?`<div class="note"><i class="ti ti-plane"></i><span>Your profile shows "Visiting from ${HOME}" to people in ${S.travel.city}.</span></div>`:''}
-    <div class="spacer"></div>
-    <button class="btn primary block" data-act="go" data-id="discover">See people in ${here()}</button>`,
+  travel: () => { const t = S.travel, trips = [...t.trips].sort((a,b)=>a.from<b.from?-1:1), vis = P.filter(p=>p.visit && p.visit.city===HOME && mutual(p) && !S.blocked.includes(p.id));
+    return `<h2>Travel</h2><p class="muted small">Included with your purchase. Meet people where you're going, before you get there.</p>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;${t.on?'border-color:var(--accent);background:var(--accent-soft)':''}">
+      <div class="between"><div><div class="small muted">Right now</div><b>${t.on?`Exploring ${t.city}`:`Home in ${HOME}`}</b></div><i class="ti ti-${t.on?'plane':'home'}" style="font-size:26px;color:var(--accent)"></i></div>
+      ${t.on?`<p class="small">Discover shows people in ${t.city}. They see you as visiting from ${HOME}.</p><div class="hstack" style="flex-wrap:nowrap"><button class="btn sm primary grow" data-act="go" data-id="discover">See people in ${t.city}</button><button class="btn sm" data-act="endtravel">Come home</button></div>`
+        :`<p class="small muted">Discover shows people near ${HOME}. Pick a city below to explore it now or plan a trip.</p>`}
+    </div>
 
-  me: () => `<div class="hstack"><span class="av" style="background:var(--accent);color:var(--on-accent);width:60px;height:60px">You</span><div class="grow"><h2>Your profile</h2><div class="hstack"><span class="pill ok"><i class="ti ti-rosette-discount-check"></i>Photo verified</span><span class="pill"><i class="ti ti-video"></i>Intro recorded</span></div></div></div>
-    <div class="card"><h3 style="margin-bottom:4px">Social links</h3><p class="small muted">Shown on your profile so matches can see you're real.</p>
-      ${Object.keys(S.soc).map(k=>`<div class="between" style="padding-top:12px"><span class="hstack"><i class="ti ti-brand-${k}" style="font-size:20px"></i>${SOC[k]}</span><button class="switch ${S.soc[k]?'on':''}" data-act="soc" data-id="${k}" aria-label="Toggle ${SOC[k]}"></button></div>`).join('')}</div>
-    <div class="card"><h3 style="margin-bottom:8px">Your answers</h3>${ITEMS.map(q=>`<div class="small" style="padding:4px 0"><span class="muted">${esc(q.basis||q.text)}:</span> ${esc((q.options.find(o=>o.value===S.answers[q.id])||{label:'Not answered'}).label)}</div>`).join('')}<button class="btn sm" style="margin-top:10px" data-act="redo">Retake questions</button></div>`
+    <div class="field"><label for="t-search">Where to?</label><input type="text" id="t-search" placeholder="Search a city" autocomplete="off"></div>
+    <div id="t-list">${cityList('')}</div>
+
+    <div class="card"><div class="between"><h3>Your trips</h3><span class="small muted">${trips.length?trips.length+' planned':''}</span></div>
+      ${trips.length?trips.map(x=>{ const st=tripState(x); return `<div style="padding-top:12px;margin-top:12px;border-top:1px solid var(--line)"><div class="between"><b>${x.city}</b><span class="pill ${st==='now'?'ok':''}">${{past:'Past',now:'Happening now',next:'Upcoming'}[st]}</span></div><div class="small muted">${span(x)}. Visible there: ${WHEN[x.when].toLowerCase()}.</div><div class="hstack" style="margin-top:8px">${st!=='past'?`<button class="btn sm" data-act="explore" data-id="${x.city}">Explore now</button>`:''}<button class="btn sm" data-act="deltrip" data-id="${x.id}">Remove</button></div></div>`; }).join('')
+        :`<p class="small muted" style="margin-top:4px">No trips yet. Add your dates and people there can see when you'll be in town.</p>`}</div>
+
+    <div class="card"><h3>While you travel</h3>
+      <div class="between" style="padding-top:12px"><span>Show my trip dates<span class="small muted" style="display:block">"Visiting Dec 12 to 16" on your profile</span></span><button class="switch ${t.showDates?'on':''}" data-act="ttoggle" data-id="showDates" aria-label="Show my trip dates"></button></div>
+      <div class="between" style="padding-top:12px"><span>Stay visible at home<span class="small muted" style="display:block">People in ${HOME} still see you while you're away</span></span><button class="switch ${t.homeVisible?'on':''}" data-act="ttoggle" data-id="homeVisible" aria-label="Stay visible at home"></button></div>
+      <div class="field" style="padding-top:14px"><label>What are you hoping for? <span class="muted" style="font-weight:400">(optional)</span></label><div class="hstack">${chips(INTENTS,t.intent,'tintent')}</div></div></div>
+
+    <div class="card"><h3 style="margin-bottom:8px">How people there see you</h3>
+      <div class="hstack" style="flex-wrap:nowrap"><span class="av" style="background:hsl(${myHue(S.me.photos[0])} 45% 48%);width:52px;height:52px">${esc((S.me.name||'Y')[0])}${myImg(S.me.photos[0])}</span><div><b>${esc(S.me.name||'You')}${S.me.age?', '+esc(S.me.age):''}</b><div class="small muted">Visiting from ${HOME}${t.showDates?', '+(trips.find(x=>tripState(x)!=='past')?span(trips.find(x=>tripState(x)!=='past')):'add a trip to show dates'):''}</div>${t.intent?`<span class="pill" style="margin-top:4px">${INTENTS[t.intent]}</span>`:''}</div></div></div>
+
+    <div class="card"><div class="between"><div><h3>Visitors to ${HOME}</h3><div class="small muted">Show travelers in your Discover</div></div><button class="switch ${t.visitors?'on':''}" data-act="ttoggle" data-id="visitors" aria-label="Show visitors in Discover"></button></div>
+      ${t.visitors?(vis.length?vis.map(p=>`<div class="hstack" style="flex-wrap:nowrap;padding-top:12px"><span class="av" style="background:${color(p)}">${face(p)}</span><div><b>${p.n}, ${p.a}</b><div class="small muted">From ${p.city}, here ${span(p.visit)}</div></div></div>`).join(''):`<p class="small muted" style="padding-top:10px">No visitors match your preferences right now.</p>`):''}</div>
+
+    <div class="note" style="align-items:flex-start"><i class="ti ti-shield-check"></i><span><b style="color:var(--text)">Meeting someone on a trip</b><br>Meet in a public place, tell a friend where you'll be, and arrange your own way there and back.</span></div>`; },
+
+  trip: city => `${back('travel')}
+    <h2>Trip to <span class="proper">${esc(city)}</span></h2>
+    <p class="muted small">${peopleIn(city)?`${peopleIn(city)} ${peopleIn(city)===1?'person':'people'} there in this demo.`:'No demo profiles there yet. In the real app, you would see who is nearby.'}</p>
+    <div class="field"><label for="tr-from">Arriving</label><input type="date" id="tr-from" min="${iso(TODAY)}" value="${iso(addDays(7))}"></div>
+    <div class="field"><label for="tr-to">Leaving</label><input type="date" id="tr-to" min="${iso(TODAY)}" value="${iso(addDays(11))}"></div>
+    <div class="field"><label>Start showing me to people there</label><div class="hstack">${chips(WHEN,S.travel.when,'twhen')}</div></div>
+    <p class="err" id="tr-err" role="alert"></p>
+    <div class="spacer"></div>
+    <button class="btn primary block" data-act="savetrip" data-id="${esc(city)}">Save trip</button>`,
+
+  me: () => { const m = S.me; return `<div class="hstack" style="flex-wrap:nowrap"><span class="av" style="background:hsl(${myHue(m.photos[0])} 45% 48%);width:60px;height:60px;font-size:var(--fs-title)">${esc((m.name||'Y')[0])}${myImg(m.photos[0])}</span><div class="grow"><h2>${esc(m.name||'You')}${m.age?', '+esc(m.age):''}</h2><div class="hstack"><span class="pill ok"><i class="ti ti-rosette-discount-check"></i>Photo verified</span>${S.paused?'<span class="pill">Paused</span>':''}</div></div></div>
+    <div class="hstack" style="flex-wrap:nowrap"><button class="btn sm grow" data-act="go" data-id="preview"><i class="ti ti-eye"></i>Preview</button><button class="btn sm grow" data-act="go" data-id="editme"><i class="ti ti-pencil"></i>Edit profile</button></div>
+    <div>${rowlink('prefs','adjustments-horizontal','Preferences','Who you see in Discover')}${rowlink('answers','list-check','Relationship questions','Only you can see your answers')}${rowlink('settings','settings','Settings','Pause, notifications, and blocked people')}${rowlink('about','sparkles','Reach for someone real',PROMISES.length+' promises, and where the name comes from')}</div>
+    <div class="card"><h3 style="margin-bottom:4px">Social links</h3><p class="small muted">Shown on your profile so people can see you're real.</p>
+      ${Object.keys(S.soc).map(k=>`<div class="between" style="padding-top:12px"><span class="hstack"><i class="ti ti-brand-${k}" style="font-size:20px"></i>${SOC[k]}</span><button class="switch ${S.soc[k]?'on':''}" data-act="soc" data-id="${k}" aria-label="Toggle ${SOC[k]}"></button></div>`).join('')}</div>`; },
+
+  preview: () => { const m = S.me, pr = PROMPTS.map((q,i)=>[q,m.prompts[i]]).filter(x=>x[1]); return `${back('me')}
+    <p class="small muted">This is how other people see you.</p>
+    <div class="photo" style="background:hsl(${myHue(m.photos[0])} 45% 48%)">${esc((m.name||'Y')[0])}${myImg(m.photos[0])}<span class="pill tl"><i class="ti ti-rosette-discount-check"></i>Photo verified</span><span class="pill bl"><i class="ti ti-player-play"></i>Watch intro</span></div>
+    <h2>${esc(m.name||'You')}${m.age?', '+esc(m.age):''}</h2>
+    ${m.bio?aboutCard(m.name||'you', m.bio):''}
+    <div class="hstack">${basics(m)}</div>
+    ${pr.map(([q,a])=>promptCard(q,a)).join('')}
+    ${m.photos.length>1?`<div class="grid3">${m.photos.slice(1).map(h=>`<div class="tile" style="background:hsl(${myHue(h)} 45% 48%)">${myImg(h)}</div>`).join('')}</div>`:''}
+    <div class="hstack">${Object.keys(S.soc).filter(k=>S.soc[k]).map(k=>`<span class="pill"><i class="ti ti-brand-${k}"></i>${SOC[k]}</span>`).join('')}</div>
+    <div class="note"><i class="ti ti-lock"></i><span>Your answers to the relationship questions are never shown. People only see the words on the match meter.</span></div>`; },
+
+  answers: () => `${back('me')}
+    <h2>Relationship questions</h2>
+    <p class="muted small">Only you can see these. Other people only ever see the words on the match meter.</p>
+    <div>${ITEMS.map(q=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="small muted">${esc(q.text)}</div><div>${esc((q.options.find(o=>o.value===S.answers[q.id])||{label:'Not answered'}).label)}</div></div>`).join('')}</div>
+    <button class="btn block" data-act="redo">Retake questions</button>`,
+
+  settings: () => `${back('me')}
+    <h2>Settings</h2>
+    <div class="card between"><div><b>Pause my profile</b><div class="small muted">Hide from Discover. Your connections stay.</div></div><button class="switch ${S.paused?'on':''}" data-act="pause" aria-label="Pause my profile"></button></div>
+    <div class="card"><h3>Notifications</h3>
+      <div class="between" style="padding-top:12px"><span>New reaches</span><button class="switch ${S.notif.likes?'on':''}" data-act="notif" data-id="likes" aria-label="Notify me when someone reaches out"></button></div>
+      <div class="between" style="padding-top:12px"><span>Messages</span><button class="switch ${S.notif.msgs?'on':''}" data-act="notif" data-id="msgs" aria-label="Notify me about messages"></button></div></div>
+    <div class="card"><h3>Blocked people</h3>${S.blocked.length?S.blocked.map(id=>`<div class="between" style="padding-top:12px"><span>${byId(id).n}</span><button class="btn sm" data-act="unblock" data-id="${id}">Unblock</button></div>`).join(''):'<p class="small muted" style="margin-top:4px">You haven\'t blocked anyone.</p>'}</div>
+    <div class="card between"><div><b>Purchase</b><div class="small muted">Lifetime access, ${PRICE} paid</div></div><span class="pill ok">Active</span></div>
+    <button class="btn block" data-act="reset">Restart the demo</button>
+    <button class="btn danger block" data-act="go" data-id="delete">Delete account</button>`,
+
+  delete: () => `${back('settings')}
+    <h2>Delete your account?</h2>
+    <p class="muted">This removes your profile, photos, intro video, answers, connections, and chats. It can't be undone, and your one-time purchase isn't refunded.</p>
+    <p class="muted small">Want a break instead? Pausing hides you without deleting anything.</p>
+    <div class="spacer"></div>
+    <button class="btn block" data-act="go" data-id="settings">Keep my account</button>
+    <button class="btn danger block" data-act="reset">Delete account (resets this prototype)</button>`,
+
+  about: () => `<div><button class="btn sm icon" data-act="hback" aria-label="Back"><i class="ti ti-arrow-left"></i></button></div>
+    <div class="hero short">
+      <svg width="96" height="77" viewBox="0 0 120 96" role="img" aria-label="Two shapes leaning toward each other"><rect x="30" y="8" width="26" height="80" rx="13" fill="var(--on-accent)" transform="rotate(14 43 48)"/><rect x="64" y="8" width="26" height="80" rx="13" fill="var(--on-accent)" opacity=".62" transform="rotate(-14 77 48)"/></svg>
+      <h1>Reach for someone real.</h1>
+      <p>${esc(S.name)} helps real people reach for each other, with honest profiles, honest prices, and first conversations worth having.</p>
+    </div>
+
+    <div class="steps">
+      <div><i class="ti ti-hand-stop"></i><b>Reach out</b><span class="small muted">Always with your own words</span></div>
+      <div><i class="ti ti-arrow-back-up"></i><b>Reach back</b><span class="small muted">They answer, or not</span></div>
+      <div><i class="ti ti-heart-handshake"></i><b>Connect</b><span class="small muted">Profile and chat together</span></div>
+    </div>
+
+    <h3>Where the name comes from</h3>
+    <p>${esc(S.name)} is named for the moment every relationship starts with, when one person reaches for another. Relationship research has a name for what happens next:</p>
+    <p class="quote-line">"Turning toward": noticing when someone reaches for you, and reaching back.</p>
+    <p class="muted">That research watched couples who were already together, so using it for a first message between strangers is our metaphor, not a finding. We built a dating app around that moment anyway, because we think it's the one that matters.</p>
+    <p>Everyone here has verified photos, an intro video with no filters, and answers to a few real questions about how they love and argue, so you know who you're talking to before you say hello. You reach out with a written message, never just a tap, and everyone who reaches for you is always free to see. You pay once and get everything, with no subscription, no premium tier, and no wondering who reached for you.</p>
+
+    <h3 style="margin-top:6px">${PROMISES.length} promises</h3>
+    <div>${PROMISES.map(([b,t],k)=>`<div class="promise"><div class="num">${k+1}</div><b>${b}</b><span>${t}</span></div>`).join('')}</div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h3>The match meter, honestly</h3>
+      <div>${meter({id:'strong',label:'Strong'})}<div class="meter-ends"><span>${BANDS[0].label}</span><span>${BANDS[BANDS.length-1].label}</span></div></div>
+      <p class="small">${esc(S.name)}'s questions draw on decades of relationship research, especially the work of John and Julie Gottman on conflict, repair and connection. Your match meter shows how your answers line up. It can't measure chemistry, and no questionnaire can tell you whether a relationship will work. Use it as a way into a good first conversation.</p>
+    </div>
+
+    <div class="card" style="background:var(--sunken);border-color:transparent">
+      <h3 style="margin-bottom:6px">What we won't claim</h3>
+      ${WONT.map(t=>`<div class="wont"><i class="ti ti-x"></i><span>${t}</span></div>`).join('')}
+      <p class="small muted" style="margin-top:8px">We won't promise you a soulmate. What we can give you is a place where it's easier to be real and easier to start.</p>
+    </div>
+
+    <p class="small muted">${esc(S.name)} is independent. It is not affiliated with or endorsed by John and Julie Gottman or The Gottman Institute.</p>
+    ${setupDone()?`<button class="btn primary block" data-act="go" data-id="discover">Back to Discover</button>`:`<button class="btn primary block" data-act="go" data-id="${S.route==='about'&&S.paid?'setup':'welcome'}">Get started</button>`}`
 };
 
 function logo(px){
@@ -352,15 +771,44 @@ function strengths(p){
   if(names.length>2) return ' Lots of shared strengths.';
   return ` A shared strength in ${names.join(' and ')}.`;
 }
-function profile(p, likedYou){
+function cityList(q){
+  const t = S.travel, list = CITIES.filter(c=>c.toLowerCase().includes(q.trim().toLowerCase()));
+  if(!list.length) return `<p class="small muted">No city by that name in this prototype.</p>`;
+  return `<div style="display:flex;flex-direction:column;gap:8px">${list.slice(0, q?10:5).map(c=>{ const n=peopleIn(c), open=t.sel===c; return `<div class="card" style="padding:12px 14px;${open?'border-color:var(--accent)':''}">
+    <button class="between" style="width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left" data-act="tsel" data-id="${c}" aria-expanded="${open}"><span><b>${c}</b><span class="small muted" style="display:block">${n?`${n} ${n===1?'person':'people'} in this demo`:'No demo profiles yet'}</span></span><i class="ti ti-chevron-${open?'up':'down'} muted"></i></button>
+    ${open?`<div class="hstack" style="margin-top:10px;flex-wrap:nowrap"><button class="btn sm primary grow" data-act="explore" data-id="${c}"><i class="ti ti-plane"></i>Explore now</button><button class="btn sm grow" data-act="go" data-id="trip:${c}"><i class="ti ti-calendar"></i>Plan a trip</button></div>`:''}</div>`; }).join('')}${!q&&list.length>5?`<p class="small muted">Search to see ${list.length-5} more cities.</p>`:''}</div>`;
+}
+// Builds a finished sample account for the chosen gender and interests, then opens Discover.
+function demoStart(g, into){
+  const keep = {brand:S.brand, name:S.name, theme:S.theme}, per = PERSONA[g];
+  S = Object.assign(fresh(), keep, {paid:true, verified:true, video:true,
+    me:{name:per.name, age:per.age, g, gdesc:'', orient:orientFor(g,into), into:[...into], style:'mono', job:per.job, bio:'New in town. Big on long walks and bad puns.',
+      photos:[PHOTO(per.img),'https://picsum.photos/seed/reach-me1/480/640','https://picsum.photos/seed/reach-me2/480/640'], prompts:{0:'Coffee, a bookstore, and no plans after noon.'}, goal:'long', kids:'open', done:true},
+    answers:Object.fromEntries(ITEMS.map(it=>{ const v=it.options.map(o=>o.value).sort((x,y)=>x-y); return [it.id, v[it.reverse ? Math.floor((v.length-1)*0.3) : Math.ceil((v.length-1)*0.7)]]; }))});
+  go('discover');
+}
+function fitText(){ const n = deck().length; return `${n} ${n===1?'person':'people'} in ${here()} ${n===1?'fits':'fit'} right now.`; }
+function starter(p){
+  const s = score(p).constructs, c = CONSTRUCTS.find(c=>!c.private && TALK[c.id] && categoryWord(s[c.id]).id==='worth_talking');
+  return c ? TALK[c.id].replace(/^Ask: /,'').replace(/^./,ch=>ch.toUpperCase()) : 'What does a really good ordinary week look like for you?';
+}
+function profile(p, reached, connected){
   const s = score(p);
-  return `<div class="photo" style="background:${color(p)}" id="photo">${p.n[0]}
+  // Button option C: the actions sit on the photo, and repeat once at the end of the profile.
+  const acts = connected ? `<div class="acts"><button class="rb big" data-act="go" data-id="chat:${p.id}"><i class="ti ti-message"></i>Message ${p.n}</button></div>`
+    : `<div class="acts"><button class="rb" data-act="pass" data-id="${p.id}" aria-label="${reached?'Not now':'Pass'}"><i class="ti ti-x"></i></button><button class="rb big" data-act="go" data-id="reach:${p.id}"><i class="ti ti-hand-stop"></i>${reached?'Reach Back':'Reach Out'}</button></div>`;
+  return `<div class="photo big" style="background:${color(p)}" id="photo">${face(p)}
+      <div class="segs"><i class="on"></i><i></i></div>
       <span class="pill tl"><i class="ti ti-rosette-discount-check"></i>Photo verified</span>
-      <button class="pill bl" data-act="intro"><i class="ti ti-player-play"></i><span id="introL">Watch intro</span></button><span class="play"></span></div>
-    <h2>${p.n}, ${p.a}</h2>
-    <p class="small muted" style="margin-top:-10px">${S.travel.on?p.city:p.d+' miles away'}</p>
-    <p>${p.bio}</p>
-    ${likedYou&&p.msg?`<div class="note" style="color:var(--text)"><i class="ti ti-heart" style="color:var(--accent)"></i><span>“${esc(p.msg)}”</span></div>`:''}
+      <button class="pill tr" data-act="go" data-id="safety:${p.id}" aria-label="Report or block ${p.n}"><i class="ti ti-dots"></i></button>
+      <span class="play"></span>
+      <div class="over"><div><div class="nm">${p.n}, ${p.a}</div><div>${esc(p.job)}, ${visiting(p)?'visiting from '+p.city:S.travel.on?p.city:p.d+(p.d===1?' mile away':' miles away')}</div>${visiting(p)?`<div><span class="pill"><i class="ti ti-plane"></i>Here ${span(p.visit)}</span></div>`:''}</div>
+        <div class="hstack"><span class="pill">Fit: ${s.band.label}</span><button class="pill" data-act="intro"><i class="ti ti-player-play"></i><span id="introL">Watch intro</span></button></div>
+        ${acts}</div></div>
+    ${reached&&p.msg?`<div class="note" style="color:var(--text)"><i class="ti ti-hand-stop" style="color:var(--accent)"></i><span>“${esc(p.msg)}”</span></div>`:''}
+    ${aboutCard(p.n, p.bio)}
+    <div class="hstack">${basics(p)}</div>
+    ${promptCard(...p.pr[0])}
     <div class="card" style="display:flex;flex-direction:column;gap:14px">
       <div><div class="between" style="margin-bottom:10px"><span class="small muted">How your answers fit together</span><b style="color:var(--accent)">${s.band.label}</b></div>
       ${meter(s.band)}
@@ -368,26 +816,41 @@ function profile(p, likedYou){
       <div class="cats">${CONSTRUCTS.filter(c=>!c.private).map(c=>{ const w = categoryWord(s.constructs[c.id]); return `<span>${c.name}</span><span class="w" style="color:${w.id==='shared_strength'?'var(--accent)':w.id==='worth_talking'?'var(--text)':'var(--muted)'}">${w.label}</span>${w.id==='worth_talking'&&TALK[c.id]?`<span class="talk">${TALK[c.id]}</span>`:''}`; }).join('')}</div>
       <p class="small muted">A conversation starter, not a prediction.</p>
     </div>
+    <div class="photo" style="background:hsl(${(p.hue+28)%360} 40% 42%);height:200px"><img src="https://picsum.photos/seed/toward-${p.id}/640/400" alt="" loading="lazy" onerror="this.remove()"></div>
+    ${promptCard(...p.pr[1])}
     <div class="hstack">${p.soc.map(k=>`<span class="pill"><i class="ti ti-brand-${k}"></i>${SOC[k]}</span>`).join('')}</div>
-    <input type="text" id="likeMsg" maxlength="140" placeholder="${likedYou?'Reply to '+p.n:'Add a message to your like'}">
-    <div class="hstack" style="flex-wrap:nowrap"><button class="btn icon" data-act="pass" data-id="${p.id}" aria-label="Pass"><i class="ti ti-x"></i></button><button class="btn primary grow" data-act="like" data-id="${p.id}"><i class="ti ti-heart"></i>${likedYou?'Like back':'Like'}</button></div>`;
+    ${acts}`;
 }
 
 function render(){
   let [name,arg] = S.route.split(':');
-  const gated = ['discover','view','likes','match','chats','chat','travel','me'];
+  const gated = ['discover','view','likes','match','chats','chat','travel','me','prefs','safety','report','preview','answers','settings','delete','reach','person','trip'];
   if(gated.includes(name) && !setupDone()){ S.route='setup'; name='setup'; }
   $('#screen').innerHTML = V[name](arg);
-  const tabs = [['discover','cards','Discover'],['likes','heart','Likes'],['chats','message','Chats'],['travel','plane','Travel'],['me','user','You']];
-  const active = {view:'likes',chat:'chats',match:'discover'}[name]||name;
+  // The logo bar is on every page. The welcome screen shows the large logo instead.
+  // One header row: back button (when there is one), logo, then the page title. Discover shows the name instead.
+  const scr = $('#screen'), tb = $('#topbar'); tb.style.display = name==='welcome' ? 'none' : 'flex';
+  const bk = scr.querySelector(':scope > div:first-child > button[aria-label="Back"]');
+  if(bk) bk.parentElement.remove();
+  const h = scr.firstElementChild && scr.firstElementChild.tagName==='H2' ? scr.firstElementChild : null;
+  if(h) h.remove();
+  tb.innerHTML = `<span class="hstack" style="flex-wrap:nowrap;min-width:0${!bk&&!h&&name!=='about'?';cursor:pointer" data-act="go" data-id="about" role="link" aria-label="Reach for someone real':''}">${bk?bk.outerHTML:''}${logo(30)}${h?`<h2 class="tb-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.innerHTML}</h2>`:`<span class="wordmark">${esc(S.name)}</span>`}</span>` +
+    (name==='discover' ? `<span class="hstack" style="flex-wrap:nowrap"><button class="pill ${S.travel.on?'acc':''}" style="border:0;cursor:pointer" data-act="go" data-id="travel" aria-label="Travel mode, currently ${here()}"><i class="ti ti-${S.travel.on?'plane':'map-pin'}"></i>${here()}</button><button class="btn sm icon" data-act="go" data-id="prefs" aria-label="Preferences"><i class="ti ti-adjustments-horizontal"></i></button></span>`
+     : `<span class="hstack" style="flex-wrap:nowrap">${S.travel.on?`<span class="pill acc"><i class="ti ti-plane"></i>${S.travel.city}</span>`:''}${name==='about'||name==='match'?'':`<button class="pill acc" style="border:0;cursor:pointer" data-act="go" data-id="about" aria-label="Reach for someone real: our ${PROMISES.length} promises"><i class="ti ti-sparkles"></i>${PROMISES.length} promises</button>`}</span>`);
+  const tabs = [['discover','cards','Discover'],['likes','hand-stop','For you'],['chats','heart-handshake','Connections'],['travel','plane','Travel'],['me','user','You']];
+  const active = {view:'likes',chat:'chats',person:'chats',trip:'travel',match:'discover',prefs:'discover',safety:'discover',report:'discover',reach:'discover',preview:'me',answers:'me',settings:'me',delete:'me',about:'me'}[name]||name;
   const n = likesYou().length;
-  $('#tabbar').style.display = setupDone() && gated.includes(name) && name!=='match' ? 'flex' : 'none';
+  $('#tabbar').style.display = setupDone() && (gated.includes(name) || name==='about') && name!=='match' ? 'flex' : 'none';
   $('#tabbar').innerHTML = tabs.map(([r,i,l])=>`<button class="${active===r?'on':''}" data-act="go" data-id="${r}"><i class="ti ti-${i}"></i>${l}${r==='likes'&&n?`<span class="dot">${n}</span>`:''}</button>`).join('');
 }
 
 const A = {
   go: id => go(id),
-  skip: () => { Object.assign(S,{paid:true,verified:true,video:true,answers:Object.fromEntries(ITEMS.map(it=>{ const v=it.options.map(o=>o.value).sort((x,y)=>x-y); return [it.id, v[it.reverse ? Math.floor((v.length-1)*0.3) : Math.ceil((v.length-1)*0.7)]]; }))}); go('discover'); },
+  hback: () => { if(history.state && history.length>1) history.back(); else go(setupDone()?'me':'welcome'); },
+  skip: () => demoStart('w', ALLG),
+  dg: id => { S.dg=id; stay(); },
+  di: id => { const a=S.di, i=a.indexOf(id); if(i<0) a.push(id); else a.splice(i,1); stay(); },
+  startdemo: () => { const e = !S.dg ? 'Choose how you identify.' : !S.di.length ? 'Choose who you want to see.' : ''; if(e){ $('#d-err').textContent=e; return; } demoStart(S.dg, S.di); },
   pay: () => { S.paid=true; toast('Payment complete'); go('setup'); },
   verify: () => { $('#vbtn').disabled=true; $('#vbtn').textContent='Checking…'; setTimeout(()=>{ S.verified=true; toast('Photos verified'); go('setup'); },1200); },
   record: () => { const b=$('#rbtn'); b.disabled=true; let t=0; $('#vf').insertAdjacentHTML('beforeend','<span class="rec" id="rec">0:00</span>'); $('#vfl').textContent='Recording, no filters'; b.textContent='Recording…';
@@ -397,27 +860,90 @@ const A = {
   redo: () => { S.q=0; go('quiz'); },
   intro: () => { const ph=$('#photo'); if(ph.classList.contains('playing')) return; ph.classList.add('playing'); $('#introL').textContent='Playing intro (placeholder)'; setTimeout(()=>{ const x=$('#photo'); if(x){x.classList.remove('playing'); $('#introL').textContent='Watch intro';} },4100); },
   pass: id => { S.seen.push(id); go(byId(id).likes?'likes':'discover'); },
-  like: id => { const p=byId(id), msg=($('#likeMsg').value||'').trim(); S.seen.push(id);
-    if(p.likes||p.back){ const m=[]; if(p.likes&&p.msg) m.push({t:p.msg}); if(msg) m.push({me:1,t:msg}); if(!p.likes&&msg) m.push({t:p.replies[0]}); S.matches[id]=m; go('match:'+id); }
-    else { toast(msg?'Like sent with your message':'Like sent'); go('discover'); } },
+  rc: id => { S.rc=Number(id); const t=$('#reachMsg').value; stay(); const el=$('#reachMsg'); el.value=t; el.dispatchEvent(new Event('input',{bubbles:true})); },
+  lt: id => { S.lt=id; stay(); },
+  // Every reach needs words. Demo rule: people marked back:true, or who reached out first, reach back at once.
+  sendreach: id => { const p=byId(id), el=$('#reachMsg'), msg=el.value.trim();
+    if(msg.length<MIN_REACH){ $('#rc-err').textContent=`Write at least ${MIN_REACH} characters. You have ${msg.length}.`; el.focus(); return; }
+    S.seen.push(id); S.rc=0;
+    if(p.likes||p.back){ const m=[]; if(p.likes) m.push({t:p.msg}); m.push({me:1,t:msg}); if(!p.likes) m.push({t:p.replies[0]}); S.matches[id]=m; go('match:'+id); }
+    else { S.sent.push({id,msg}); toast('Reach sent'); go('discover'); } },
   view: id => go('view:'+id),
   send: id => { const el=$('#chatMsg'), t=el.value.trim(); if(!t){ el.focus(); return; } const m=S.matches[id]; m.push({me:1,t}); go('chat:'+id);
     const p=byId(id), k=m.filter(x=>!x.me&&x.t!==p.msg).length; if(p.replies[k]) setTimeout(()=>{ m.push({t:p.replies[k]}); save(); if(S.route==='chat:'+id) render(); },1000); },
-  travel: () => { S.travel.on=!S.travel.on; go('travel'); },
-  city: id => { S.travel.city=id; S.travel.on=true; go('travel'); },
+  meg: id => { S.me.g=id; stay(); },
+  megoal: id => { S.me.goal=id; stay(); },
+  mekids: id => { S.me.kids = S.me.kids===id ? '' : id; stay(); },
+  addphoto: () => { $('#f-file').click(); },
+  meorient: id => { S.me.orient = S.me.orient===id ? '' : id; stay(); },
+  mestyle: id => { S.me.style=id; stay(); },
+  meinto: id => { const a=S.me.into, i=a.indexOf(id); if(i<0) a.push(id); else if(a.length>1 || $('#f-name')) a.splice(i,1); else { toast('Choose at least one'); return; } stay(); },
+  pstyle: id => { S.prefs.style=id; stay(); },
+  delphoto: id => { S.me.photos.splice(Number(id),1); stay(); },
+  saveme: () => { const m=S.me, age=Number(m.age), was=setupDone();
+    const e = !m.name ? 'Enter your first name.' : !/^\d+$/.test(m.age) ? 'Enter your age as a number.' : age<18 ? 'You must be 18 or older to use '+S.name+'.' : !m.g ? 'Choose how you identify.' : !m.into.length ? "Choose who you're interested in." : !m.style ? 'Choose a relationship style.' : m.photos.length<2 ? 'Add at least 2 photos.' : !Object.keys(m.prompts).length ? 'Answer at least 1 prompt.' : !m.goal ? "Choose what you're looking for." : '';
+    if(e){ save(); const el=$('#f-err'); el.textContent=e; el.scrollIntoView({block:'center'}); return; }
+    m.done=true; toast('Profile saved'); go(was?'me':'setup'); },
+  pgoal: id => { S.prefs.goal=id; stay(); },
+  pkids: id => { S.prefs.kids=id; stay(); },
+  pause: () => { S.paused=!S.paused; toast(S.paused?'Profile paused':'Profile visible again'); stay(); },
+  notif: id => { S.notif[id]=!S.notif[id]; stay(); },
+  block: id => { if(!S.blocked.includes(id)) S.blocked.push(id); delete S.matches[id]; toast(byId(id).n+' blocked'); go('discover'); },
+  unblock: id => { S.blocked=S.blocked.filter(x=>x!==id); toast(byId(id).n+' unblocked'); stay(); },
+  unmatch: id => { delete S.matches[id]; S.sent=S.sent.filter(x=>x.id!==id); if(!S.seen.includes(id)) S.seen.push(id); toast('Connection removed'); go('chats'); },
+  reason: id => { S.rr=id; const d=$('#rdetail').value; stay(); $('#rdetail').value=d; },
+  sendreport: id => { if(!S.rr){ $('#r-err').textContent='Choose a reason first.'; return; }
+    S.reports.push({id, reason:S.rr, detail:$('#rdetail').value.trim()}); S.rr=''; if(!S.blocked.includes(id)) S.blocked.push(id); delete S.matches[id];
+    toast('Report sent. '+byId(id).n+' is blocked.'); go('discover'); },
+  starter: id => { const el=$('#chatMsg'); el.value=id; el.focus(); },
+  tsel: id => { S.travel.sel = S.travel.sel===id ? '' : id; save(); $('#t-list').innerHTML = cityList($('#t-search').value); },
+  explore: id => { S.travel.on=true; S.travel.city=id; S.travel.sel=''; toast('Now exploring '+id); go('travel'); },
+  endtravel: () => { S.travel.on=false; toast('Back home in '+HOME); go('travel'); },
+  ttoggle: id => { S.travel[id]=!S.travel[id]; stay(); },
+  tintent: id => { S.travel.intent = S.travel.intent===id ? '' : id; stay(); },
+  twhen: id => { S.travel.when=id; const a=$('#tr-from').value, b=$('#tr-to').value; stay(); $('#tr-from').value=a; $('#tr-to').value=b; },
+  savetrip: id => { const a=$('#tr-from').value, b=$('#tr-to').value;
+    const e = !a||!b ? 'Choose both dates.' : b<a ? 'Your leaving date is before your arriving date.' : b<iso(TODAY) ? 'Those dates are in the past.' : '';
+    if(e){ $('#tr-err').textContent=e; return; }
+    S.travel.trips.push({id:String(Date.now()),city:id,from:a,to:b,when:S.travel.when}); S.travel.sel=''; toast('Trip to '+id+' saved'); go('travel'); },
+  deltrip: id => { S.travel.trips=S.travel.trips.filter(x=>x.id!==id); toast('Trip removed'); stay(); },
   soc: id => { S.soc[id]=!S.soc[id]; go('me'); },
-  reshuffle: () => { S.seen=S.seen.filter(id=>S.matches[id]); go('discover'); },
+  reshuffle: () => { S.seen=S.seen.filter(id=>S.matches[id]); S.sent=[]; go('discover'); },
   brand: id => { S.brand=id; save(); applyBrand(); },
   theme: () => { S.theme=S.theme==='dark'?'light':'dark'; save(); applyBrand(); },
   reset: () => { const keep={brand:S.brand,name:S.name,theme:S.theme}; S=Object.assign(fresh(),keep); go('welcome'); }
 };
 
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b&&!b.disabled) A[b.dataset.act](b.dataset.id); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b&&!b.disabled){ stash(); A[b.dataset.act](b.dataset.id); } });
+// Photo picker: shrink the chosen image and keep it in this browser only.
+document.addEventListener('change',e=>{ const t=e.target; if(t.id!=='f-file' || !t.files[0]) return;
+  const img = new Image(), url = URL.createObjectURL(t.files[0]);
+  img.onload = () => { const k = Math.min(1, 640/Math.max(img.width,img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url); stash(); S.me.photos.push(c.toDataURL('image/jpeg',0.8)); stay(); };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("Couldn't read that image"); };
+  img.src = url; });
+document.addEventListener('input',e=>{ const f=S.prefs, t=e.target;
+  if(t.id==='t-search'){ $('#t-list').innerHTML = cityList(t.value); return; }
+  if(t.id==='reachMsg'){ const n=t.value.trim().length; $('#rc-count').textContent = n<MIN_REACH ? `At least ${MIN_REACH} characters. ${n} so far.` : 'Good to send.'; $('#rc-err').textContent=''; return; }
+  if(t.id==='r-min'){ f.ageMin=Number(t.value); if(f.ageMax<f.ageMin){ f.ageMax=f.ageMin; $('#r-max').value=f.ageMax; } }
+  else if(t.id==='r-max'){ f.ageMax=Number(t.value); if(f.ageMin>f.ageMax){ f.ageMin=f.ageMax; $('#r-min').value=f.ageMin; } }
+  else if(t.id==='r-dist') f.dist=Number(t.value);
+  else return;
+  $('#ageL').textContent=f.ageMin+' to '+f.ageMax; $('#distL').textContent='up to '+f.dist+' miles'; $('#fitN').textContent=fitText(); save(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='chatMsg') A.send(e.target.dataset.id); });
 $('#brandName').value = S.name;
-$('#brandName').addEventListener('input',e=>{ S.name=e.target.value.trim()||'Toward'; save(); document.title=S.name+' prototype'; if(!document.activeElement.closest('.phone')) render(); });
+$('#brandName').addEventListener('input',e=>{ S.name=e.target.value.trim()||'Reach'; save(); document.title=S.name+' prototype'; if(!document.activeElement.closest('.phone')) render(); });
 
-applyBrand(); render();
+// Demo links: prototype.html?reset=1 starts over; prototype.html?demo=1 skips setup with a sample profile.
+const QP = new URLSearchParams(location.search);
+if(QP.has('reset') || QP.has('demo')){ const keep={brand:S.brand,name:S.name,theme:S.theme}; S=Object.assign(fresh(),keep); }
+applyBrand();
+// ?demo=1 uses a default; ?demo=m:m or ?demo=w:wm picks gender and interests (w, m, n for nonbinary).
+if(QP.has('demo')){ const [g, i] = QP.get('demo').split(':'), key = c => ({w:'w',m:'m',n:'nb'}[c]);
+  if(key(g) && i && [...i].every(key)) demoStart(key(g), [...new Set([...i].map(key))]); else A.skip(); }
+else render();
+history.replaceState({r:S.route},'',location.pathname);
 </script>
 </body>
 </html>
