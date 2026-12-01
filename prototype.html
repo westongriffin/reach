@@ -9,8 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Reach for someone real. A prototype of an honest dating app.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="themeColor" content="#FFFFFF">
 <!-- Opens full screen, without browser bars, when saved to an iPhone or Android home screen. -->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -417,7 +416,8 @@ const BRANDS = {
 const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver',sel:'',trips:[],when:'arrive',showDates:true,homeVisible:false,intent:'',visitors:true},soc:{instagram:true,spotify:false,tiktok:false},me:{name:'',age:'',g:'',gdesc:'',orient:'',into:[],style:'',job:'',bio:'',photos:[],prompts:{},goal:'',kids:'',done:false},prefs:{style:'any',ageMin:21,ageMax:40,dist:25,goal:'any',kids:'any'},blocked:[],reports:[],rr:'',dg:'',di:[],eveHints:true,sent:[],rc:0,lt:'in',paused:false,notif:{likes:true,msgs:true},brand:'calm',name:'Reach',theme:null});
 let S = fresh();
 try{ const saved = JSON.parse(localStorage.getItem('proto11')||'null'); if(saved) S = Object.assign(fresh(),saved); }catch(e){}
-if(!S.theme) S.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+// Light is the default look, whatever the device is set to. Dark is a choice in Settings.
+if(!S.theme) S.theme = 'light';
 const save = () => { try{ localStorage.setItem('proto11',JSON.stringify(S)); }catch(e){} };
 
 const $ = s => document.querySelector(s);
@@ -488,6 +488,7 @@ window.addEventListener('popstate', e => { const r = e.state && e.state.r; if(!r
 function applyBrand(){
   const b = BRANDS[S.brand], dark = S.theme==='dark', r = document.documentElement;
   r.dataset.theme = S.theme;
+  $('#themeColor').content = dark ? '#191817' : '#FFFFFF';
   r.style.setProperty('--accent', dark?b.d:b.l);
   r.style.setProperty('--on-accent', dark?'#111':'#fff');
   r.style.setProperty('--font-head', b.head);
@@ -925,6 +926,7 @@ const V = {
   settings: () => `${back('me')}
     <h2>Settings</h2>
     <div class="card between"><div><b>Pause my profile</b><div class="small muted">Hide from Discover. Your connections stay.</div></div><button class="switch ${S.paused?'on':''}" data-act="pause" aria-label="Pause my profile"></button></div>
+    <div class="card"><h3 style="margin-bottom:8px">Appearance</h3><div class="hstack">${chips({light:'Light',dark:'Dark'},S.theme,'theme')}</div></div>
     <div class="card between"><div><b>Eve's hints</b><div class="small muted">Short prompts that slide out beside Eve</div></div><button class="switch ${S.eveHints?'on':''}" data-act="evehints" aria-label="Eve's hints"></button></div>
     <div class="card"><h3>Notifications</h3>
       <div class="between" style="padding-top:12px"><span>New reaches</span><button class="switch ${S.notif.likes?'on':''}" data-act="notif" data-id="likes" aria-label="Notify me when someone reaches out"></button></div>
@@ -1002,7 +1004,7 @@ function cityList(q){
 }
 // Builds a finished sample account for the chosen gender and interests, then opens Discover.
 function demoStart(g, into){
-  const keep = {brand:S.brand, name:S.name, theme:S.theme}, per = PERSONA[g];
+  const keep = {brand:S.brand, name:S.name, theme:'light'}, per = PERSONA[g];
   S = Object.assign(fresh(), keep, {paid:true, verified:true, video:true,
     me:{name:per.name, age:per.age, g, gdesc:'', orient:orientFor(g,into), into:[...into], style:'mono', job:per.job, bio:'New in town. Big on long walks and bad puns.',
       photos:[PHOTO(per.img),'https://picsum.photos/seed/reach-me1/480/640','https://picsum.photos/seed/reach-me2/480/640'], prompts:{0:'Coffee, a bookstore, and no plans after noon.'}, goal:'long', kids:'open', done:true},
@@ -1015,6 +1017,7 @@ function demoStart(g, into){
   if(mine[0]) S.matches[mine[0].id] = [{me:1,t:'Your profile made me smile. What is the story behind that prompt?'},{t:mine[0].replies[0]},{me:1,t:'Okay, now I am curious. Go on.'},{t:mine[0].replies[1]}];
   if(mine[1]) S.matches[mine[1].id] = [{me:1,t:'I had to say hi after watching your intro video.'},{t:mine[1].replies[0]}];
   S.seen.push(...Object.keys(S.matches));
+  applyBrand();
   go('discover');
 }
 // Each person's photos, in order. PHI remembers which one is showing while you look at them.
@@ -1186,7 +1189,7 @@ const A = {
   soc: id => { S.soc[id]=!S.soc[id]; go('me'); },
   reshuffle: () => { S.seen=S.seen.filter(id=>S.matches[id]); S.sent=[]; go('discover'); },
   brand: id => { S.brand=id; save(); applyBrand(); },
-  theme: () => { S.theme=S.theme==='dark'?'light':'dark'; save(); applyBrand(); },
+  theme: id => { S.theme = id || (S.theme==='dark' ? 'light' : 'dark'); applyBrand(); stay(); },
   reset: () => { const keep={brand:S.brand,name:S.name,theme:S.theme}; S=Object.assign(fresh(),keep); go('welcome'); }
 };
 
