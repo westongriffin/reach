@@ -6,6 +6,7 @@ The rules the prototype follows. Change a rule here first, then in `prototype.ht
 
 - The app is **Reach**. In running text it takes a capital R.
 - The wordmark and page headers are **lowercase**: "reach", "reaching for you", "connections". Names of people and places keep their capital: "trip to Denver".
+- The main action buttons are lowercase too: "reach out" and "reach back".
 - Vocabulary: reach out, reach back, reaching for you, connections. Never "like", "match" (for people), or "swipe". The match meter keeps its name.
 - Claims and research wording follow `docs/mission.md` and Section 1.3 of `docs/methodology-spec.md`.
 
@@ -13,6 +14,14 @@ The rules the prototype follows. Change a rule here first, then in `prototype.ht
 
 - Two rounded bars leaning toward each other, on a teal rounded square.
 - Source geometry and all icon files come from `tools/make_icons.py`.
+
+## Eve
+
+- Eve is Reach's AI guide. Her avatar is the logo's two leaning lines on their own, with no background shape and no outline, so they can move.
+- Four motions: resting (a slow lean), noticing (one line leans toward the other), thinking (the lines trade places), and answering (a short pulse).
+- She is always labelled as an AI, never presented as a person or a therapist.
+- Her voice is warm and a little playful, not all business. She'll suggest "What's your favorite joke?" as readily as a research-based question, and she says which is which.
+- All motion stops for people who have asked their device to reduce motion.
 
 ## Color
 

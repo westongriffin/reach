@@ -101,6 +101,8 @@ input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--
 .photo .over{position:absolute;left:0;right:0;bottom:0;padding:56px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.74));text-align:left;font:var(--fw-regular) var(--fs-body)/1.4 var(--font-body);display:flex;flex-direction:column;gap:8px}
 .photo .nm{font:var(--fw-bold) var(--fs-headline)/1.1 var(--font-head);letter-spacing:-.01em}
 .segs{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px}
+.pz{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;padding:0;cursor:pointer} .pz.l{left:0} .pz.r{right:0}
+.segs{pointer-events:none}
 .segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.45)} .segs i.on{background:#fff}
 .actions{position:sticky;bottom:0;margin:0 -18px -18px;padding:10px 18px 14px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:14px;z-index:2}
 .rb{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;color:var(--muted);flex:none}
@@ -125,6 +127,56 @@ input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--
 .promise span{grid-column:2;color:var(--muted);font-size:var(--fs-body)}
 .wont{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-body);padding:6px 0}
 .wont i{color:var(--muted);font-size:18px;margin-top:2px}
+/* ----- Eve, the AI guide. Her avatar is just the two leaning lines, so it can move. ----- */
+.eve{position:relative;display:inline-block;width:var(--s,44px);height:var(--s,44px);flex:none}
+.eve i{position:absolute;top:8%;width:24%;height:84%;border-radius:999px;background:var(--accent);transform-origin:50% 60%}
+.eve i:first-child{left:22%;transform:rotate(14deg)}
+.eve i:last-child{left:54%;background:color-mix(in srgb,var(--accent) 58%,var(--surface));transform:rotate(-14deg)}
+@keyframes eL{0%,100%{transform:rotate(14deg)}50%{transform:rotate(8deg)}}
+@keyframes eR{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-8deg)}}
+@keyframes nL{0%,100%{transform:rotate(14deg)}40%,60%{transform:rotate(24deg) translateY(-8%)}}
+@keyframes nR{0%,100%{transform:rotate(-14deg)}40%,60%{transform:rotate(-6deg) translateY(-8%)}}
+@keyframes tL{0%,100%{transform:rotate(14deg) translateY(0)}50%{transform:rotate(14deg) translateY(-16%)}}
+@keyframes tR{0%,100%{transform:rotate(-14deg) translateY(-16%)}50%{transform:rotate(-14deg) translateY(0)}}
+@keyframes sL{0%,100%{transform:rotate(14deg) scaleY(1)}50%{transform:rotate(17deg) scaleY(.88)}}
+@keyframes sR{0%,100%{transform:rotate(-14deg) scaleY(1)}50%{transform:rotate(-17deg) scaleY(.88)}}
+.eve.idle i:first-child{animation:eL 3.4s ease-in-out infinite} .eve.idle i:last-child{animation:eR 3.4s ease-in-out infinite}
+.eve.notice i:first-child{animation:nL 2.6s ease-in-out infinite} .eve.notice i:last-child{animation:nR 2.6s ease-in-out infinite}
+.eve.think i:first-child{animation:tL .9s ease-in-out infinite} .eve.think i:last-child{animation:tR .9s ease-in-out infinite}
+.eve.speak i:first-child{animation:sL .45s ease-in-out 6} .eve.speak i:last-child{animation:sR .45s ease-in-out 6}
+@keyframes nudge{0%{opacity:0;transform:translateX(8px)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(8px)}}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.evefab{position:absolute;right:10px;z-index:4;display:flex;align-items:center;gap:6px;background:none;border:0;padding:4px;cursor:pointer}
+.evefab .nud{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:var(--fs-small);animation:nudge 6s ease-in-out 1.2s 1 both}
+.evescrim{position:absolute;inset:0;background:rgba(0,0,0,.3);z-index:5}
+.evesheet{position:absolute;left:8px;right:8px;z-index:6;max-height:76%;display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px}
+.evelog{flex:1;min-height:90px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px}
+.evelog>*{flex-shrink:0}
+.evelog .bubble{max-width:92%}
+.evesrc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.evecard{background:#04342C;color:#E1F5EE;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.evecard b{color:#fff}
+.evecard .eve i{background:#9FE1CB} .evecard .eve i:last-child{background:#5DCAA5}
+.evebars{display:flex;align-items:flex-end;gap:6px;height:64px}
+.evebars span{flex:1;border-radius:6px}
+.evequote{background:rgba(255,255,255,.1);border-radius:12px;padding:9px 11px;color:#fff}
+.evealt{background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:6px 14px;font-size:var(--fs-small);font-weight:var(--fw-semi);cursor:pointer}
+.evecta{align-self:flex-start;background:#fff;color:#04342C;border:0;border-radius:999px;padding:7px 14px;font-weight:var(--fw-bold);font-size:var(--fs-small);cursor:pointer}
+.evechip{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--accent);border-radius:999px;padding:10px 16px;background:var(--surface);color:var(--accent);font-size:var(--fs-lead);font-weight:var(--fw-bold);cursor:pointer}
+.evechip .ti{animation:tw 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.eve i,.evechip .ti{animation:none!important}.evefab .nud{animation:none;opacity:1}}
+/* ----- Photo gallery on profiles, and the full-screen viewer it opens. ----- */
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:236px}
+.gal button{position:relative;border:0;padding:0;border-radius:calc(var(--radius) * .6);overflow:hidden;background:var(--sunken);cursor:pointer}
+.gal button:first-child{grid-row:1/3}
+.gal img,.vw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .more{position:absolute;inset:0;background:rgba(0,0,0,.52);color:#fff;display:flex;align-items:center;justify-content:center;font:var(--fw-bold) var(--fs-title) var(--font-head)}
+.vw{position:absolute;inset:0;z-index:8;background:#0b0b0b;color:#fff;display:flex;flex-direction:column}
+.vw .top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-size:var(--fs-small)}
+.vw .stage{position:relative;flex:1;margin:0 10px;border-radius:var(--radius);overflow:hidden;background:#1a1a1a}
+.vw .stage img{object-fit:contain}
+.vw .cap{padding:14px 18px 22px;text-align:center;min-height:62px}
+.vw .x{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .field{display:flex;flex-direction:column;gap:6px}
 .field>label{font-size:var(--fs-small);font-weight:var(--fw-semi)}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:var(--fs-small);text-align:left}
@@ -197,6 +249,8 @@ textarea{border-radius:min(var(--radius),18px);min-height:92px}
   <div id="screen"></div>
   <nav class="tabbar" id="tabbar"></nav>
   <div class="toast" id="toast"></div>
+  <div id="eve"></div>
+  <div id="viewer"></div>
 </div>
 
 <aside class="panel">
@@ -267,8 +321,9 @@ const span = t => t.from===t.to ? dfmt(t.from) : `${dfmt(t.from)} to ${dfmt(t.to
 // Demo visitors: people from other cities with a trip to your home city.
 // Demo visitors are marked on the cast below.
 const SOC = {instagram:'Instagram',spotify:'Spotify',tiktok:'TikTok',linkedin:'LinkedIn'};
-const PHOTO = n => `https://i.pravatar.cc/900?img=${n}`;
-// ----- Demo cast: 48 made-up people, generated the same way every time so saved demos keep working. -----
+// Two placeholder-portrait services: a number is a pravatar.cc image, 'f12' or 'm7' is an xsgames.co one.
+const PHOTO = n => typeof n==='number' ? `https://i.pravatar.cc/900?img=${n}` : `https://xsgames.co/randomusers/assets/avatars/${n[0]==='f'?'female':'male'}/${n.slice(1)}.jpg`;
+// ----- Demo cast: 93 made-up people, generated the same way every time so saved demos keep working. -----
 const ALLG = ['w','m','nb'];
 // Orientation label that fits a gender and who they're interested in.
 function orientFor(g, into){
@@ -283,18 +338,18 @@ function orientFor(g, into){
 }
 const CAST = {
   names: {
-    w: ['Maya','Priya','Inés','Nora','Lena','Sofia','Hannah','Zoe','Aaliyah','Camille','Grace','Mei','Tessa','Naomi','Elena','Ruby','Imani','Clara','Jade','Freya'],
-    m: ['Devon','Cole','Theo','Jordan','Sam','Marcus','Diego','Owen','Kai','Luca','Andre','Felix','Noah','Mateo','Ravi','Elias','Jonah','Miles','Omar','Finn'],
-    nb: ['Alex','Ezra','Rowan','Sage','Quinn','River','Avery','Emery']
+    w: ['Maya','Priya','Inés','Nora','Lena','Sofia','Hannah','Zoe','Aaliyah','Camille','Grace','Mei','Tessa','Naomi','Elena','Ruby','Imani','Clara','Jade','Freya', 'Olivia','Amara','Leila','Hazel','Ivy','Nina','Rosa','Tara','Violet','Wren','Yara','Daphne','Esme','Greta','Lucia'],
+    m: ['Devon','Cole','Theo','Jordan','Sam','Marcus','Diego','Owen','Kai','Luca','Andre','Felix','Noah','Mateo','Ravi','Elias','Jonah','Miles','Omar','Finn', 'Adrian','Ben','Caleb','Dante','Eli','Gabriel','Hugo','Isaac','Jasper','Kofi','Leo','Malik','Nico','Rafael','Silas'],
+    nb: ['Alex','Ezra','Rowan','Sage','Quinn','River','Avery','Emery', 'Blake','Casey','Arden','Ellis','Finley','Harper','Indigo','Jules','Kit','Lane','Morgan','Oakley','Phoenix','Reese','Sky']
   },
   // Placeholder stock portraits (pravatar.cc image numbers).
   img: {
-    w: [26,16,44,36,32,5,9,19,20,21,23,24,27,28,29,30,31,34,38,40],
-    m: [13,53,12,59,58,3,8,11,14,18,33,51,54,55,56,57,60,61,64,68],
-    nb: [45,25,41,42,43,46,48,10]
+    w: [26,16,44,36,32,5,9,19,20,21,23,24,27,28,29,30,31,34,38,40, 'f0','f1','f2','f4','f5','f6','f7','f9','f10','f11','f12','f15','f17','f18','f19'],
+    m: [13,53,12,59,58,3,8,11,14,18,33,51,54,55,56,57,60,61,64,68, 'm0','m1','m2','m3','m5','m6','m7','m8','m10','m11','m14','m16','m18','m20','m24'],
+    nb: [45,25,41,42,43,46,48,10, 'f3','m4','f14','m9','f20','m19','f21','m21','f22','m28','f23','m29','f31','m36','f34']
   },
   jobs: ['Physical therapist','Architect','Nurse','Line cook','Ski instructor','Brewer','Lawyer','Designer','Session singer','Product designer','Teacher','Photographer','Software engineer','Vet tech','Florist','Journalist','Carpenter','Barista','Data analyst','Paramedic','Librarian','Chef','Yoga teacher','Electrician'],
-  bios: ['Trail runner, amateur baker, will absolutely judge your taco order.','Board games, live music, and one very spoiled dog.','Night shifts. If we connect, expect memes at 3am.','Climber and part-time van resident.','Snow season is my whole personality from November to April.','Bad at pool, good at trivia.','Improv on Thursdays, crosswords on Sundays.','Bike routes with no traffic lights, please.','Yes, I will ask what you listen to.','Weekend cyclist. Calls my mom every Sunday.','Big on farmers markets and slow dinners.','Coffee snob, sorry in advance.','I will beat you at Mario Kart and feel bad about it.','Three plants alive and counting.','Looking for someone to split the last dumpling with.','Reads the plaque at every historical marker.','Makes a great playlist and a decent omelette.','Recovering night owl. Morning hikes are growing on me.','Will plan the whole trip, including snacks.','Always up for a long walk and a longer conversation.','Karaoke enthusiast with one reliable song.','Building a tiny library on my street.','Cooks for a crowd, even when it is just two of us.','Lake days, dive bars, and bad puns.'],
+  bios: ['Trail runner, amateur baker, will absolutely judge your taco order.','Board games, live music, and one very spoiled dog.','Night shifts. If we connect, expect memes at 3am.','Climber and part-time van resident.','Snow season is my whole personality from November to April.','Bad at pool, good at trivia.','Improv on Thursdays, crosswords on Sundays.','Bike routes with no traffic lights, please.','Yes, I will ask what you listen to.','Weekend cyclist. Calls my mom every Sunday.','Big on farmers markets and slow dinners.','Coffee snob, sorry in advance.','I will beat you at Mario Kart and feel bad about it.','Three plants alive and counting.','Looking for someone to split the last dumpling with.','Reads the plaque at every historical marker.','Makes a great playlist and a decent omelette.','Recovering night owl. Morning hikes are growing on me.','Will plan the whole trip, including snacks.','Always up for a long walk and a longer conversation.','Karaoke enthusiast with one reliable song.','Building a tiny library on my street.','Cooks for a crowd, even when it is just two of us.','Lake days, dive bars, and bad puns.','Still learning to parallel park. Great at directions.','Sunday crossword in pen. Monday regret.','Will always stop to pet the dog.','Thrift store regular with strong opinions on lamps.','Early riser, slow coffee, fast walker.','Amateur potter. Everyone I know owns a wobbly mug.','Knows one magic trick and will absolutely do it.','Community garden plot number twelve.','Road trips with no playlist skips.','Learning the guitar, slowly and loudly.','Believes soup is a year-round food.','Museum membership, mostly for the gift shop.'],
   ans: [
     ['Farmers market, a long run, then baking something too ambitious.','Dog park, record store, cooking for friends.','Up early, on a wall by nine, tacos by two.','Trivia brunch and a nap I do not apologize for.','Riding until we find a good bakery.','Slow coffee, a thrift store, live music at night.','Long ride, big breakfast, calling my mom.','Farmers market, then a slow dinner with friends.','Pancakes, a paperback, and nowhere to be.','A hike that ends at a taco truck.','Flea market, then repotting something I should not have bought.','Sleeping in, then a museum with someone curious.'],
     ['Mid-century buildings and complicated board games.','True crime podcasts and houseplants I cannot keep alive.','Knife sharpening. I know.','Snow forecasts. I will show you the radar.','Yeast. It is more interesting than it sounds.','Improv, crosswords, and a well-argued point.','Typefaces and quiet bike routes.','Chairs. Ask me about chairs.','Film cameras and single-origin anything.','Bird calls. I am getting better.','Old maps and where the streets got their names.','Sourdough starters, each with a name.'],
@@ -337,6 +392,13 @@ const P = (() => {
     add('m', city, ALLG, j === 1 ? {visit:{city:'Austin', from:iso(addDays(9)), to:iso(addDays(12))}} : null);
     if(j < 2) add('nb', city, ALLG);
   });
+  // Second wave: 15 more of each gender. Added after the first wave so earlier people keep their ids and photos.
+  const nbPat = [ALLG, ALLG, ['w','nb'], ['m','nb'], ['nb'], ['w','m'], ALLG, ['m','nb'], ['w','nb']];
+  for(let i = 0; i < 9; i++){ add('w','Austin',CAST.pat.w[i]); add('m','Austin',CAST.pat.m[i]); add('nb','Austin',nbPat[i]); }
+  ['w','m','nb','w','m','nb'].forEach((g, j) => add(g, 'Austin', ALLG, {likes:true, msg:CAST.msgs[(j + 3) % CAST.msgs.length], lean:0.3 + 0.09 * j}));
+  ['Denver','Chicago','Nashville','New York'].forEach((city, j) => {
+    add('w', city, j % 2 ? ['w'] : ['m','nb']); add('m', city, j % 2 ? ['m'] : ['w','nb']); add('nb', city, ALLG);
+  });
   return out;
 })();
 // Sample profiles for the demo user, by gender.
@@ -352,11 +414,11 @@ const BRANDS = {
   mono:{label:'Minimal',desc:'System sans, ink, square',l:'#141414',d:'#F2F2F2',head:'system-ui,-apple-system,sans-serif',r:4}
 };
 
-const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver',sel:'',trips:[],when:'arrive',showDates:true,homeVisible:false,intent:'',visitors:true},soc:{instagram:true,spotify:false,tiktok:false},me:{name:'',age:'',g:'',gdesc:'',orient:'',into:[],style:'',job:'',bio:'',photos:[],prompts:{},goal:'',kids:'',done:false},prefs:{style:'any',ageMin:21,ageMax:40,dist:25,goal:'any',kids:'any'},blocked:[],reports:[],rr:'',dg:'',di:[],sent:[],rc:0,lt:'in',paused:false,notif:{likes:true,msgs:true},brand:'calm',name:'Reach',theme:null});
+const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver',sel:'',trips:[],when:'arrive',showDates:true,homeVisible:false,intent:'',visitors:true},soc:{instagram:true,spotify:false,tiktok:false},me:{name:'',age:'',g:'',gdesc:'',orient:'',into:[],style:'',job:'',bio:'',photos:[],prompts:{},goal:'',kids:'',done:false},prefs:{style:'any',ageMin:21,ageMax:40,dist:25,goal:'any',kids:'any'},blocked:[],reports:[],rr:'',dg:'',di:[],eveHints:true,sent:[],rc:0,lt:'in',paused:false,notif:{likes:true,msgs:true},brand:'calm',name:'Reach',theme:null});
 let S = fresh();
-try{ const saved = JSON.parse(localStorage.getItem('proto10')||'null'); if(saved) S = Object.assign(fresh(),saved); }catch(e){}
+try{ const saved = JSON.parse(localStorage.getItem('proto11')||'null'); if(saved) S = Object.assign(fresh(),saved); }catch(e){}
 if(!S.theme) S.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-const save = () => { try{ localStorage.setItem('proto10',JSON.stringify(S)); }catch(e){} };
+const save = () => { try{ localStorage.setItem('proto11',JSON.stringify(S)); }catch(e){} };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -434,6 +496,163 @@ function applyBrand(){
   $('#brands').innerHTML = Object.entries(BRANDS).map(([k,v])=>`<button class="swatch ${k===S.brand?'on':''}" data-act="brand" data-id="${k}"><b style="background:${dark?v.d:v.l}"></b><span><span style="display:block;font-weight:var(--fw-semi)">${v.label}</span><span class="small muted">${v.desc}</span></span></button>`).join('');
   document.title = S.name + ' prototype';
 }
+
+// ===== Eve, Reach's AI guide (scripted for this prototype) =====
+// A real Eve would send each question to an AI model from a server, with her instructions and verified documents.
+// Here she answers a fixed list. Every fact and citation below comes from docs/methodology-spec.md or docs/mission.md.
+const eve = (px, state, ring) => `<span class="eve ${state||'idle'}${ring?' ring':''}" style="--s:${px}px" aria-hidden="true"><i></i><i></i></span>`;
+const EVE = {open:false, msgs:[], chips:[], busy:false, ctxKey:'', nudged:new Set(), prefill:'', idea:{}};
+const NUDGE = {discover:'Curious how you two fit?', view:'Wondering what to say back?', likes:'Wondering what to say back?', chats:'Ask me about connections', travel:'Questions about travel?', me:'Ask me anything', quiz:'Wondering why I ask?', about:'Ask me about the research'};
+const EVE_ROUTES = ['discover','view','person','likes','chats','travel','me','prefs','settings','answers','preview','about','quiz','quizintro'];
+const KB = {
+  what: {q:'What is Reach?', k:['what is reach','how does reach work','how does this work','how it works'],
+    a:"Reach is a dating app built around one moment: someone reaches out, and the other person reaches back. Everyone has verified photos, an unfiltered intro video, and answers to 30 questions about how they handle closeness and conflict. You pay once and everything is included.", next:['words','meter','bid']},
+  words: {q:'Why does every reach need words?', k:['words','10 characters','ten characters','blank','message with','why write','why do i have to write'],
+    a:`A reach has to include at least ${MIN_REACH} characters of your own, so nobody can reach out with an empty tap. Ten characters is a low floor that stops blank reaches. It isn't a number from research, and I can't claim a written first message leads to better relationships.`, next:['bid','reaching']},
+  bid: {q:"What's a bid?", k:['bid','turning toward','turn toward','name come','why is it called','named'],
+    a:'"Bid" is the Gottmans\' word for a small attempt to get someone\'s attention, and "turning toward" means noticing it and responding. In one study of 49 newlywed couples, everyday turning toward at dinner was linked to more positive feeling during later conflict. Calling a stranger\'s reach a bid is our metaphor. That research watched couples who were already together.', src:['Driver and Gottman, 2004'], next:['gottman','proven']},
+  meter: {q:'What is the match meter?', k:['match meter','meter','how your answers fit','fit together','compatib'],
+    a:"The match meter shows how your answers and another person's answers fit together across eight areas, such as how you argue and how you make up. It shows one of five words, from \"Some overlap\" to \"Exceptional,\" and never a number. It's a conversation starter, not a prediction.", next:['band','predict','numbers']},
+  band: {q:'What do the meter words mean?', k:['very strong','strong mean','some overlap','exceptional','good mean','what does good','band','the word','meter word'],
+    a:'There are five words: Some overlap, Good, Strong, Very strong, and Exceptional. A higher word means your answers line up in more areas. "Exceptional" is only used when no area is weak. The cut-offs are provisional until we\'ve tested them with real people, and a lower word doesn\'t mean a relationship can\'t work.', next:['worth','predict']},
+  worth: {q:'What does "Worth talking about" mean?', k:['worth talking','shared strength','solid','category','categories'],
+    a:'Each area shows one of three phrases. "A shared strength" means your answers fit well there. "Solid" is the middle. "Worth talking about" means your answers differ, which is not a warning: plenty of good couples answer differently. It comes with a question you could ask them.', next:['band','answers']},
+  answers: {q:'Can anyone see my answers?', k:['see my answers','my answers','private','privacy','who sees','who can see','can they see'],
+    a:"No. Other people never see your individual answers. They only see the words on the match meter. One area, steadiness, is never shown to anyone else at all, because it's close to mental-health information. You can retake your answers whenever you like.", next:['steadiness','decide']},
+  predict: {q:'Does the meter predict whether we\'ll work out?', k:['predict','will we','work out','last','chemistry','attract','soulmate','the one'],
+    a:"No. In a speed-dating study using more than 100 questionnaire measures, models couldn't predict which specific pairs would be drawn to each other. Across 43 datasets and more than 11,000 couples, how a relationship goes depended mostly on things that only exist once you're in it, like feeling appreciated. So I can show where your answers fit. I can't tell you about chemistry.", src:['Joel, Eastwick and Finkel, 2017','Joel et al., 2020'], next:['proven','numbers']},
+  proven: {q:'Is this scientifically proven?', k:['proven','scientific','validated','evidence','does it work','really work','accurate'],
+    a:"No, and we won't say it is. The questions draw on published research, but that research mostly watched couples who were already together. Using it to match people who haven't met is our own extrapolation, and a major review found little evidence that matching algorithms work. We're testing ours and will report what we find.", src:['Finkel et al., 2012','Heyman and Slep, 2001'], next:['predict','gottman']},
+  numbers: {q:'Why words and no percentage?', k:['percent','percentage','number','score','why words','no number'],
+    a:"Because a percentage would claim a precision nobody has. The difference between two close numbers wouldn't mean anything, but it would look like it did. Words are honest about how rough this is. Reach will never put a number or a ranking on a person.", next:['band','predict']},
+  gottman: {q:'Are you affiliated with the Gottmans?', k:['gottman','affiliat','endorse','institute','partner with'],
+    a:"No. Reach draws on published research by John and Julie Gottman on conflict, repair, and connection, but it's fully independent. It isn't affiliated with or endorsed by them or by The Gottman Institute.", next:['bid','proven']},
+  pay: {q:'Why do I pay once?', k:['pay','price','cost','subscription','premium','charge','money','free'],
+    a:`You make one payment of ${PRICE} and get every feature, with no subscription and no premium tier. A one-time charge also makes fake accounts more costly to create. That's a business choice, not a research finding, and it doesn't make the app bot-free.`, next:['verify','reaching']},
+  verify: {q:'How do verification and the intro video work?', k:['verif','selfie','video','filter','fake','real people','bots','catfish'],
+    a:"Everyone takes a live selfie that's checked against their profile photos, and records a short intro video inside the app, where filters and uploads are turned off. The idea is that who you meet should be who shows up. That this narrows the gap between a profile and a person is our reasoning, not something a study has shown.", next:['pay','what']},
+  reaching: {q:'What is "Reaching for you"?', k:['reaching for you','who reached','who likes','for you tab','inbox'],
+    a:"It's the list of everyone who has reached out to you, with the words they wrote. You never pay extra to see it. You can reach back with your own words, or choose \"Not now.\"", next:['connect','words']},
+  connect: {q:'What is a connection?', k:['connection','connect','matched','reach back','reached each other'],
+    a:"A connection is a reach that was answered with a reach back, in either direction. It keeps the person's profile and your chat together under Connections. You can remove a connection, or report or block someone, from the menu on their profile or chat.", next:['reaching','starter']},
+  travel: {q:'How does travel work?', k:['travel','trip','visiting','another city','visitor'],
+    a:"Travel lets you explore another city now, or plan a trip with dates. People there see you as visiting, with your dates if you choose to show them. You can also see visitors coming to your own city. It's included, with no extra charge.", next:['pay','what']},
+  decide: {q:'Does the meter decide who I see?', k:['decide who','rank','hide','filter people','algorithm','who i see','order'],
+    a:"No. Today the match meter is shown to you and that's all. It doesn't hide or rank anyone. Who you see depends on your own preferences, such as who you're interested in, age, and distance. If that ever changes, Reach has promised to tell you first.", next:['answers','numbers']},
+  questions: {q:'How were the questions chosen?', k:['questions chosen','how were the questions','who wrote','30 questions','why 30','right answer','retake'],
+    a:"There are 30 questions across eight areas. Five are habits that help any couple, like raising problems gently and making up. Three have no right answer, like how you argue, where what matters is how alike you are. The wording is Reach's own and still has to be tested with real people before we lean on it.", next:['scoring','answers']},
+  scoring: {q:'How are two people\'s answers combined?', k:['combined','scor','calculate','how do you compare','weakest','lower'],
+    a:"For habits, the pair's result leans toward the lower of the two people, so one strong partner can't hide a weak spot. For styles with no right answer, it's about how close your answers are. Those rules are design choices we plan to test against simpler ones.", next:['questions','predict']},
+  steadiness: {q:'What is steadiness, and why is it hidden?', k:['steadiness','steady','mood','anxious','attachment','mental health'],
+    a:"Steadiness covers things like how quickly you bounce back and how comfortable you are with closeness. Traits like these were among the stronger individual predictors of relationship quality across 43 datasets, though the effects are small. It counts toward the overall word but is never shown to anyone else, because it's close to mental-health information.", src:['Joel et al., 2020','Malouff et al., 2010'], next:['answers','scoring']},
+  inclusive: {q:'Does this work for same-sex or open relationships?', k:['gay','lesbian','bisexual','queer','same-sex','same sex','open relationship','poly','non-monog','nonbinary'],
+    a:"The questions say \"partner\" and never assume anyone's gender, and you choose who you're interested in and your relationship style. I should be honest about the research, though: much of it studied heterosexual, monogamous couples, and one well-known finding came from a single sample of heterosexual newlyweds. Applying it more widely is an extrapolation.", src:['Gottman, Coan, Carrère and Swanson, 1998'], next:['proven','questions']},
+  eve: {q:'Who are you?', k:['who are you','are you real','are you a person','are you human','are you an ai','your name','eve'],
+    a:"I'm Eve, Reach's AI guide to the app and the research behind it. I'm not a person, and I'm not a therapist. I can also help you find something to say, from a silly opener to a real question. In this prototype I answer a set list of questions. The real version would answer from Reach's verified research notes and say so when it doesn't know.", next:['what','proven']},
+  starter: {q:'What makes a good first message?', k:['what should i say','first message','opener','conversation starter','what to say','say back','stuck','ice breaker','icebreaker'],
+    a:"Honestly? Something you'd enjoy hearing the answer to. It doesn't have to be deep. \"What's your favorite joke?\" is a great first message. So is asking about something they wrote on their profile. If you want something with more to it, try \"What small thing makes you feel noticed?\" On any profile, tap \"See what Eve sees\" and I'll give you a few to pick from.", next:['fun','words','worth']},
+  fun: {q:'Give me a fun opener', k:['fun','funny','joke','light','playful','silly','flirt'],
+    a:"Happy to. Try one of these: \"What's your favorite joke?\" \"What's your hill to die on about pizza?\" \"What's your go-to karaoke song?\" None of these come from a study. They're just good ways to find out if someone makes you laugh, which matters too.", next:['starter','words']},
+  // One "why do you ask this?" answer per question area, used on the quiz.
+  why_conflict_style: {q:'Why do you ask how I argue?', k:['how i argue','conflict style','argue','avoid conflict'],
+    a:"Because people differ in how readily they take on a disagreement, from avoiding it to arguing with heat, and no style is wrong. In a survey of 1,983 couples, the hardest mix was one person who avoids conflict with one who argues intensely. That study asked couples who were already together.", src:['Gottman, 1993','Busby and Holman, 2009'], next:['answers','questions']},
+  why_startup: {q:'Why do you ask how I raise problems?', k:['raise','start-up','startup','criticism','contempt','bring up'],
+    a:"Because how a hard conversation starts tends to shape how it goes. In the Gottmans' work, opening with blame or contempt was a warning sign, and opening gently with feelings and needs was the remedy. One caution: a later study of newlyweds found communication often followed satisfaction instead of causing it.", src:['Gottman and Levenson, 1992','Lavner, Karney and Bradbury, 2016'], next:['answers','questions']},
+  why_repair: {q:'Why do you ask about making up?', k:['making up','repair','defensive','calm down','flooding','stonewall'],
+    a:"Because every couple argues, and what seems to matter is whether they can stop a fight from spiralling: offering or accepting a peace offering, not getting defensive, and calming down instead of shutting down. Those findings came from watching couples in a lab, not from questionnaires.", src:['Gottman, Coan, Carrère and Swanson, 1998'], next:['answers','questions']},
+  why_turning_toward: {q:'Why do you ask about small moments?', k:['small moments','attention','appreciat','love map','notice'],
+    a:"Because small everyday responses add up. In 49 newlywed couples, turning toward each other at dinner was linked to more positive feeling during later conflict. Feeling appreciated was also one of the strongest predictors of relationship quality across 43 datasets, though that's measured inside a relationship.", src:['Driver and Gottman, 2004','Joel et al., 2020'], next:['bid','answers']},
+  why_influence: {q:'Why do you ask about changing my mind?', k:['influence','change my mind','give and take','decision'],
+    a:"Because being willing to let a partner's view change your decisions was linked to stable, happy marriages in one well-known study of newlyweds. I should flag that the finding was specific to husbands in heterosexual couples. Reach applies it to everyone, which is an extrapolation.", src:['Gottman, Coan, Carrère and Swanson, 1998'], next:['inclusive','answers']},
+  why_steadiness: {q:'Why do you ask about my moods?', k:['moods','mood swing','bounce back','pull back'],
+    a:"Because emotional steadiness and comfort with closeness were among the stronger individual predictors of relationship quality across 43 datasets, although the effects are small. This area is never shown to anyone else. It only counts toward the overall word.", src:['Joel et al., 2020','Malouff et al., 2010'], next:['steadiness','answers']},
+  why_meta_emotion: {q:'Why do you ask how I handle feelings?', k:['handle feelings','talk through','feelings'],
+    a:"Because people differ in whether feelings are something to talk through or to move past, and a mismatch can be frustrating. I should be upfront that the core research here is about parents and children. Applying it to couples is the most speculative part of the questions, so it counts the least.", src:['Gottman, Katz and Hooven, 1996'], next:['scoring','answers']},
+  why_shared_meaning: {q:'Why do you ask about the life I want?', k:['life i want','rituals','shared life','goals','weekend','five years'],
+    a:"Because the Gottmans describe shared meaning, such as rituals, goals, and supporting each other's dreams, as the top floor of a strong relationship. The evidence that matching on these helps is thin: being similar matters less once people know each other, and what people say they want predicts real attraction poorly.", src:['Gottman and Silver, 1999','Montoya, Horton and Kirchner, 2008'], next:['predict','answers']}
+};
+// Guardrails come before everything else.
+const EVE_CRISIS = /suicid|kill myself|end my life|hurt myself|self.?harm|abus|hits me|hit me|afraid of (him|her|them)|unsafe|stalk|threaten|assault|rape/i;
+const EVE_PERSONAL = /should i (date|reach|message|text|break|stay|leave)|does (he|she|they) like|is (he|she|they) (into|interested)|into me|red flag|is (this|he|she) (toxic|a narcissist)|my (ex|boyfriend|girlfriend|husband|wife|partner) /i;
+function eveAnswer(text){
+  if(EVE_CRISIS.test(text)) return {t:"I'm an AI guide to this app, and I'm not the right help for this. If you're in danger, call your local emergency number now. In the US, you can call or text 988 to reach the Suicide and Crisis Lifeline, or call the National Domestic Violence Hotline at 1-800-799-7233. If someone on Reach has made you feel unsafe, use Report or Block from the menu on their profile.", next:['connect','eve']};
+  if(EVE_PERSONAL.test(text)) return {t:"That's not something I can tell you. I can't read a specific person, and no questionnaire can say whether two people will work. What I can do is explain what the match meter shows, or hand you a good opener, light or serious.", next:['fun','starter','predict']};
+  const t = text.toLowerCase(); let best = null, bestN = 0;
+  for(const [id, e] of Object.entries(KB)){ const n = e.k.filter(k => t.includes(k)).length; if(n > bestN){ best = id; bestN = n; } }
+  if(best) return {t:KB[best].a, src:KB[best].src, next:KB[best].next};
+  return {t:"I can't answer that one in this demo. Here I work from a set list of questions about Reach and the research behind it. Try one of these.", next:['what','meter','answers','proven']};
+}
+function eveCtx(){
+  const [name, arg] = S.route.split(':');
+  const p = name==='discover' ? deck()[0] : (name==='view' || name==='person') ? byId(arg) : null;
+  if(p) return {key:name+':'+p.id, p, t:`This is ${p.n}. Your answers and theirs fit: ${score(p).band.label.toLowerCase()}. Want to see what I notice, or ask me something?`, chips:[['insight:'+p.id,'See what you notice'],['fun','Give me a fun opener'],['band','What does that word mean?']]};
+  if(name==='likes') return {key:name, t:`${likesYou().length || 'No'} ${likesYou().length===1?'person is':'people are'} reaching for you right now. Ask me how reaching works, or what to say back.`, chips:[['fun','Give me a fun opener'],['starter','What makes a good first message?'],['reaching','What is "Reaching for you"?']]};
+  if(name==='chats') return {key:name, t:"These are your connections: people you've reached, who reached back. What would you like to know?", chips:[['fun','Give me a fun opener'],['connect','What is a connection?'],['predict',"Does the meter predict if we'll work?"]]};
+  if(name==='travel') return {key:name, t:"Travel lets you meet people where you're going. Ask away.", chips:[['travel','How does travel work?'],['pay','Is travel really included?'],['decide','Does the meter decide who I see?']]};
+  if(name==='quiz'){ const c = CONSTRUCTS.find(x=>x.id===ITEMS[S.q].construct); return {key:'quiz:'+c.id, t:`This question is about "${c.name.toLowerCase()}." There are no right answers. Want to know why I ask?`, chips:[['why_'+c.id,'Why do you ask this?'],['answers','Who sees my answers?'],['questions','How were the questions chosen?']]}; }
+  if(name==='about') return {key:name, t:"This page is Reach's promises and the idea behind the name. I can go deeper on any of it.", chips:[['proven','Is this scientifically proven?'],['bid',"What's a bid?"],['gottman','Are you affiliated with the Gottmans?']]};
+  return {key:name, t:"Hi, I'm Eve, Reach's AI guide. Ask me how the app works or about the research behind it.", chips:[['what','What is Reach?'],['meter','What is the match meter?'],['answers','Can anyone see my answers?']]};
+}
+// Eve's opener ideas mix three kinds, so she isn't all business: something light, something from the person's own profile, and something real from the research areas.
+const LIGHT = ["What's your favorite joke?","What's the best thing you ate this month?","What song do you have on repeat right now?","What's a small thing that made you laugh this week?","Window seat or aisle, and why are you right?","What would you cook to impress someone?","What's a movie you can quote start to finish?","What's your go-to karaoke song?","Dogs, cats, or something stranger?","What's the most useless talent you have?","What's your hill to die on about pizza?","What did you want to be when you were eight?"];
+function ideasFor(p){ const k = P.indexOf(p); return [
+  {kind:'Something light', t:LIGHT[k % LIGHT.length]},
+  {kind:'From their profile', t:`You wrote “${p.pr[0][1].replace(/\.$/,'')}.” I need the full story.`},
+  {kind:'Something real', t:starter(p)},
+  {kind:'Something light', t:LIGHT[(k + 5) % LIGHT.length]},
+  {kind:'From their profile', t:`“${p.pr[1][0]}…” What's the story behind your answer?`}
+]; }
+const ideaNow = p => { const all = ideasFor(p); return all[(EVE.idea[p.id] || 0) % all.length]; };
+const eveChipList = ids => ids.map(id => [id, KB[id].q]);
+function eveInsightCard(p){
+  const s = score(p).constructs, pub = CONSTRUCTS.filter(c=>!c.private);
+  const w = pub.map(c => ({c, w:categoryWord(s[c.id])}));
+  const count = id => w.filter(x=>x.w.id===id).length, talk = w.filter(x=>x.w.id==='worth_talking').map(x=>x.c.name.toLowerCase());
+  const H = {shared_strength:100, solid:66, worth_talking:34, not_enough:12}, C = {shared_strength:'#5DCAA5', solid:'#9FE1CB', worth_talking:'#F0997B', not_enough:'#5F5E5A'};
+  const parts = [[count('shared_strength'),'shared strength','shared strengths'],[count('solid'),'solid','solid'],[count('worth_talking'),'worth talking about','worth talking about']].filter(x=>x[0]).map(x=>`${x[0]} ${x[0]===1?x[1]:x[2]}`);
+  const connected = !!S.matches[p.id];
+  return `<div class="evecard">
+    <div class="hstack" style="flex-wrap:nowrap">${eve(26,'speak')}<b>Eve's read on you and ${p.n}</b></div>
+    <div class="evebars" role="img" aria-label="${parts.join(', ')}">${w.map(x=>`<span style="height:${H[x.w.id]}%;background:${C[x.w.id]}" title="${x.c.name}: ${x.w.label}"></span>`).join('')}</div>
+    <div class="small" style="color:#9FE1CB">${parts.join(', ')}${talk.length?': '+(talk.length<3?talk.join(' and '):talk.slice(0,-1).join(', ')+', and '+talk[talk.length-1]):''}.</div>
+    <div class="evequote"><div class="small" style="color:#9FE1CB;margin-bottom:2px">${ideaNow(p).kind}</div>${esc(ideaNow(p).t)}</div>
+    <div class="hstack"><button class="evecta" data-act="eveuse" data-id="${p.id}">${connected?'Use this in chat':'Use this in a reach'}</button><button class="evealt" data-act="eveidea" data-id="${p.id}">Another idea</button></div>
+    <div class="small" style="opacity:.7">Built from the words on your match meter only. ${p.n}'s answers stay private.</div>
+  </div>`;
+}
+function eveOpenWith(push){
+  const ctx = eveCtx();
+  if(EVE.ctxKey !== ctx.key || !EVE.msgs.length){ EVE.ctxKey = ctx.key; EVE.msgs = [{t:ctx.t}]; EVE.chips = ctx.chips; }
+  EVE.open = true; if(push) push(ctx); renderEve();
+}
+function eveReply(question, answer){
+  EVE.msgs.push({me:1, t:question}); EVE.busy = true; EVE.chips = []; renderEve();
+  setTimeout(() => { EVE.busy = false; EVE.msgs.push(answer); EVE.chips = eveChipList((answer.next||[]).filter(id=>KB[id]).slice(0,3)); if(EVE.open) renderEve(); }, 850);
+}
+function renderEve(){
+  const el = $('#eve'); if(!el) return;
+  const name = S.route.split(':')[0];
+  const show = EVE_ROUTES.includes(name) && (setupDone() || name==='quiz' || name==='quizintro' || name==='about');
+  if(!show){ el.innerHTML = ''; EVE.open = false; return; }
+  const tab = $('#tabbar').style.display !== 'none';
+  if(!EVE.open){
+    const nud = S.eveHints && NUDGE[name] && !EVE.nudged.has(name) ? NUDGE[name] : '';
+    if(nud) EVE.nudged.add(name);
+    el.innerHTML = `<button class="evefab" style="bottom:${tab?74:18}px" data-act="eveopen" aria-label="Ask Eve, Reach's AI guide">${nud?`<span class="nud">${nud}</span>`:''}${eve(46,'idle')}</button>`;
+    return;
+  }
+  el.innerHTML = `<div class="evescrim" data-act="eveclose"></div>
+    <div class="evesheet" style="bottom:${tab?66:10}px" role="dialog" aria-label="Eve, Reach's AI guide">
+      <div class="between"><span class="hstack" style="flex-wrap:nowrap">${eve(30, EVE.busy?'think':'idle')}<b>Eve</b><span class="pill acc">AI guide</span></span><button class="btn sm icon" data-act="eveclose" aria-label="Close Eve"><i class="ti ti-x"></i></button></div>
+      <div class="evelog" id="evelog" aria-live="polite">${EVE.msgs.map(m => m.me ? `<div class="bubble me">${esc(m.t)}</div>` : `<div class="bubble">${esc(m.t)}${m.src&&m.src.length?`<div class="evesrc">${m.src.map(x=>`<span class="pill acc">${esc(x)}</span>`).join('')}</div>`:''}</div>${m.card?eveInsightCard(byId(m.card)):''}`).join('')}${EVE.busy?`<div class="bubble" aria-label="Eve is thinking">${eve(22,'think')}</div>`:''}</div>
+      ${EVE.chips.length?`<div class="hstack">${EVE.chips.map(([id,label])=>`<button class="chip" data-act="${id.startsWith('insight:')?'eveinsight':'eveask'}" data-id="${id.replace('insight:','')}">${esc(label)}</button>`).join('')}</div>`:''}
+      <div class="hstack" style="flex-wrap:nowrap"><input type="text" id="eveInput" maxlength="200" placeholder="Ask about Reach or the research" aria-label="Ask Eve"><button class="btn primary icon" data-act="evesend" aria-label="Send to Eve"><i class="ti ti-send"></i></button></div>
+      <p class="small muted" style="text-align:center">Eve is an AI, not a therapist. In this prototype she answers a set list of questions.</p>
+    </div>`;
+  const log = $('#evelog'); log.scrollTop = log.scrollHeight;
+}
+// The "See what Eve sees" chip used beside things she can explain.
+const eveChip = (act, id, label) => `<button class="evechip" data-act="${act}" data-id="${id}">${eve(24,'notice')}<span>${label}</span><i class="ti ti-sparkles"></i></button>`;
 
 const V = {
   welcome: () => `
@@ -538,6 +757,7 @@ const V = {
       <div class="track"><i style="width:${100*(S.q)/ITEMS.length}%"></i></div>
       <h2 style="margin-top:8px">${esc(q.text)}</h2>
       <div style="display:flex;flex-direction:column;gap:8px">${q.options.map(({label:o,value:v})=>`<button class="btn opt ${a===v?'sel':''}" data-act="answer" data-id="${v}">${esc(o)}</button>`).join('')}</div>
+      ${eveChip('eveask','why_'+q.construct,'Why do you ask this?')}
       <div class="spacer"></div>
       ${S.q>0?`<button class="link" data-act="prevq">Previous question</button>`:''}`;
   },
@@ -604,7 +824,7 @@ const V = {
     <textarea id="reachMsg" rows="3" maxlength="200" aria-label="Your words" aria-describedby="rc-count" placeholder="${p.likes?'Answer '+p.n:'Say something about it'}"></textarea>
     <p class="small muted" id="rc-count">At least ${MIN_REACH} characters. 0 so far.</p>
     <p class="err" id="rc-err" role="alert"></p>
-    <button class="btn primary block" data-act="sendreach" data-id="${id}"><i class="ti ti-hand-stop"></i>${p.likes?'Reach Back':'Reach Out'}</button>
+    <button class="btn primary block" data-act="sendreach" data-id="${id}"><i class="ti ti-hand-stop"></i>${p.likes?'reach back':'reach out'}</button>
     <p class="small muted" style="text-align:center">Every reach comes with real words. No blank taps.</p>`; },
 
   match: id => { const p = byId(id), m = S.matches[id]||[], theirs = p.likes && p.msg; return `<div class="hero">
@@ -638,7 +858,7 @@ const V = {
       <button class="grow hstack" style="flex-wrap:nowrap;background:none;border:0;padding:0;text-align:left;cursor:pointer" data-act="go" data-id="person:${p.id}" aria-label="View ${p.n}'s profile"><span class="av" style="background:${color(p)};width:40px;height:40px">${face(p)}</span><span><b>${p.n}</b><span class="small muted" style="display:block">View profile</span></span></button>
       <button class="btn sm icon" data-act="go" data-id="safety:${p.id}" aria-label="More options"><i class="ti ti-dots"></i></button></div>
     <div class="thread"><p class="muted small" style="text-align:center">${p.likes?`${p.n} reached out, and you reached back.`:`You reached out, and ${p.n} reached back.`}</p>${m.map(x=>`<div class="bubble ${x.me?'me':''}">${esc(x.t)}</div>`).join('')}</div>
-    ${m.filter(x=>x.me).length>1?'':`<div><p class="small muted" style="margin-bottom:6px">Conversation starter</p><button class="chip" data-act="starter" data-id="${esc(starter(p))}">${esc(starter(p))}</button></div>`}
+    ${m.filter(x=>x.me).length>1?'':`<div><p class="small muted" style="margin-bottom:6px">Conversation starters</p><div class="hstack"><button class="chip" data-act="starter" data-id="${esc(ideasFor(p)[0].t)}">${esc(ideasFor(p)[0].t)}</button><button class="chip" data-act="starter" data-id="${esc(starter(p))}">${esc(starter(p))}</button></div></div>`}
     <div class="hstack" style="flex-wrap:nowrap"><input type="text" id="chatMsg" placeholder="Message ${p.n}" data-id="${p.id}"><button class="btn primary icon" data-act="send" data-id="${p.id}" aria-label="Send"><i class="ti ti-send"></i></button></div>`; },
 
   travel: () => { const t = S.travel, trips = [...t.trips].sort((a,b)=>a.from<b.from?-1:1), vis = P.filter(p=>p.visit && p.visit.city===HOME && mutual(p) && !S.blocked.includes(p.id));
@@ -705,6 +925,7 @@ const V = {
   settings: () => `${back('me')}
     <h2>Settings</h2>
     <div class="card between"><div><b>Pause my profile</b><div class="small muted">Hide from Discover. Your connections stay.</div></div><button class="switch ${S.paused?'on':''}" data-act="pause" aria-label="Pause my profile"></button></div>
+    <div class="card between"><div><b>Eve's hints</b><div class="small muted">Short prompts that slide out beside Eve</div></div><button class="switch ${S.eveHints?'on':''}" data-act="evehints" aria-label="Eve's hints"></button></div>
     <div class="card"><h3>Notifications</h3>
       <div class="between" style="padding-top:12px"><span>New reaches</span><button class="switch ${S.notif.likes?'on':''}" data-act="notif" data-id="likes" aria-label="Notify me when someone reaches out"></button></div>
       <div class="between" style="padding-top:12px"><span>Messages</span><button class="switch ${S.notif.msgs?'on':''}" data-act="notif" data-id="msgs" aria-label="Notify me about messages"></button></div></div>
@@ -747,6 +968,7 @@ const V = {
       <h3>The match meter, honestly</h3>
       <div>${meter({id:'strong',label:'Strong'})}<div class="meter-ends"><span>${BANDS[0].label}</span><span>${BANDS[BANDS.length-1].label}</span></div></div>
       <p class="small">${esc(S.name)}'s questions draw on decades of relationship research, especially the work of John and Julie Gottman on conflict, repair and connection. Your match meter shows how your answers line up. It can't measure chemistry, and no questionnaire can tell you whether a relationship will work. Use it as a way into a good first conversation.</p>
+      ${eveChip('eveask','meter','Ask Eve about the meter')}
     </div>
 
     <div class="card" style="background:var(--sunken);border-color:transparent">
@@ -785,7 +1007,32 @@ function demoStart(g, into){
     me:{name:per.name, age:per.age, g, gdesc:'', orient:orientFor(g,into), into:[...into], style:'mono', job:per.job, bio:'New in town. Big on long walks and bad puns.',
       photos:[PHOTO(per.img),'https://picsum.photos/seed/reach-me1/480/640','https://picsum.photos/seed/reach-me2/480/640'], prompts:{0:'Coffee, a bookstore, and no plans after noon.'}, goal:'long', kids:'open', done:true},
     answers:Object.fromEntries(ITEMS.map(it=>{ const v=it.options.map(o=>o.value).sort((x,y)=>x-y); return [it.id, v[it.reverse ? Math.floor((v.length-1)*0.3) : Math.ceil((v.length-1)*0.7)]]; }))});
+  // Every demo starts with a few connections already made, chosen from people who fit this user.
+  const fitsMe = p => p.city===HOME && p.into.includes(g) && into.includes(p.g);
+  const reachers = P.filter(p=>p.likes && fitsMe(p)), others = P.filter(p=>!p.likes && fitsMe(p));
+  const theirs = reachers[reachers.length-1], mine = others.slice(-(others.length>=6 ? 2 : 1));
+  if(theirs) S.matches[theirs.id] = [{t:theirs.msg},{me:1,t:/taco/i.test(theirs.msg) ? 'Ha, you had me at tacos. Thursday works for me.' : 'Okay, you got my attention. I am in.'},{t:theirs.replies[1]}];
+  if(mine[0]) S.matches[mine[0].id] = [{me:1,t:'Your profile made me smile. What is the story behind that prompt?'},{t:mine[0].replies[0]},{me:1,t:'Okay, now I am curious. Go on.'},{t:mine[0].replies[1]}];
+  if(mine[1]) S.matches[mine[1].id] = [{me:1,t:'I had to say hi after watching your intro video.'},{t:mine[1].replies[0]}];
+  S.seen.push(...Object.keys(S.matches));
   go('discover');
+}
+// Each person's photos, in order. PHI remembers which one is showing while you look at them.
+const PHI = {};
+const photosOf = p => [PHOTO(p.img), `https://picsum.photos/seed/reach-${p.id}/600/800`];
+// A separate gallery of five more photos per person, each with a short caption. Placeholder images.
+const CAPS = ['Last summer','Sunday morning','My favorite spot','Out with friends','Worth the hike','Found this on a walk','Home','A good day','Somewhere new','This made me happy','Weekend project','Golden hour'];
+const galleryOf = p => { const k = P.indexOf(p); return [0,1,2,3,4].map(i => ({src:`https://picsum.photos/seed/reach-${p.id}-g${i}/700/700`, cap:CAPS[(k * 5 + i * 7) % CAPS.length]})); };
+const galleryBlock = p => { const g = galleryOf(p); return `<div><h3 style="margin-bottom:8px">${p.n}'s gallery</h3><div class="gal">${g.slice(0,3).map((x,i)=>`<button data-act="gal" data-id="${p.id}:${i}" aria-label="Open photo ${i+1} of ${g.length}: ${x.cap}"><img src="${x.src}" alt="" loading="lazy" onerror="this.remove()">${i===2?`<span class="more">+${g.length-3}</span>`:''}</button>`).join('')}</div></div>`; };
+const VIEW = {pid:null, i:0};
+function renderViewer(){
+  const el = $('#viewer'); if(!VIEW.pid){ el.innerHTML = ''; return; }
+  const p = byId(VIEW.pid), g = galleryOf(p), x = g[VIEW.i];
+  el.innerHTML = `<div class="vw" role="dialog" aria-label="${p.n}'s gallery">
+    <div class="top"><span>${p.n}, photo ${VIEW.i+1} of ${g.length}</span><button class="x" data-act="galclose" aria-label="Close gallery"><i class="ti ti-x"></i></button></div>
+    <div class="stage"><img src="${x.src}" alt="${esc(x.cap)}"><div class="segs">${g.map((_,i)=>`<i class="${i===VIEW.i?'on':''}"></i>`).join('')}</div>
+      <button class="pz l" data-act="galnav" data-id="-1" aria-label="Previous photo"></button><button class="pz r" data-act="galnav" data-id="1" aria-label="Next photo"></button></div>
+    <div class="cap">${esc(x.cap)}</div></div>`;
 }
 function fitText(){ const n = deck().length; return `${n} ${n===1?'person':'people'} in ${here()} ${n===1?'fits':'fit'} right now.`; }
 function starter(p){
@@ -796,9 +1043,12 @@ function profile(p, reached, connected){
   const s = score(p);
   // Button option C: the actions sit on the photo, and repeat once at the end of the profile.
   const acts = connected ? `<div class="acts"><button class="rb big" data-act="go" data-id="chat:${p.id}"><i class="ti ti-message"></i>Message ${p.n}</button></div>`
-    : `<div class="acts"><button class="rb" data-act="pass" data-id="${p.id}" aria-label="${reached?'Not now':'Pass'}"><i class="ti ti-x"></i></button><button class="rb big" data-act="go" data-id="reach:${p.id}"><i class="ti ti-hand-stop"></i>${reached?'Reach Back':'Reach Out'}</button></div>`;
-  return `<div class="photo big" style="background:${color(p)}" id="photo">${face(p)}
-      <div class="segs"><i class="on"></i><i></i></div>
+    : `<div class="acts"><button class="rb" data-act="pass" data-id="${p.id}" aria-label="${reached?'Not now':'Pass'}"><i class="ti ti-x"></i></button><button class="rb big" data-act="go" data-id="reach:${p.id}"><i class="ti ti-hand-stop"></i>${reached?'reach back':'reach out'}</button></div>`;
+  const pics = photosOf(p), k = Math.min(PHI[p.id]||0, pics.length-1);
+  return `<div class="photo big" style="background:${color(p)}" id="photo">${p.n[0]}<img id="pimg" src="${pics[k]}" alt="Photo ${k+1} of ${pics.length} of ${p.n}" onerror="this.remove()">
+      <div class="segs">${pics.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>
+      <button class="pz l" data-act="photo" data-id="${p.id}:-1" aria-label="Previous photo"></button>
+      <button class="pz r" data-act="photo" data-id="${p.id}:1" aria-label="Next photo"></button>
       <span class="pill tl"><i class="ti ti-rosette-discount-check"></i>Photo verified</span>
       <button class="pill tr" data-act="go" data-id="safety:${p.id}" aria-label="Report or block ${p.n}"><i class="ti ti-dots"></i></button>
       <span class="play"></span>
@@ -816,10 +1066,12 @@ function profile(p, reached, connected){
       <div class="cats">${CONSTRUCTS.filter(c=>!c.private).map(c=>{ const w = categoryWord(s.constructs[c.id]); return `<span>${c.name}</span><span class="w" style="color:${w.id==='shared_strength'?'var(--accent)':w.id==='worth_talking'?'var(--text)':'var(--muted)'}">${w.label}</span>${w.id==='worth_talking'&&TALK[c.id]?`<span class="talk">${TALK[c.id]}</span>`:''}`; }).join('')}</div>
       <p class="small muted">A conversation starter, not a prediction.</p>
     </div>
-    <div class="photo" style="background:hsl(${(p.hue+28)%360} 40% 42%);height:200px"><img src="https://picsum.photos/seed/toward-${p.id}/640/400" alt="" loading="lazy" onerror="this.remove()"></div>
+    ${eveChip('eveinsight', p.id, 'See what Eve sees')}
     ${promptCard(...p.pr[1])}
+    ${galleryBlock(p)}
     <div class="hstack">${p.soc.map(k=>`<span class="pill"><i class="ti ti-brand-${k}"></i>${SOC[k]}</span>`).join('')}</div>
-    ${acts}`;
+    ${acts}
+    <div style="height:52px" aria-hidden="true"></div>`;
 }
 
 function render(){
@@ -842,10 +1094,34 @@ function render(){
   const n = likesYou().length;
   $('#tabbar').style.display = setupDone() && (gated.includes(name) || name==='about') && name!=='match' ? 'flex' : 'none';
   $('#tabbar').innerHTML = tabs.map(([r,i,l])=>`<button class="${active===r?'on':''}" data-act="go" data-id="${r}"><i class="ti ti-${i}"></i>${l}${r==='likes'&&n?`<span class="dot">${n}</span>`:''}</button>`).join('');
+  if(VIEW.pid){ VIEW.pid = null; renderViewer(); }
+  renderEve();
 }
 
 const A = {
   go: id => go(id),
+  gal: id => { const [pid, i] = id.split(':'); VIEW.pid = pid; VIEW.i = Number(i); renderViewer(); },
+  galnav: id => { const n = galleryOf(byId(VIEW.pid)).length; VIEW.i = Math.max(0, Math.min(n-1, VIEW.i + Number(id))); renderViewer(); },
+  galclose: () => { VIEW.pid = null; renderViewer(); },
+  eveopen: () => eveOpenWith(),
+  eveclose: () => { EVE.open = false; renderEve(); },
+  eveask: id => { if(!EVE.open) eveOpenWith(); const e = KB[id]; eveReply(e.q, {t:e.a, src:e.src, next:e.next}); },
+  evesend: () => { const el = $('#eveInput'), t = el.value.trim(); if(!t){ el.focus(); return; } eveReply(t, eveAnswer(t)); },
+  eveinsight: id => { if(!EVE.open) eveOpenWith(); const p = byId(id);
+    EVE.msgs.push({me:1, t:'What do you notice about us?'}); EVE.busy = true; EVE.chips = []; renderEve();
+    setTimeout(() => { EVE.busy = false; EVE.msgs.push({t:`Here's how your answers and ${p.n}'s fit, area by area.`, card:id}); EVE.chips = eveChipList(['fun','worth','band']); if(EVE.open) renderEve(); }, 950); },
+  eveidea: id => { EVE.idea[id] = (EVE.idea[id] || 0) + 1; const log = $('#evelog'), y = log.scrollTop; renderEve(); $('#evelog').scrollTop = y; },
+  eveuse: id => { const text = ideaNow(byId(id)).t; EVE.open = false;
+    if(S.matches[id]){ go('chat:'+id); $('#chatMsg').value = text; }
+    else { go('reach:'+id); const el = $('#reachMsg'); el.value = text; el.dispatchEvent(new Event('input',{bubbles:true})); } },
+  evehints: () => { S.eveHints = !S.eveHints; stay(); },
+  // Tap the right or left half of a profile photo to move between photos, without redrawing the screen.
+  photo: id => { const [pid, step] = id.split(':'), pics = photosOf(byId(pid)), k = Math.max(0, Math.min(pics.length-1, (PHI[pid]||0) + Number(step)));
+    if(k === (PHI[pid]||0)) return; PHI[pid] = k;
+    const ph = $('#photo'); let img = $('#pimg');
+    if(!img){ img = document.createElement('img'); img.id = 'pimg'; img.onerror = () => img.remove(); ph.insertBefore(img, ph.querySelector('.segs')); }
+    img.src = pics[k]; img.alt = `Photo ${k+1} of ${pics.length} of ${byId(pid).n}`;
+    ph.querySelectorAll('.segs i').forEach((el, i) => el.classList.toggle('on', i === k)); },
   hback: () => { if(history.state && history.length>1) history.back(); else go(setupDone()?'me':'welcome'); },
   skip: () => demoStart('w', ALLG),
   dg: id => { S.dg=id; stay(); },
@@ -931,7 +1207,7 @@ document.addEventListener('input',e=>{ const f=S.prefs, t=e.target;
   else if(t.id==='r-dist') f.dist=Number(t.value);
   else return;
   $('#ageL').textContent=f.ageMin+' to '+f.ageMax; $('#distL').textContent='up to '+f.dist+' miles'; $('#fitN').textContent=fitText(); save(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='chatMsg') A.send(e.target.dataset.id); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Enter') return; if(e.target.id==='chatMsg') A.send(e.target.dataset.id); if(e.target.id==='eveInput') A.evesend(); });
 $('#brandName').value = S.name;
 $('#brandName').addEventListener('input',e=>{ S.name=e.target.value.trim()||'Reach'; save(); document.title=S.name+' prototype'; if(!document.activeElement.closest('.phone')) render(); });
 
