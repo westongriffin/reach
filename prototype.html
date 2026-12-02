@@ -31,10 +31,15 @@
   --fw-regular:400; --fw-semi:600; --fw-bold:700;
   --ok:#1C7C54; --ok-soft:rgba(28,124,84,.14); --danger:#B3261E;
   --accent-soft:color-mix(in srgb,var(--accent) 14%,transparent);
+  /* Second brand colour: warm, used only for moments of connection (docs/brand.md). */
+  --warm:#C24E30; --warm-soft:rgba(194,78,48,.12);
+  --shadow-1:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.07); --shadow-2:0 10px 34px rgba(0,0,0,.2);
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
 :root[data-theme="dark"]{
   --bg:#0E0D0D; --surface:#191817; --sunken:#232120; --text:#F3F1EC; --muted:#A29E96; --line:rgba(255,255,255,.14);
   --ok:#6FD3A5; --ok-soft:rgba(111,211,165,.16); --danger:#F2B8B5;
+  --warm:#F4A07F; --warm-soft:rgba(244,160,127,.16);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -56,12 +61,13 @@ p{margin:0}
 #topbar .tb-title{font:var(--fw-bold) var(--fs-title)/1.2 var(--font-head);letter-spacing:-.01em}
 #topbar .btn.sm.icon{padding:7px 10px}
 #topbar .wordmark{font-size:var(--fs-title)}
-#screen{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
+#screen{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
 .tabbar{display:flex;border-top:1px solid var(--line);background:var(--surface)}
 .tabbar button{flex:1;min-width:0;background:none;border:0;color:var(--muted);padding:10px 0 12px;font-size:var(--fs-micro);font-weight:var(--fw-semi);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative}
 .tabbar button i{font-size:22px}
+.tabbar button.on .ic{animation:tabpop .32s var(--spring)}
 .tabbar button.on{color:var(--accent)}
-.dot{position:absolute;top:6px;left:calc(50% + 6px);background:var(--accent);color:var(--on-accent);font-size:var(--fs-micro);font-weight:var(--fw-bold);min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.dot{position:absolute;top:6px;left:calc(50% + 6px);background:var(--warm);color:#fff;font-size:var(--fs-micro);font-weight:var(--fw-bold);min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 button{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:var(--radius);padding:11px 16px;cursor:pointer;font-weight:var(--fw-semi)}
 .btn:hover{background:var(--sunken)}
@@ -85,7 +91,10 @@ input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--
 .bars{display:grid;grid-template-columns:118px 1fr;gap:8px 10px;align-items:center;font-size:var(--fs-small)}
 .meter{--k:9px;position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,var(--line)),var(--accent))}
 .meter s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--surface);opacity:.7}
-.meter b{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--text);transform:translate(-50%,-50%)}
+.meter b{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2px var(--accent),0 2px 6px rgba(0,0,0,.25);transform:translate(-50%,-50%);animation:mk .5s var(--spring) .15s both}
+.meter b::before,.meter b::after{content:"";position:absolute;top:6px;width:4px;height:14px;border-radius:2px;background:var(--accent)}
+.meter b::before{left:8px;transform:rotate(14deg)} .meter b::after{left:14px;transform:rotate(-14deg);opacity:.55}
+@keyframes mk{from{transform:translate(-50%,-50%) scale(0)}}
 .cats{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:var(--fs-small);align-items:baseline}
 .cats .w{font-weight:var(--fw-semi);text-align:right}
 .cats .talk{grid-column:1/-1;color:var(--muted);font-size:var(--fs-small);margin:-4px 0 2px}
@@ -117,7 +126,7 @@ input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--
 .hero.short{flex:none;margin-bottom:0;padding:34px 24px 30px;gap:12px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .steps>div{background:var(--sunken);border-radius:var(--radius);padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.steps i{font-size:28px;color:var(--accent)}
+.steps i{font-size:28px;color:var(--accent)} .steps .ic{color:var(--accent)}
 .steps b{font-size:var(--fs-body)}
 .quote-line{font:var(--fw-bold) var(--fs-title)/1.3 var(--font-head);border-left:4px solid var(--accent);padding:4px 0 4px 14px;letter-spacing:-.01em}
 .promise{display:grid;grid-template-columns:40px 1fr;gap:2px 8px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -176,6 +185,103 @@ input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--
 .vw .stage img{object-fit:contain}
 .vw .cap{padding:14px 18px 22px;text-align:center;min-height:62px}
 .vw .x{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ===== Motion, touch and the second layer of the brand ===== */
+.ic{flex:none;display:inline-block;vertical-align:-4px}
+/* The leaning lines on their own: loader, empty-state art, list marker. Eve is the teal animated pair; these are quiet. */
+.lean{position:relative;display:inline-block;width:var(--s,44px);height:var(--s,44px);flex:none;color:var(--muted)}
+.lean i{position:absolute;top:8%;width:24%;height:84%;border-radius:999px;background:currentColor;transform-origin:50% 60%}
+.lean i:first-child{left:22%;transform:rotate(14deg)} .lean i:last-child{left:54%;opacity:.55;transform:rotate(-14deg)}
+.lean.load i:first-child{animation:tL .9s ease-in-out infinite} .lean.load i:last-child{animation:tR .9s ease-in-out infinite}
+.btn.primary .lean{color:var(--on-accent)}
+.art{position:relative;display:inline-block;line-height:0}
+.art .lean{color:color-mix(in srgb,var(--accent) 26%,var(--sunken))}
+.art>.ti{position:absolute;right:-10px;bottom:-4px;width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:18px;color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-1)}
+.pill.warm{background:var(--warm-soft);color:var(--warm)}
+/* Connections is always the warm colour: the word, its tab, and the header on its screens. */
+.cx{color:var(--warm);font-weight:var(--fw-semi)}
+.tabbar button.cxt{color:color-mix(in srgb,var(--warm) 62%,var(--muted))} .tabbar button.cxt.on{color:var(--warm)}
+#topbar.cx .tb-title{color:var(--warm)}
+/* Screen changes */
+@keyframes inFwd{from{opacity:0;transform:translateX(30px)}}
+@keyframes inBack{from{opacity:0;transform:translateX(-30px)}}
+@keyframes inTab{from{opacity:0;transform:translateY(10px)}}
+@keyframes inCard{from{opacity:0;transform:scale(.93) translateY(14px)}}
+@keyframes inFade{from{opacity:0}}
+#screen.fwd{animation:inFwd .3s var(--ease)} #screen.back{animation:inBack .3s var(--ease)} #screen.tab{animation:inTab .26s var(--ease)}
+#screen.card{animation:inCard .34s var(--ease)} #screen.fade{animation:inFade .25s ease}
+::view-transition-group(hero){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+/* Press feedback */
+.btn,.rb,.chip,.evechip,.pick,.swatch,.evecta,.evealt{transition:transform .14s var(--ease),filter .14s,background-color .14s}
+.btn:active,.rb:active,.chip:active,.evechip:active,.pick:active,.evecta:active,.evealt:active{transform:scale(.96)}
+.tabbar button:active .ic{transform:scale(.86)} .tabbar .ic{transition:transform .14s var(--ease)}
+@keyframes tabpop{0%{transform:scale(.7)}}
+/* Photos fade in over a moving placeholder. */
+.phone img{opacity:0;transition:opacity .35s ease} .phone img.in{opacity:1} .phone img.now{transition:none}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.photo::before,.gal button::before,.vw .stage::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.3s linear 8}
+.photo.big{box-shadow:var(--shadow-1)}
+.evesheet{box-shadow:var(--shadow-2)} .evefab .nud{box-shadow:var(--shadow-1)}
+@keyframes sheet{from{opacity:0;transform:translateY(24px)}}
+.evesheet.open{animation:sheet .32s var(--ease)} .evescrim.open{animation:inFade .25s ease}
+.vw.open{animation:inCard .26s var(--ease)}
+/* Draggable profile card */
+.cardwrap{display:flex;flex-direction:column;gap:14px;touch-action:pan-y;will-change:transform}
+.cardwrap>*{flex-shrink:0}
+.cardwrap img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.cardwrap.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.stamp{position:absolute;top:64px;padding:8px 16px;border-radius:999px;font:var(--fw-bold) var(--fs-title)/1 var(--font-head);opacity:0;pointer-events:none;z-index:3;box-shadow:var(--shadow-2)}
+.stamp.no{right:16px;background:rgba(0,0,0,.72);color:#fff;transform:rotate(8deg)}
+.stamp.yes{left:16px;background:#fff;color:#085041;transform:rotate(-8deg)}
+@keyframes hint{0%,100%{transform:none}28%{transform:translateX(-16px) rotate(-1.4deg)}64%{transform:translateX(16px) rotate(1.4deg)}}
+.cardwrap.hint{animation:hint 1.2s var(--ease) .7s 1}
+/* Chat */
+.bubble.typing{display:flex;gap:4px;padding:13px 14px}
+.bubble.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dotb 1s ease-in-out infinite}
+.bubble.typing i:nth-child(2){animation-delay:.15s} .bubble.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dotb{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@keyframes bpop{from{opacity:0;transform:scale(.8) translateY(8px)}}
+.bubble.pop{animation:bpop .3s var(--spring);transform-origin:0 100%} .bubble.me.pop{transform-origin:100% 100%}
+/* The connection moment */
+.hero.meet{position:relative;overflow:hidden;background:radial-gradient(130% 58% at 50% 108%,var(--warm) 0%,transparent 64%),var(--accent)}
+.meetart{position:relative;width:130px;height:104px;display:flex;align-items:center;justify-content:center}
+.meetmark{position:relative;width:104px;height:104px}
+.meetmark i{position:absolute;top:8%;width:24%;height:84%;border-radius:999px;background:var(--on-accent);transform-origin:50% 60%}
+.meetmark i:first-child{left:22%;transform:rotate(14deg);animation:mL 1s var(--spring) .15s both}
+.meetmark i:last-child{left:54%;opacity:.62;transform:rotate(-14deg);animation:mR 1s var(--spring) .15s both}
+@keyframes mL{0%{transform:translateX(-54px) rotate(0);opacity:0}30%{opacity:1}}
+@keyframes mR{0%{transform:translateX(54px) rotate(0);opacity:0}30%{opacity:.62}}
+.meetart .ring{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;border:2px solid var(--on-accent);opacity:0;animation:ring 1.1s ease-out .8s 1 both}
+.meetart .ring.r2{animation-delay:1.02s}
+@keyframes ring{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(3.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.meet>*{animation:rise .5s var(--ease) both} .meet>.meetart{animation:none}
+.meet>:nth-child(2){animation-delay:.75s} .meet>:nth-child(3){animation-delay:.9s} .meet>:nth-child(4){animation-delay:1s} .meet>:nth-child(5){animation-delay:1.25s} .meet>:nth-child(6){animation-delay:1.35s} .meet>:nth-child(7){animation-delay:1.45s} .meet>:nth-child(8){animation-delay:1.5s}
+@keyframes aL{from{opacity:0;transform:translateX(-56px) scale(.6)}} @keyframes aR{from{opacity:0;transform:translateX(56px) scale(.6)}}
+.duo .av:first-child{animation:aL .6s var(--spring) 1.05s both} .duo .av:last-child{animation:aR .6s var(--spring) 1.05s both}
+/* The questions, in chapters */
+.chs{display:flex;gap:4px}
+.chs i{flex:1;height:6px;border-radius:3px;background:var(--sunken);overflow:hidden;position:relative}
+.chs i b{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:3px}
+.evesay{display:flex;gap:10px;align-items:flex-start}
+.evesay .bubble{max-width:none;flex:1;border-top-left-radius:6px}
+.chap>*{animation:rise .5s var(--ease) both} .chap>:nth-child(2){animation-delay:.12s} .chap>:nth-child(3){animation-delay:.24s} .chap>:nth-child(4){animation-delay:.36s} .chap>:nth-child(5){animation-delay:.46s}
+.chap .say{font:var(--fw-bold) var(--fs-title)/1.3 var(--font-head);letter-spacing:-.01em;max-width:300px}
+.chrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.chrow .n{width:26px;height:26px;border-radius:50%;background:var(--sunken);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:var(--fs-small);font-weight:var(--fw-bold);flex:none}
+.chrow.done .n{background:var(--ok-soft);color:var(--ok)} .chrow.cur .n{background:var(--accent);color:var(--on-accent)}
+/* The "how you connect" portrait */
+.portrait{background:linear-gradient(155deg,#04342C,#0E5E52);color:#E1F5EE;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-1)}
+.portrait .lean{color:#9FE1CB}
+.portrait .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.portrait .who b{color:#fff;font:var(--fw-bold) var(--fs-title)/1.2 var(--font-head)}
+.prow{padding:11px 0;border-top:1px solid rgba(255,255,255,.14);animation:rise .5s var(--ease) both}
+.prow .small{color:#9FE1CB} .prow b{display:block;color:#fff;font-size:var(--fs-lead);line-height:1.3}
+.connect{background:var(--warm-soft);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.connect .small{color:var(--warm);font-weight:var(--fw-semi)}
+.connect .ln{display:flex;gap:8px;align-items:center;font-weight:var(--fw-semi)} .connect .lean{color:var(--warm)}
+@media (prefers-reduced-motion:reduce){.phone *,.phone *::before,.phone *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .field{display:flex;flex-direction:column;gap:6px}
 .field>label{font-size:var(--fs-small);font-weight:var(--fw-semi)}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:var(--fs-small);text-align:left}
@@ -220,8 +326,8 @@ textarea{border-radius:min(var(--radius),18px);min-height:92px}
 .bubble{max-width:78%;padding:9px 13px;border-radius:18px;background:var(--sunken);align-self:flex-start}
 .bubble.me{background:var(--accent);color:var(--on-accent);align-self:flex-end}
 .thread{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;min-height:120px}
-.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:8px 16px;border-radius:999px;font-size:var(--fs-small);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
-.toast.show{opacity:1}
+.toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,10px);background:var(--text);color:var(--surface);padding:8px 16px;border-radius:999px;font-size:var(--fs-small);opacity:0;transition:opacity .2s,transform .3s var(--spring);pointer-events:none;white-space:nowrap;box-shadow:var(--shadow-1);z-index:7}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .center{text-align:center;align-items:center;justify-content:center;flex:1;display:flex;flex-direction:column;gap:14px}
 .spacer{flex:1}
 .switch{width:46px;height:28px;border-radius:14px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none}
@@ -272,6 +378,7 @@ textarea{border-radius:min(var(--radius),18px);min-height:92px}
 <script src="scoring.js?v=2"></script>
 <script>
 const PRICE = '$4.99';
+const MIN_BIO = 50;   // "About you" must be at least this long (founder decision, 2026-12-01)
 const MIN_REACH = 10; // a reach must carry at least this many characters (founder decision, 2026-12-01)
 const {ITEMS, CONSTRUCTS, BANDS, scorePair, band, categoryWord} = window.ReachScoring;
 // Draft first-date prompts for "Worth talking about" (spec 5.2). Copy needs Eve's review.
@@ -298,7 +405,7 @@ const PROMISES = [
   ['Every reach gets seen.','Everyone who reaches out to you appears under Reaching for you, which is always free to see.'],
   ['Every reach comes with words.',`Nobody can reach out to you without writing a message of at least ${MIN_REACH} characters.`],
   ['No numbers on people.','The match meter uses words. It will never give you or anyone else a percentage.'],
-  ['Your answers stay yours.','Other people never see your individual answers to the relationship questions. You can retake them or delete them.'],
+  ['Your answers stay yours.',"Other people never see your individual answers to the relationship questions. If you choose to, you can show a short summary of your style on your profile. It's off unless you turn it on. You can retake or delete your answers."],
   ["The meter doesn't decide who you see.","Today, the match meter is shown to you and that's all. It doesn't hide or rank anyone. If that ever changes, we'll tell you first."],
   ["We'll check our own work.","We're studying whether the questions and meter actually help people connect, and we'll report honestly on what we find."]
 ];
@@ -315,6 +422,8 @@ const WHEN = {arrive:'When I arrive', week:'A week before', now:'As soon as I sa
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays = n => { const d=new Date(TODAY); d.setDate(d.getDate()+n); return d; };
+// Age in whole years on today's date, from a date of birth.
+const ageFrom = v => { const d = new Date(v+'T00:00'); let a = TODAY.getFullYear() - d.getFullYear(); if(TODAY.getMonth() < d.getMonth() || (TODAY.getMonth()===d.getMonth() && TODAY.getDate() < d.getDate())) a--; return a; };
 const dfmt = v => new Date(v+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const span = t => t.from===t.to ? dfmt(t.from) : `${dfmt(t.from)} to ${dfmt(t.to)}`;
 // Demo visitors: people from other cities with a trip to your home city.
@@ -413,7 +522,7 @@ const BRANDS = {
   mono:{label:'Minimal',desc:'System sans, ink, square',l:'#141414',d:'#F2F2F2',head:'system-ui,-apple-system,sans-serif',r:4}
 };
 
-const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver',sel:'',trips:[],when:'arrive',showDates:true,homeVisible:false,intent:'',visitors:true},soc:{instagram:true,spotify:false,tiktok:false},me:{name:'',age:'',g:'',gdesc:'',orient:'',into:[],style:'',job:'',bio:'',photos:[],prompts:{},goal:'',kids:'',done:false},prefs:{style:'any',ageMin:21,ageMax:40,dist:25,goal:'any',kids:'any'},blocked:[],reports:[],rr:'',dg:'',di:[],eveHints:true,sent:[],rc:0,lt:'in',paused:false,notif:{likes:true,msgs:true},brand:'calm',name:'Reach',theme:null});
+const fresh = () => ({route:'welcome',paid:false,verified:false,video:false,answers:{},q:0,seen:[],liked:[],matches:{},travel:{on:false,city:'Denver',sel:'',trips:[],when:'arrive',showDates:true,homeVisible:false,intent:'',visitors:true},soc:{instagram:true,spotify:false,tiktok:false},me:{name:'',age:'',g:'',gdesc:'',orient:'',into:[],style:'',job:'',bio:'',photos:[],prompts:{},goal:'',kids:'',done:false},prefs:{style:'any',ageMin:21,ageMax:40,dist:25,goal:'any',kids:'any'},blocked:[],reports:[],rr:'',dg:'',di:[],eveHints:true,dob:'',idOk:false,sharePortrait:false,hinted:false,sent:[],rc:0,lt:'in',paused:false,notif:{likes:true,msgs:true},brand:'calm',name:'Reach',theme:null});
 let S = fresh();
 try{ const saved = JSON.parse(localStorage.getItem('proto11')||'null'); if(saved) S = Object.assign(fresh(),saved); }catch(e){}
 // Light is the default look, whatever the device is set to. Dark is a choice in Settings.
@@ -421,6 +530,22 @@ if(!S.theme) S.theme = 'light';
 const save = () => { try{ localStorage.setItem('proto11',JSON.stringify(S)); }catch(e){} };
 
 const $ = s => document.querySelector(s);
+// Reach's own icons, drawn in the rounded style of the logo. Everything else still uses the Tabler set.
+const IC = {
+  discover:'<rect x="9" y="3.5" width="11" height="15" rx="3.2" transform="rotate(10 14.5 11)" opacity=".5"/><rect x="4.5" y="5.5" width="11" height="15" rx="3.2" transform="rotate(-6 10 13)"/>',
+  reach:'<rect x="6.3" y="4" width="4.6" height="16" rx="2.3" transform="rotate(14 8.6 12)" fill="currentColor" stroke="none"/><rect x="13.1" y="4" width="4.6" height="16" rx="2.3" transform="rotate(-14 15.4 12)" fill="currentColor" stroke="none" opacity=".55"/>',
+  connections:'<circle cx="9" cy="12" r="5.6"/><circle cx="15" cy="12" r="5.6"/>',
+  travel:'<path d="M20.5 3.5 3.5 10.3l6.4 2.8 2.8 6.4z"/><path d="M9.9 13.1 20.5 3.5"/>',
+  you:'<circle cx="12" cy="8.4" r="3.8"/><path d="M4.8 20c.7-3.7 3.5-5.7 7.2-5.7s6.5 2 7.2 5.7"/>',
+  x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'
+};
+const ic = (n, px=24, col) => `<svg class="ic" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${col?` style="color:${col}"`:''}>${IC[n]}</svg>`;
+// The leaning lines as a quiet motif: loader ('load') and empty-state art.
+const lean = (px, cls) => `<span class="lean ${cls||''}" style="--s:${px}px" aria-hidden="true"><i></i><i></i></span>`;
+const art = icon => `<span class="art">${lean(76)}<i class="ti ti-${icon}"></i></span>`;
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+// A short vibration where the device supports it (Android browsers; iPhone needs the native app).
+const buzz = p => { try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} };
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId = id => P.find(p=>p.id===id);
 const quizDone = () => ITEMS.every(it=>S.answers[it.id]!=null);
@@ -443,6 +568,63 @@ function profAns(p){
   }));
 }
 function score(p){ return scorePair(S.answers, profAns(p)); }
+// ===== The questions in chapters, and the "how you connect" portrait =====
+// All wording below is Eve's fixed copy (docs/methodology-spec.md, Section 5.3). A line is picked by bucket; nothing is generated.
+const COPY = {
+  intro: {
+    conflict_style:"First up, how you argue: there are no right answers here, only your style, so answer for how you actually are.",
+    startup:"This one's about how you bring up something that's bothering you; answer for how you really do it, not how you'd like to.",
+    repair:"Next, what happens in the middle of a disagreement and after it; go with what you'd honestly do.",
+    turning_toward:"Now the small stuff: everyday moments of attention between two people, answered for how you are on a normal day.",
+    influence:"A short one about shared decisions and how much a partner's view moves yours; honest beats ideal.",
+    steadiness:"These four are about your own moods and how closeness feels to you; what you say here is never shown to anyone else.",
+    meta_emotion:"Now feelings, and whether you'd rather talk them through or move past them; there are no right answers, just different styles.",
+    shared_meaning:"Last one: the kind of shared life you want, from routines to roots; there are no right answers, only what suits you."
+  },
+  insight: {
+    conflict_style:{low:"Your answers lean toward keeping the peace. You told me most small things can pass without a debate. A style, not a flaw.", mid:"Your answers land in the middle: you'd bring things up, but you'd pick a calm moment for it. Timing is your thing.", high:"You told me you'd rather clear the air than sit on it, and a bit of heat doesn't scare you. Good to know going in."},
+    startup:{low:"Your answers say hard things can come out with an edge sometimes. Very human. Opening with 'I felt...' is a small trick worth trying.", mid:"Your answers say you often lead with how you feel, and sometimes the frustration gets there first. Sounds like a person to me.", high:"You told me you start with how you feel and what you need, not with what's wrong with them. That's a kind way in."},
+    repair:{low:"You told me it's hard to reset mid-argument. Lots of people find that. Asking for a short breather counts as a move too.", mid:"Your answers say you can find your way back after a fight, though maybe not always first or fast. Fair enough.", high:"You told me you'll take a peace offering mid-argument and can make the first move after. That's a lovely habit to bring."},
+    turning_toward:{low:"Your answers say that when you're deep in something, you stay deep. Good to know about yourself. A quick 'one sec' goes a long way.", mid:"Your answers say you catch a lot of the small moments and miss some when you're busy. That's most people, honestly.", high:"You told me you stop and look when someone says 'come see this', and you say the nice things out loud. I like that."},
+    influence:{low:"Your answers say you know your own mind on shared decisions. 'What am I missing?' is a handy question to keep in your pocket.", mid:"Your answers say you'll hear a partner out and shift when it makes sense, and hold firm when it doesn't. A bit of both.", high:"You told me a partner's view can change your mind, even on things that matter. Just make sure yours gets heard too."},
+    steadiness:{low:"Your answers say your moods can move, and closeness can bring some worry or a wish for space. Plenty of people feel that. This stays private.", mid:"Your answers say you're steady most of the time, with the odd wobble when things feel uncertain. Very normal. And private.", high:"You told me you bounce back fairly quickly and closeness doesn't rattle you much. Nice footing to have. This one stays private."},
+    meta_emotion:{low:"Your answers lean toward moving past a bad mood rather than picking it apart. A style, not a shortcoming.", mid:"Your answers say you'll talk a feeling through, then you're ready to look ahead. Some of each.", high:"You told me talking feelings through in detail helps you. You'd rather sit with it than hurry past it."},
+    shared_meaning:{low:"Your answers lean toward spontaneity and room to do your own thing, with roots later. Freedom first, by the sound of it.", mid:"Your answers mix it up: some routine and togetherness, some room to roam. Which parts matter most is a great thing to talk about.", high:"You told me you want rituals, lots of time together and somewhere to put down roots. A shared life, built on purpose."}
+  },
+  portrait: {
+    conflict_style:{low:"Lets the small stuff go to keep the peace", mid:"Picks a calm moment to talk things through", high:"Clears the air right away, heat and all"},
+    startup:{low:"Hard things sometimes come out with an edge", mid:"Usually starts with feelings, sometimes frustration", high:"Raises hard things gently, feelings first"},
+    repair:{low:"Finds it hard to reset mid-argument", mid:"Finds the way back after a fight, in time", high:"Takes a peace offering and makes the first move"},
+    turning_toward:{low:"Stays deep in focus once absorbed", mid:"Catches most small moments, misses some when busy", high:"Stops to look, and says the nice things out loud"},
+    influence:{low:"Knows own mind on shared decisions", mid:"Hears a partner out, then weighs it up", high:"Lets a partner's view change the plan"},
+    steadiness:{low:"Moods can move; closeness can take time", mid:"Mostly steady, with the odd wobble", high:"Steady, and quick to bounce back"},
+    meta_emotion:{low:"Prefers to move on from a bad mood", mid:"Talks a feeling through, then looks ahead", high:"Talks feelings through in detail"},
+    shared_meaning:{low:"Spontaneous, with plenty of independence", mid:"A mix of routine and room to roam", high:"Loves rituals, togetherness and putting down roots"}
+  },
+  reflect_note:"Based only on your answers in this chapter. A reflection, not an assessment. Only you see this.",
+  portrait_note:"This is a plain-words summary of how you answered. It isn't a score, a type or a prediction, and it changes if you retake the questions.",
+  share_note:"Sharing puts three style phrases (how you argue, handling feelings, shared life) on your profile; your individual answers and everything else here stay private."
+};
+// One chapter per question area, in the spec's order.
+const CH = CONSTRUCTS.map(c => ({c, items:ITEMS.filter(i=>i.construct===c.id), start:ITEMS.findIndex(i=>i.construct===c.id)}));
+const chOf = q => CH.findIndex(ch => q >= ch.start && q < ch.start + ch.items.length);
+const firstOpen = () => { const i = ITEMS.findIndex(it=>S.answers[it.id]==null); return i < 0 ? 0 : i; };
+// One person's own level in an area: the mean of their item scores (spec S2/S3), then a bucket (spec 5.3 D1). The level and bucket name are never shown.
+function lvl(ans, cid){
+  const xs = ITEMS.filter(i=>i.construct===cid && ans[i.id]!=null).map(i=>{ const v = ans[i.id] / Math.max(...i.options.map(o=>o.value)); return i.reverse ? 1 - v : v; });
+  return xs.length < 2 ? null : xs.reduce((a,b)=>a+b,0) / xs.length;
+}
+const bucket = l => l == null ? null : l + 1e-9 >= 0.7 ? 'high' : l + 1e-9 >= 0.4 ? 'mid' : 'low';
+// Only the three style areas, where no answer is better than another, can ever be shown to other people, and only by choice.
+const PUBLIC_STYLE = ['conflict_style','meta_emotion','shared_meaning'];
+// In the demo, about two in three made-up people have chosen to share theirs. A profile that hasn't shows nothing in its place.
+const sharesPortrait = p => P.indexOf(p) % 3 !== 2;
+function connectCard(name, ans){
+  const rows = PUBLIC_STYLE.map(id => { const b = bucket(lvl(ans, id)); return b && COPY.portrait[id][b]; }).filter(Boolean);
+  if(!rows.length) return '';
+  return `<div class="connect"><div class="small">How ${esc(name)} connects</div>${rows.map(t=>`<div class="ln">${lean(18)}<span>${esc(t)}</span></div>`).join('')}<div class="small" style="color:var(--muted);font-weight:var(--fw-regular)">Based on ${esc(name)}'s own answers, shared by choice. A style, not a score.</div></div>`;
+}
+
 // Spec 5.1: five equal segments; the marker sits at the centre of the band's segment, never at the raw score.
 function meter(b){
   const i = BANDS.findIndex(x=>x.id===b.id);
@@ -475,15 +657,39 @@ const promptCard = (q,a) => `<div class="card prompt"><div class="small muted">$
 // Reads the profile form into state so chip taps and photo changes don't lose typed text.
 function stash(){
   if(!$('#f-name')) return;
-  const m = S.me; m.name=$('#f-name').value.trim(); m.age=$('#f-age').value.trim(); m.job=$('#f-job').value.trim(); m.bio=$('#f-bio').value.trim(); m.gdesc=$('#f-gdesc').value.trim();
+  const m = S.me; m.name=$('#f-name').value.trim(); m.job=$('#f-job').value.trim(); m.bio=$('#f-bio').value.trim(); m.gdesc=$('#f-gdesc').value.trim();
   PROMPTS.forEach((_,i)=>{ const v=$('#f-p'+i).value.trim(); if(v) m.prompts[i]=v; else delete m.prompts[i]; });
 }
+const bioCount = t => { const n = t.trim().length; return n < MIN_BIO ? `${n} of ${MIN_BIO} characters so far.` : 'Long enough.'; };
 function stay(){ const y=$('#screen').scrollTop; save(); render(); $('#screen').scrollTop=y; }
 
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),1600); }
-function go(r){ const same = r===S.route; S.route=r; save(); render(); $('#screen').scrollTop=0; if(!same) history.pushState({r},''); }
+// ----- Moving between screens. Deeper screens slide in from the right, going back slides from the left, tabs rise. -----
+const TABS = ['discover','likes','chats','travel','me'];
+function depth(n){
+  if(TABS.includes(n)) return 4;
+  const post = setupDone();
+  const m = {welcome:0,demo:1,setup:1,pay:2,verify:2,record:2,editme:post?5:2,quizintro:post?6:2,quiz:post?7:3,chapter:post?7:3,portrait:post?5:3,view:5,chat:5,prefs:5,settings:5,answers:5,preview:5,about:5,trip:5,person:6,reach:6,safety:6,report:7,delete:7,match:8};
+  return m[n] == null ? 5 : m[n];
+}
+function enter(dir){ const scr = $('#screen'); scr.classList.remove('fwd','back','tab','card','fade'); void scr.offsetWidth; scr.classList.add(dir); }
+// hero: a small photo on the current screen that should grow into the big photo on the next one.
+function go(r, dir, hero){
+  const from = S.route.split(':')[0], to = r.split(':')[0], same = r===S.route, scr = $('#screen');
+  if(!dir && !same){ const a = depth(from), b = depth(to); dir = to==='match' ? 'fade' : TABS.includes(from) && TABS.includes(to) ? 'tab' : b<a ? 'back' : 'fwd'; }
+  const run = () => { S.route=r; save(); render(); scr.scrollTop = to==='chat' ? scr.scrollHeight : 0; };
+  if(hero && document.startViewTransition && !REDUCED){
+    hero.style.viewTransitionName = 'hero';
+    const t = document.startViewTransition(() => { run(); const ph = $('#photo'); if(ph) ph.style.viewTransitionName = 'hero'; });
+    t.finished.finally(() => { const ph = $('#photo'); if(ph) ph.style.viewTransitionName = ''; });
+  } else { run(); if(dir) enter(dir); }
+  if(!same) history.pushState({r},'');
+}
 // Android's back button and the iPhone back swipe step back through screens.
-window.addEventListener('popstate', e => { const r = e.state && e.state.r; if(!r) return; S.route=r; save(); render(); $('#screen').scrollTop=0; });
+window.addEventListener('popstate', e => { const r = e.state && e.state.r; if(!r) return; S.route=r; save(); render(); $('#screen').scrollTop=0; enter('back'); });
+// Photos fade in when they arrive. Ones already loaded show at once, so redrawing a screen never flickers.
+document.addEventListener('load', e => { if(e.target.tagName==='IMG') e.target.classList.add('in'); }, true);
+function hydrate(root){ root.querySelectorAll('img').forEach(im => { if(im.complete && im.naturalWidth) im.classList.add('in','now'); }); }
 
 function applyBrand(){
   const b = BRANDS[S.brand], dark = S.theme==='dark', r = document.documentElement;
@@ -504,7 +710,8 @@ function applyBrand(){
 const eve = (px, state, ring) => `<span class="eve ${state||'idle'}${ring?' ring':''}" style="--s:${px}px" aria-hidden="true"><i></i><i></i></span>`;
 const EVE = {open:false, msgs:[], chips:[], busy:false, ctxKey:'', nudged:new Set(), prefill:'', idea:{}};
 const NUDGE = {discover:'Curious how you two fit?', view:'Wondering what to say back?', likes:'Wondering what to say back?', chats:'Ask me about connections', travel:'Questions about travel?', me:'Ask me anything', quiz:'Wondering why I ask?', about:'Ask me about the research'};
-const EVE_ROUTES = ['discover','view','person','likes','chats','travel','me','prefs','settings','answers','preview','about','quiz','quizintro'];
+// The questions pages already have Eve on them, so her floating button stays off there.
+const EVE_ROUTES = ['discover','view','person','likes','chats','travel','me','prefs','settings','answers','preview','about'];
 const KB = {
   what: {q:'What is Reach?', k:['what is reach','how does reach work','how does this work','how it works'],
     a:"Reach is a dating app built around one moment: someone reaches out, and the other person reaches back. Everyone has verified photos, an unfiltered intro video, and answers to 30 questions about how they handle closeness and conflict. You pay once and everything is included.", next:['words','meter','bid']},
@@ -530,8 +737,8 @@ const KB = {
     a:"No. Reach draws on published research by John and Julie Gottman on conflict, repair, and connection, but it's fully independent. It isn't affiliated with or endorsed by them or by The Gottman Institute.", next:['bid','proven']},
   pay: {q:'Why do I pay once?', k:['pay','price','cost','subscription','premium','charge','money','free'],
     a:`You make one payment of ${PRICE} and get every feature, with no subscription and no premium tier. A one-time charge also makes fake accounts more costly to create. That's a business choice, not a research finding, and it doesn't make the app bot-free.`, next:['verify','reaching']},
-  verify: {q:'How do verification and the intro video work?', k:['verif','selfie','video','filter','fake','real people','bots','catfish'],
-    a:"Everyone takes a live selfie that's checked against their profile photos, and records a short intro video inside the app, where filters and uploads are turned off. The idea is that who you meet should be who shows up. That this narrows the gap between a profile and a person is our reasoning, not something a study has shown.", next:['pay','what']},
+  verify: {q:'How do verification and the intro video work?', k:['verif','selfie','video','filter','fake','real people','bots','catfish','photo id','government','my age','how old','license','passport'],
+    a:"Everyone scans a government photo ID and takes a live selfie. The selfie is matched to the ID and to your profile photos, and your age is read from the ID, so nobody types or edits it. Your ID is never shown to anyone. You also record a short intro video inside the app, where filters and uploads are turned off. That this narrows the gap between a profile and a person is our reasoning, not something a study has shown.", next:['pay','what']},
   reaching: {q:'What is "Reaching for you"?', k:['reaching for you','who reached','who likes','for you tab','inbox'],
     a:"It's the list of everyone who has reached out to you, with the words they wrote. You never pay extra to see it. You can reach back with your own words, or choose \"Not now.\"", next:['connect','words']},
   connect: {q:'What is a connection?', k:['connection','connect','matched','reach back','reached each other'],
@@ -624,7 +831,7 @@ function eveInsightCard(p){
 function eveOpenWith(push){
   const ctx = eveCtx();
   if(EVE.ctxKey !== ctx.key || !EVE.msgs.length){ EVE.ctxKey = ctx.key; EVE.msgs = [{t:ctx.t}]; EVE.chips = ctx.chips; }
-  EVE.open = true; if(push) push(ctx); renderEve();
+  EVE.open = true; EVE.anim = true; if(push) push(ctx); renderEve();
 }
 function eveReply(question, answer){
   EVE.msgs.push({me:1, t:question}); EVE.busy = true; EVE.chips = []; renderEve();
@@ -633,7 +840,7 @@ function eveReply(question, answer){
 function renderEve(){
   const el = $('#eve'); if(!el) return;
   const name = S.route.split(':')[0];
-  const show = EVE_ROUTES.includes(name) && (setupDone() || name==='quiz' || name==='quizintro' || name==='about');
+  const show = (EVE_ROUTES.includes(name) && (setupDone() || name==='about')) || (EVE.open && name==='quiz');
   if(!show){ el.innerHTML = ''; EVE.open = false; return; }
   const tab = $('#tabbar').style.display !== 'none';
   if(!EVE.open){
@@ -642,14 +849,15 @@ function renderEve(){
     el.innerHTML = `<button class="evefab" style="bottom:${tab?74:18}px" data-act="eveopen" aria-label="Ask Eve, Reach's AI guide">${nud?`<span class="nud">${nud}</span>`:''}${eve(46,'idle')}</button>`;
     return;
   }
-  el.innerHTML = `<div class="evescrim" data-act="eveclose"></div>
-    <div class="evesheet" style="bottom:${tab?66:10}px" role="dialog" aria-label="Eve, Reach's AI guide">
+  el.innerHTML = `<div class="evescrim${EVE.anim?' open':''}" data-act="eveclose"></div>
+    <div class="evesheet${EVE.anim?' open':''}" style="bottom:${tab?66:10}px" role="dialog" aria-label="Eve, Reach's AI guide">
       <div class="between"><span class="hstack" style="flex-wrap:nowrap">${eve(30, EVE.busy?'think':'idle')}<b>Eve</b><span class="pill acc">AI guide</span></span><button class="btn sm icon" data-act="eveclose" aria-label="Close Eve"><i class="ti ti-x"></i></button></div>
       <div class="evelog" id="evelog" aria-live="polite">${EVE.msgs.map(m => m.me ? `<div class="bubble me">${esc(m.t)}</div>` : `<div class="bubble">${esc(m.t)}${m.src&&m.src.length?`<div class="evesrc">${m.src.map(x=>`<span class="pill acc">${esc(x)}</span>`).join('')}</div>`:''}</div>${m.card?eveInsightCard(byId(m.card)):''}`).join('')}${EVE.busy?`<div class="bubble" aria-label="Eve is thinking">${eve(22,'think')}</div>`:''}</div>
       ${EVE.chips.length?`<div class="hstack">${EVE.chips.map(([id,label])=>`<button class="chip" data-act="${id.startsWith('insight:')?'eveinsight':'eveask'}" data-id="${id.replace('insight:','')}">${esc(label)}</button>`).join('')}</div>`:''}
       <div class="hstack" style="flex-wrap:nowrap"><input type="text" id="eveInput" maxlength="200" placeholder="Ask about Reach or the research" aria-label="Ask Eve"><button class="btn primary icon" data-act="evesend" aria-label="Send to Eve"><i class="ti ti-send"></i></button></div>
       <p class="small muted" style="text-align:center">Eve is an AI, not a therapist. In this prototype she answers a set list of questions.</p>
     </div>`;
+  EVE.anim = false;
   const log = $('#evelog'); log.scrollTop = log.scrollHeight;
 }
 // The "See what Eve sees" chip used beside things she can explain.
@@ -690,9 +898,9 @@ const V = {
       <div>
         ${step(S.paid,'credit-card','One-time purchase',`${PRICE}, once. Keeps bots and fake profiles out.`,'pay','Unlock')}
         ${step(S.me.done,'user-circle','Your profile','Name, photos, and a few prompts.','editme','Create')}
-        ${step(S.verified,'camera','Photo verification','A live selfie checked against your photos.','verify','Verify')}
+        ${step(S.verified,'id','ID and photo verification','Your photo ID and a live selfie. Confirms your photos and your age.','verify','Verify')}
         ${step(S.video,'video','Intro video','Recorded in the app. No filters, no uploads.','record','Record')}
-        ${step(quizDone(),'list-check','Relationship questions',`${n} of ${ITEMS.length} answered. Grounded in couples research.`,n?'quiz':'quizintro',n?'Continue':'Start')}
+        ${step(quizDone(),'list-check','Relationship questions',`${n} of ${ITEMS.length} answered, in ${CH.length} short chapters with Eve.`,'quizintro',n?'Continue':'Start')}
       </div>
       <div class="track"><i style="width:${20*(S.paid+S.me.done+S.verified+S.video+quizDone())}%"></i></div>
       <div class="spacer"></div>
@@ -707,12 +915,18 @@ const V = {
     <div class="spacer"></div>
     <button class="btn primary block" data-act="pay">Pay ${PRICE} (simulated)</button>`,
 
+  // Two checks: a government photo ID, then a live selfie. The age on the profile is read from the ID and is never typed.
   verify: () => `${back('setup')}
-    <h2>Verify your photos</h2>
-    <p class="muted">Take a live selfie. It's compared with your profile photos and never shown.</p>
-    <div class="viewfinder" id="vf"><i class="ti ti-face-id"></i><span class="small">Camera preview (simulated)</span></div>
+    <h2>Verify it's you</h2>
+    <p class="muted">Two quick checks. Your government-issued photo ID confirms your age, and a live selfie confirms the ID and your profile photos are really you.</p>
+    <div class="chrow ${S.idOk?'done':'cur'}" style="border-top:0"><span class="n">${S.idOk?'<i class="ti ti-check"></i>':1}</span><span class="grow"><b>Photo ID</b><span class="small muted" style="display:block">${S.idOk?`Date of birth read: ${dfmt(S.dob)}, ${new Date(S.dob+'T00:00').getFullYear()}. Age ${ageFrom(S.dob)}.`:"Driver's license, passport, or national ID"}</span></span></div>
+    <div class="chrow ${S.idOk?'cur':''}"><span class="n">2</span><span class="grow"><b>Live selfie</b><span class="small muted" style="display:block">Matched to your ID and your profile photos</span></span></div>
+    <div class="viewfinder" id="vf" style="height:220px"><i class="ti ti-${S.idOk?'face-id':'id'}"></i><span class="small">${S.idOk?'Camera preview (simulated)':'Hold your ID inside the frame (simulated)'}</span></div>
+    ${S.idOk?'':`<div class="field"><label for="v-dob">Prototype only: date of birth on the ID</label><input type="date" id="v-dob" max="${iso(TODAY)}" value="${S.dob||'1996-05-14'}"><p class="small muted">The real app reads this from the ID. Nobody types their age.</p></div>`}
+    <p class="err" id="v-err" role="alert"></p>
     <div class="spacer"></div>
-    <button class="btn primary block" data-act="verify" id="vbtn"><i class="ti ti-camera"></i> Take selfie</button>`,
+    <div class="note"><i class="ti ti-lock"></i><span>Your ID is never shown to anyone. Other people only see your age and a verified badge.</span></div>
+    <button class="btn primary block" data-act="${S.idOk?'verify':'scanid'}" id="vbtn"><i class="ti ti-${S.idOk?'camera':'scan'}"></i> ${S.idOk?'Take selfie':'Scan my ID'}</button>`,
 
   record: () => `${back('setup')}
     <h2>Record your intro</h2>
@@ -724,7 +938,7 @@ const V = {
   editme: () => { const m = S.me; return `${back(setupDone()?'me':'setup')}
     <h2>Your profile</h2>
     <div class="field"><label for="f-name">First name</label><input type="text" id="f-name" maxlength="20" value="${esc(m.name)}" placeholder="Jamie"></div>
-    <div class="field"><label for="f-age">Age</label><input type="text" inputmode="numeric" id="f-age" maxlength="2" value="${esc(m.age)}" placeholder="29"></div>
+    <div class="field"><label>Age</label><div class="note">${S.verified&&m.age?`<i class="ti ti-rosette-discount-check" style="color:var(--ok)"></i><span><b style="color:var(--text)">${esc(m.age)}</b>, verified from your photo ID. It can't be edited.</span>`:`<i class="ti ti-id"></i><span>Your age is read from your photo ID when you verify. You don't type it.</span>`}</div></div>
     <div class="field"><label>I am</label><div class="hstack">${chips(GENDERS,m.g,'meg')}</div><input type="text" id="f-gdesc" maxlength="30" value="${esc(m.gdesc)}" placeholder="In your own words (optional)" aria-label="Gender in your own words (optional)"></div>
     <div class="field"><label>Orientation <span class="muted" style="font-weight:400">(optional)</span></label><div class="hstack">${ORIENT.map(o=>`<button class="chip ${m.orient===o?'sel':''}" data-act="meorient" data-id="${o}">${o}</button>`).join('')}</div></div>
     <div class="field"><label>Interested in <span class="muted" style="font-weight:400">(choose any)</span></label><div class="hstack">${chipsM(INTO,m.into,'meinto')}</div><p class="small muted">This is the same setting as in Preferences. Change it in either place.</p></div>
@@ -734,41 +948,66 @@ const V = {
       <input type="file" id="f-file" accept="image/*" hidden>
       <p class="small muted">Pick real photos from this device. In this prototype they stay in your browser and are never uploaded.</p></div>
     <div class="field"><label for="f-job">Work</label><input type="text" id="f-job" maxlength="40" value="${esc(m.job)}" placeholder="Teacher"></div>
-    <div class="field"><label for="f-bio">About you</label><textarea id="f-bio" maxlength="200" rows="3" placeholder="New in town. Big on long walks and bad puns.">${esc(m.bio)}</textarea></div>
-    <div class="field"><label>Prompts <span class="muted" style="font-weight:400">(answer at least 1)</span></label>${PROMPTS.map((q,i)=>`<div class="small muted" style="margin-top:6px">${q}</div><input type="text" id="f-p${i}" maxlength="120" value="${esc(m.prompts[i]||'')}">`).join('')}</div>
+    <div class="field"><label for="f-bio">About you <span class="muted" style="font-weight:400">(at least ${MIN_BIO} characters)</span></label><textarea id="f-bio" maxlength="200" rows="3" placeholder="New in town. Big on long walks, bad puns, and finding the best tacos.">${esc(m.bio)}</textarea><p class="small muted" id="bio-count">${bioCount(m.bio)}</p></div>
+    <div class="field"><label>Prompts <span class="muted" style="font-weight:400">(answer all ${PROMPTS.length})</span></label>${PROMPTS.map((q,i)=>`<div class="small muted" style="margin-top:6px">${q}</div><input type="text" id="f-p${i}" maxlength="120" value="${esc(m.prompts[i]||'')}">`).join('')}</div>
     <div class="field"><label>Looking for</label><div class="hstack">${chips(GOALS,m.goal,'megoal')}</div></div>
-    <div class="field"><label>Kids <span class="muted" style="font-weight:400">(optional)</span></label><div class="hstack">${chips(KIDS,m.kids,'mekids')}</div></div>
+    <div class="field"><label>Kids</label><div class="hstack">${chips(KIDS,m.kids,'mekids')}</div></div>
     <p class="err" id="f-err" role="alert"></p>
     <button class="btn primary block" data-act="saveme">Save profile</button>`; },
 
-  quizintro: () => `${back('setup')}
-    <h2>How the questions work</h2>
-    <p class="muted">${ITEMS.length} questions, about 5 to 7 minutes.</p>
-    <p class="muted">Built on research about how couples handle disagreement and stay connected. It's a conversation starter, not a prediction.</p>
-    <p class="muted">There are no right answers. Answer for how you actually are, not how you'd like to be. If you haven't been in a relationship, answer for your closest relationships, or for how you honestly expect you'd act.</p>
-    <div>${CONSTRUCTS.map(c=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><b>${c.name}</b>${c.description?`<div class="small muted">${c.description}</div>`:''}</div>`).join('')}</div>
-    <p class="small muted">Not affiliated with or endorsed by The Gottman Institute.</p>
-    <button class="btn primary block" data-act="go" data-id="quiz">Start questions</button>`,
+  quizintro: () => { const n = answered(), done = quizDone(), cur = done ? -1 : chOf(firstOpen()); return `${back(setupDone()?'answers':'setup')}
+    <h2>The questions</h2>
+    <div class="evesay">${eve(40,'speak')}<div class="bubble">Hi, I'm Eve, Reach's AI guide. I'll take you through ${ITEMS.length} questions in ${CH.length} short chapters. It takes about 5 to 7 minutes, and your place is saved if you stop.</div></div>
+    <p class="muted small">There are no right answers. Answer for how you actually are, not how you'd like to be. If you haven't been in a relationship, answer for your closest relationships, or for how you honestly expect you'd act.</p>
+    <div>${CH.map((ch,i)=>{ const d = ch.items.filter(it=>S.answers[it.id]!=null).length, ok = d===ch.items.length; return `<div class="chrow ${ok?'done':i===cur?'cur':''}"><span class="n">${ok?'<i class="ti ti-check"></i>':i+1}</span><span class="grow"><b>${ch.c.name}</b><span class="small muted" style="display:block">${ok?'Done':d?`${d} of ${ch.items.length} answered`:`${ch.items.length} questions`}</span></span>${ch.c.private?'<span class="pill"><i class="ti ti-lock"></i>Private</span>':''}</div>`; }).join('')}</div>
+    <p class="small muted">The questions draw on research about how couples handle disagreement and stay connected. They're a conversation starter, not a prediction. Not affiliated with or endorsed by The Gottman Institute.</p>
+    <button class="btn primary block" data-act="resumeq">${done?'Retake from chapter 1':n?`Continue chapter ${cur+1}`:'Start chapter 1'}</button>
+    ${done?`<button class="btn block" data-act="go" data-id="portrait">See how you connect</button>`:''}`; },
 
   quiz: () => {
-    const q = ITEMS[S.q], a = S.answers[q.id], c = CONSTRUCTS.find(x=>x.id===q.construct);
-    return `${back('setup')}
-      <div class="between"><span class="pill acc">${c.name}</span><span class="small muted">${S.q+1} of ${ITEMS.length}</span></div>
-      ${q.basis?`<p class="small muted">Research basis: ${q.basis.toLowerCase()}</p>`:''}
-      <div class="track"><i style="width:${100*(S.q)/ITEMS.length}%"></i></div>
-      <h2 style="margin-top:8px">${esc(q.text)}</h2>
+    const q = ITEMS[S.q], a = S.answers[q.id], ci = chOf(S.q), ch = CH[ci], k = S.q - ch.start;
+    return `${back('quizintro')}
+      <div class="chs" role="img" aria-label="Chapter ${ci+1} of ${CH.length}">${CH.map((x,i)=>`<i><b style="width:${i<ci?100:i>ci?0:100*k/x.items.length}%"></b></i>`).join('')}</div>
+      <div class="between"><span class="pill acc">Chapter ${ci+1} of ${CH.length}: ${ch.c.name}</span><span class="small muted">${k+1} of ${ch.items.length}</span></div>
+      ${k===0?`<div class="evesay">${eve(34,'speak')}<div class="bubble small">${esc(COPY.intro[ch.c.id])}</div></div>`:''}
+      <h2 style="margin-top:4px">${esc(q.text)}</h2>
       <div style="display:flex;flex-direction:column;gap:8px">${q.options.map(({label:o,value:v})=>`<button class="btn opt ${a===v?'sel':''}" data-act="answer" data-id="${v}">${esc(o)}</button>`).join('')}</div>
       ${eveChip('eveask','why_'+q.construct,'Why do you ask this?')}
       <div class="spacer"></div>
-      ${S.q>0?`<button class="link" data-act="prevq">Previous question</button>`:''}`;
+      <div class="between">${S.q>0?`<button class="link" data-act="prevq">Previous question</button>`:'<span></span>'}<button class="link" data-act="quizsave">Save and finish later</button></div>`;
   },
+
+  // After each chapter Eve reflects back what you told her, in one fixed line.
+  chapter: i => { const ci = Number(i), ch = CH[ci], b = bucket(lvl(S.answers, ch.c.id)), last = ci===CH.length-1;
+    return `<div class="center chap">
+        ${eve(72,'speak')}
+        <div class="hstack" style="justify-content:center"><span class="pill acc">Chapter ${ci+1} of ${CH.length} done</span><span class="pill">Eve, AI guide</span>${ch.c.private?'<span class="pill"><i class="ti ti-lock"></i>Private</span>':''}</div>
+        ${b?`<p class="say">${esc(COPY.insight[ch.c.id][b])}</p>`:''}
+        <p class="small muted" style="max-width:290px">${COPY.reflect_note}</p>
+        <div class="chs" style="width:100%" role="img" aria-label="${ci+1} of ${CH.length} chapters done">${CH.map((x,j)=>`<i><b style="width:${j<=ci?100:0}%"></b></i>`).join('')}</div>
+      </div>
+      <button class="btn primary block" data-act="nextch" data-id="${ci}">${last?'See how you connect':'Next: '+CH[ci+1].c.name}</button>
+      ${last?'':`<button class="link" data-act="quizsave">Take a break</button>`}`; },
+
+  portrait: () => {
+    if(!quizDone()) return `${back('setup')}<h2>How you connect</h2><div class="center">${art('list-check')}<h3>Finish the questions first</h3><p class="muted small">Your portrait is built from your answers to all ${CH.length} chapters.</p><button class="btn sm" data-act="go" data-id="quizintro">Go to the questions</button></div>`;
+    const row = (c,i) => { const b = bucket(lvl(S.answers, c.id)); return b ? `<div class="prow" style="animation-delay:${(.1+i*.08).toFixed(2)}s"><div class="small">${c.name}${PUBLIC_STYLE.includes(c.id)?'':' · <i class="ti ti-lock"></i> Private'}</div><b>${esc(COPY.portrait[c.id][b])}</b></div>` : ''; };
+    const order = [...CONSTRUCTS.filter(c=>PUBLIC_STYLE.includes(c.id)), ...CONSTRUCTS.filter(c=>!PUBLIC_STYLE.includes(c.id))];
+    return `${back(setupDone()?'me':'setup')}
+      <h2>How you connect</h2>
+      <div class="portrait"><div class="who">${lean(40)}<div><div class="small" style="color:#9FE1CB">A portrait by Eve, Reach's AI guide</div><b>${esc(S.me.name||'You')}</b></div></div>${order.map(row).join('')}</div>
+      <p class="small muted">${COPY.portrait_note}</p>
+      <div class="card"><div class="between"><div><b>Show my style on my profile</b><div class="small muted">Off unless you turn it on</div></div><button class="switch ${S.sharePortrait?'on':''}" data-act="shareportrait" aria-label="Show my style on my profile"></button></div><p class="small muted" style="margin-top:8px">${COPY.share_note}</p></div>
+      ${S.sharePortrait?`<p class="small muted">This is what people will see:</p>${connectCard(S.me.name||'You', S.answers)}`:''}
+      <button class="btn primary block" data-act="go" data-id="${setupDone()?'me':'setup'}">${setupDone()?'Done':'Finish setting up'}</button>
+      <button class="btn block" data-act="go" data-id="answers">Review my answers</button>`; },
 
   discover: () => {
     const d = deck();
     const head = '';
-    if(S.paused) return head + `<div class="center"><i class="ti ti-player-pause" style="font-size:40px;color:var(--muted)"></i><h3>Your profile is paused</h3><p class="muted small">You're hidden from Discover, and you won't see new people until you turn it back on. Your connections are still here.</p><button class="btn sm" data-act="pause">Turn back on</button></div>`;
-    if(!d.length && pool().length) return head + `<div class="center"><i class="ti ti-adjustments-horizontal" style="font-size:40px;color:var(--muted)"></i><h3>No one fits your preferences right now</h3><p class="muted small">${pool().length} more ${pool().length===1?'person is':'people are'} nearby outside them.</p><button class="btn sm" data-act="go" data-id="prefs">Adjust preferences</button></div>`;
-    if(!d.length) return head + `<div class="center"><i class="ti ti-cards" style="font-size:40px;color:var(--muted)"></i><h3>You've seen everyone in ${here()}</h3><p class="muted small">Try travel mode, or reshuffle the demo profiles.</p><div class="hstack"><button class="btn sm" data-act="go" data-id="travel">Travel mode</button><button class="btn sm" data-act="reshuffle">Reshuffle</button></div></div>`;
+    if(S.paused) return head + `<div class="center">${art('player-pause')}<h3>Your profile is paused</h3><p class="muted small">You're hidden from Discover, and you won't see new people until you turn it back on. Your <span class="cx">connections</span> are still here.</p><button class="btn sm" data-act="pause">Turn back on</button></div>`;
+    if(!d.length && pool().length) return head + `<div class="center">${art('adjustments-horizontal')}<h3>No one fits your preferences right now</h3><p class="muted small">${pool().length} more ${pool().length===1?'person is':'people are'} nearby outside them.</p><button class="btn sm" data-act="go" data-id="prefs">Adjust preferences</button></div>`;
+    if(!d.length) return head + `<div class="center">${art('cards')}<h3>You've seen everyone in ${here()}</h3><p class="muted small">Try travel mode, or reshuffle the demo profiles.</p><div class="hstack"><button class="btn sm" data-act="go" data-id="travel">Travel mode</button><button class="btn sm" data-act="reshuffle">Reshuffle</button></div></div>`;
     return head + profile(d[0]);
   },
 
@@ -810,29 +1049,29 @@ const V = {
     const seg = `<div class="seg"><button class="chip ${S.lt==='in'?'sel':''}" data-act="lt" data-id="in">For you${l.length?', '+l.length:''}</button><button class="chip ${S.lt==='sent'?'sel':''}" data-act="lt" data-id="sent">Sent${sent.length?', '+sent.length:''}</button></div>`;
     if(S.lt==='sent') return `<h2>Your reaches</h2>${seg}
       ${sent.length?`<div>${sent.map(x=>{ const p=byId(x.id); return `<div class="row" style="cursor:default"><span class="av" style="background:${color(p)}">${face(p)}</span><span class="grow"><span class="between"><b>${p.n}, ${p.a}</b><span class="pill">Waiting</span></span><span class="small muted" style="display:block;margin-top:2px">You: “${esc(x.msg)}”</span></span></div>`; }).join('')}</div>`
-      :`<div class="center"><i class="ti ti-hand-stop" style="font-size:40px;color:var(--muted)"></i><h3>Reach out to someone</h3><p class="muted small">People you've reached out to wait here until they reach back.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
+      :`<div class="center">${art('send')}<h3>Reach out to someone</h3><p class="muted small">People you've reached out to wait here until they reach back.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
     return `<h2>Reaching for you</h2>${seg}<p class="muted small">${l.length?`${l.length} ${l.length===1?'person is':'people are'} reaching for you. Always free to see.`:'Free to see, always.'}</p>
       ${l.length?`<div>${l.map(p=>`<button class="row" data-act="view" data-id="${p.id}"><span class="av" style="background:${color(p)}">${face(p)}</span><span class="grow"><span class="between"><b>${p.n}, ${p.a}</b><span class="pill acc">${score(p).band.label}</span></span><span class="small muted" style="display:block;margin-top:2px">“${esc(p.msg)}”</span></span></button>`).join('')}</div>`
-      :`<div class="center"><i class="ti ti-hand-stop" style="font-size:40px;color:var(--muted)"></i><h3>You're all caught up</h3><p class="muted small">When someone reaches out, their words show up here.</p></div>`}`;
+      :`<div class="center">${art('check')}<h3>You're all caught up</h3><p class="muted small">When someone reaches out, their words show up here.</p></div>`}`;
   },
 
   reach: id => { const p = byId(id), opts = [...p.pr, ['Intro video','Something '+p.n+' said in the video']]; return `${back(p.likes?'view:'+id:'discover')}
     <div class="hstack" style="flex-wrap:nowrap"><span class="av" style="background:${color(p)};width:52px;height:52px">${face(p)}</span><h2>${p.likes?'Reach back to':'Reach out to'} ${p.n}</h2></div>
-    ${p.likes?`<div class="note" style="color:var(--text)"><i class="ti ti-hand-stop" style="color:var(--accent)"></i><span>“${esc(p.msg)}”</span></div>`
+    ${p.likes?`<div class="note" style="color:var(--text)">${ic('reach',22,'var(--warm)')}<span>“${esc(p.msg)}”</span></div>`
       :`<p class="muted small">A reach is a few words about something real. Pick what caught your eye.</p>
         ${opts.map(([q,a],i)=>`<button class="card prompt pick ${S.rc===i?'sel':''}" data-act="rc" data-id="${i}" aria-pressed="${S.rc===i}"><div class="small muted">${esc(q)}</div><div>${esc(a)}</div></button>`).join('')}`}
     <div class="spacer"></div>
     <textarea id="reachMsg" rows="3" maxlength="200" aria-label="Your words" aria-describedby="rc-count" placeholder="${p.likes?'Answer '+p.n:'Say something about it'}"></textarea>
     <p class="small muted" id="rc-count">At least ${MIN_REACH} characters. 0 so far.</p>
     <p class="err" id="rc-err" role="alert"></p>
-    <button class="btn primary block" data-act="sendreach" data-id="${id}"><i class="ti ti-hand-stop"></i>${p.likes?'reach back':'reach out'}</button>
+    <button class="btn primary block" data-act="sendreach" data-id="${id}">${ic('reach',22)}${p.likes?'reach back':'reach out'}</button>
     <p class="small muted" style="text-align:center">Every reach comes with real words. No blank taps.</p>`; },
 
-  match: id => { const p = byId(id), m = S.matches[id]||[], theirs = p.likes && p.msg; return `<div class="hero">
-      <svg width="130" height="104" viewBox="0 0 120 96" role="img" aria-label="Two shapes leaning toward each other"><rect x="30" y="8" width="26" height="80" rx="13" fill="var(--on-accent)" transform="rotate(14 43 48)"/><rect x="64" y="8" width="26" height="80" rx="13" fill="var(--on-accent)" opacity=".62" transform="rotate(-14 77 48)"/></svg>
+  match: id => { const p = byId(id), theirs = p.likes && p.msg; return `<div class="hero meet">
+      <div class="meetart" role="img" aria-label="Two shapes leaning toward each other"><span class="ring"></span><span class="ring r2"></span><span class="meetmark"><i></i><i></i></span></div>
       <h1>You reached each other</h1>
       <p>${theirs?`${p.n} reached out. You reached back.`:`You reached out. ${p.n} reached back.`}${strengths(p)}</p>
-      <div class="hstack" style="gap:0;justify-content:center"><span class="av" style="background:var(--surface);color:var(--text);width:64px;height:64px;font-size:var(--fs-title);border:3px solid var(--on-accent)">${esc((S.me.name||'Y')[0])}${myImg(S.me.photos[0])}</span><span class="av" style="background:${color(p)};width:64px;height:64px;font-size:var(--fs-title);margin-left:-12px;border:3px solid var(--on-accent)">${face(p)}</span></div>
+      <div class="hstack duo" style="gap:0;justify-content:center"><span class="av" style="background:var(--surface);color:var(--text);width:72px;height:72px;font-size:var(--fs-title);border:3px solid var(--on-accent)">${esc((S.me.name||'Y')[0])}${myImg(S.me.photos[0])}</span><span class="av" style="background:${color(p)};width:72px;height:72px;font-size:var(--fs-title);margin-left:-14px;border:3px solid var(--on-accent)">${face(p)}</span></div>
       <div class="quote"><div class="small" style="opacity:.8">How your answers fit together</div><div style="font-weight:var(--fw-bold)">${score(p).band.label}</div></div>
       <p class="small" style="opacity:.85">${p.n} is now in your Connections.</p>
       <button class="btn block" data-act="go" data-id="chat:${p.id}">Keep talking</button>
@@ -843,13 +1082,13 @@ const V = {
   chats: () => {
     const ids = Object.keys(S.matches);
     return `<h2>Connections</h2>
-      ${ids.length?`<p class="muted small">${ids.length===1?'One reach, answered.':ids.length+' reaches, answered.'}</p><div>${ids.map(id=>{ const p=byId(id), m=S.matches[id], last=m[m.length-1]; return `<div class="row" style="align-items:center;cursor:default">
+      ${ids.length?`<p class="muted small">${ids.length===1?'One <span class="cx">connection</span>: a reach, answered.':ids.length+' <span class="cx">connections</span>: reaches, answered.'}</p><div>${ids.map(id=>{ const p=byId(id), m=S.matches[id], last=m[m.length-1]; return `<div class="row" style="align-items:center;cursor:default">
           <button class="av" style="border:0;cursor:pointer;font:var(--fw-bold) var(--fs-lead) var(--font-head);background:${color(p)};width:54px;height:54px" data-act="go" data-id="person:${id}" aria-label="View ${p.n}'s profile">${face(p)}</button>
           <button class="grow" style="background:none;border:0;padding:0;text-align:left;cursor:pointer" data-act="go" data-id="chat:${id}" aria-label="Chat with ${p.n}">
             <span class="between"><b>${p.n}, ${p.a}</b><span class="pill acc">${score(p).band.label}</span></span>
             <span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px">${last?esc((last.me?'You: ':'')+last.t):'Say hello'}</span></button></div>`; }).join('')}</div>
         <p class="small muted">Tap a photo for their profile, or their name to chat.</p>`
-      :`<div class="center"><i class="ti ti-heart-handshake" style="font-size:40px;color:var(--muted)"></i><h3>No connections yet</h3><p class="muted small">A connection starts when you reach out and they reach back, or the other way round. Each one keeps their profile and your chat together.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
+      :`<div class="center">${art('heart-handshake')}<h3>No <span class="cx">connections</span> yet</h3><p class="muted small">A connection starts when you reach out and they reach back, or the other way round. Each one keeps their profile and your chat together.</p><button class="btn sm" data-act="go" data-id="discover">Go to Discover</button></div>`}`;
   },
 
   person: id => back('chat:'+id) + profile(byId(id), false, true),
@@ -858,7 +1097,7 @@ const V = {
     <div class="hstack" style="flex-wrap:nowrap"><button class="btn sm icon" data-act="go" data-id="chats" aria-label="Back to connections"><i class="ti ti-arrow-left"></i></button>
       <button class="grow hstack" style="flex-wrap:nowrap;background:none;border:0;padding:0;text-align:left;cursor:pointer" data-act="go" data-id="person:${p.id}" aria-label="View ${p.n}'s profile"><span class="av" style="background:${color(p)};width:40px;height:40px">${face(p)}</span><span><b>${p.n}</b><span class="small muted" style="display:block">View profile</span></span></button>
       <button class="btn sm icon" data-act="go" data-id="safety:${p.id}" aria-label="More options"><i class="ti ti-dots"></i></button></div>
-    <div class="thread"><p class="muted small" style="text-align:center">${p.likes?`${p.n} reached out, and you reached back.`:`You reached out, and ${p.n} reached back.`}</p>${m.map(x=>`<div class="bubble ${x.me?'me':''}">${esc(x.t)}</div>`).join('')}</div>
+    <div class="thread"><p class="small" style="text-align:center;color:var(--warm)">${ic('reach',18)} ${p.likes?`${p.n} reached out, and you reached back.`:`You reached out, and ${p.n} reached back.`}</p>${m.map((x,i)=>`<div class="bubble ${x.me?'me':''}${CHAT.pop&&i===m.length-1?' pop':''}">${esc(x.t)}</div>`).join('')}${CHAT.typing===id?`<div class="bubble typing pop" aria-label="${p.n} is typing"><i></i><i></i><i></i></div>`:''}</div>
     ${m.filter(x=>x.me).length>1?'':`<div><p class="small muted" style="margin-bottom:6px">Conversation starters</p><div class="hstack"><button class="chip" data-act="starter" data-id="${esc(ideasFor(p)[0].t)}">${esc(ideasFor(p)[0].t)}</button><button class="chip" data-act="starter" data-id="${esc(starter(p))}">${esc(starter(p))}</button></div></div>`}
     <div class="hstack" style="flex-wrap:nowrap"><input type="text" id="chatMsg" placeholder="Message ${p.n}" data-id="${p.id}"><button class="btn primary icon" data-act="send" data-id="${p.id}" aria-label="Send"><i class="ti ti-send"></i></button></div>`; },
 
@@ -900,9 +1139,9 @@ const V = {
     <div class="spacer"></div>
     <button class="btn primary block" data-act="savetrip" data-id="${esc(city)}">Save trip</button>`,
 
-  me: () => { const m = S.me; return `<div class="hstack" style="flex-wrap:nowrap"><span class="av" style="background:hsl(${myHue(m.photos[0])} 45% 48%);width:60px;height:60px;font-size:var(--fs-title)">${esc((m.name||'Y')[0])}${myImg(m.photos[0])}</span><div class="grow"><h2>${esc(m.name||'You')}${m.age?', '+esc(m.age):''}</h2><div class="hstack"><span class="pill ok"><i class="ti ti-rosette-discount-check"></i>Photo verified</span>${S.paused?'<span class="pill">Paused</span>':''}</div></div></div>
+  me: () => { const m = S.me; return `<div class="hstack" style="flex-wrap:nowrap"><span class="av" style="background:hsl(${myHue(m.photos[0])} 45% 48%);width:60px;height:60px;font-size:var(--fs-title)">${esc((m.name||'Y')[0])}${myImg(m.photos[0])}</span><div class="grow"><h2>${esc(m.name||'You')}${m.age?', '+esc(m.age):''}</h2><div class="hstack"><span class="pill ok"><i class="ti ti-rosette-discount-check"></i>Photo and age verified</span>${S.paused?'<span class="pill">Paused</span>':''}</div></div></div>
     <div class="hstack" style="flex-wrap:nowrap"><button class="btn sm grow" data-act="go" data-id="preview"><i class="ti ti-eye"></i>Preview</button><button class="btn sm grow" data-act="go" data-id="editme"><i class="ti ti-pencil"></i>Edit profile</button></div>
-    <div>${rowlink('prefs','adjustments-horizontal','Preferences','Who you see in Discover')}${rowlink('answers','list-check','Relationship questions','Only you can see your answers')}${rowlink('settings','settings','Settings','Pause, notifications, and blocked people')}${rowlink('about','sparkles','Reach for someone real',PROMISES.length+' promises, and where the name comes from')}</div>
+    <div>${rowlink('prefs','adjustments-horizontal','Preferences','Who you see in Discover')}${rowlink('portrait','user-heart','How you connect','Your portrait, from your own answers')}${rowlink('answers','list-check','Relationship questions','Only you can see your answers')}${rowlink('settings','settings','Settings','Pause, notifications, and blocked people')}${rowlink('about','sparkles','Reach for someone real',PROMISES.length+' promises, and where the name comes from')}</div>
     <div class="card"><h3 style="margin-bottom:4px">Social links</h3><p class="small muted">Shown on your profile so people can see you're real.</p>
       ${Object.keys(S.soc).map(k=>`<div class="between" style="padding-top:12px"><span class="hstack"><i class="ti ti-brand-${k}" style="font-size:20px"></i>${SOC[k]}</span><button class="switch ${S.soc[k]?'on':''}" data-act="soc" data-id="${k}" aria-label="Toggle ${SOC[k]}"></button></div>`).join('')}</div>`; },
 
@@ -912,6 +1151,7 @@ const V = {
     <h2>${esc(m.name||'You')}${m.age?', '+esc(m.age):''}</h2>
     ${m.bio?aboutCard(m.name||'you', m.bio):''}
     <div class="hstack">${basics(m)}</div>
+    ${S.sharePortrait&&quizDone()?connectCard(m.name||'You', S.answers):''}
     ${pr.map(([q,a])=>promptCard(q,a)).join('')}
     ${m.photos.length>1?`<div class="grid3">${m.photos.slice(1).map(h=>`<div class="tile" style="background:hsl(${myHue(h)} 45% 48%)">${myImg(h)}</div>`).join('')}</div>`:''}
     <div class="hstack">${Object.keys(S.soc).filter(k=>S.soc[k]).map(k=>`<span class="pill"><i class="ti ti-brand-${k}"></i>${SOC[k]}</span>`).join('')}</div>
@@ -921,11 +1161,12 @@ const V = {
     <h2>Relationship questions</h2>
     <p class="muted small">Only you can see these. Other people only ever see the words on the match meter.</p>
     <div>${ITEMS.map(q=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="small muted">${esc(q.text)}</div><div>${esc((q.options.find(o=>o.value===S.answers[q.id])||{label:'Not answered'}).label)}</div></div>`).join('')}</div>
-    <button class="btn block" data-act="redo">Retake questions</button>`,
+    <button class="btn block" data-act="go" data-id="portrait">See how you connect</button>
+    <button class="btn block" data-act="go" data-id="quizintro">Retake questions</button>`,
 
   settings: () => `${back('me')}
     <h2>Settings</h2>
-    <div class="card between"><div><b>Pause my profile</b><div class="small muted">Hide from Discover. Your connections stay.</div></div><button class="switch ${S.paused?'on':''}" data-act="pause" aria-label="Pause my profile"></button></div>
+    <div class="card between"><div><b>Pause my profile</b><div class="small muted">Hide from Discover. Your <span class="cx">connections</span> stay.</div></div><button class="switch ${S.paused?'on':''}" data-act="pause" aria-label="Pause my profile"></button></div>
     <div class="card"><h3 style="margin-bottom:8px">Appearance</h3><div class="hstack">${chips({light:'Light',dark:'Dark'},S.theme,'theme')}</div></div>
     <div class="card between"><div><b>Eve's hints</b><div class="small muted">Short prompts that slide out beside Eve</div></div><button class="switch ${S.eveHints?'on':''}" data-act="evehints" aria-label="Eve's hints"></button></div>
     <div class="card"><h3>Notifications</h3>
@@ -938,7 +1179,7 @@ const V = {
 
   delete: () => `${back('settings')}
     <h2>Delete your account?</h2>
-    <p class="muted">This removes your profile, photos, intro video, answers, connections, and chats. It can't be undone, and your one-time purchase isn't refunded.</p>
+    <p class="muted">This removes your profile, photos, intro video, answers, <span class="cx">connections</span>, and chats. It can't be undone, and your one-time purchase isn't refunded.</p>
     <p class="muted small">Want a break instead? Pausing hides you without deleting anything.</p>
     <div class="spacer"></div>
     <button class="btn block" data-act="go" data-id="settings">Keep my account</button>
@@ -952,9 +1193,9 @@ const V = {
     </div>
 
     <div class="steps">
-      <div><i class="ti ti-hand-stop"></i><b>Reach out</b><span class="small muted">Always with your own words</span></div>
-      <div><i class="ti ti-arrow-back-up"></i><b>Reach back</b><span class="small muted">They answer, or not</span></div>
-      <div><i class="ti ti-heart-handshake"></i><b>Connect</b><span class="small muted">Profile and chat together</span></div>
+      <div>${ic('reach',28)}<b>Reach out</b><span class="small muted">Always with your own words</span></div>
+      <div>${ic('reach',28)}<b>Reach back</b><span class="small muted">They answer, or not</span></div>
+      <div>${ic('connections',28)}<b>Connect</b><span class="small muted">Profile and chat together</span></div>
     </div>
 
     <h3>Where the name comes from</h3>
@@ -983,8 +1224,8 @@ const V = {
     ${setupDone()?`<button class="btn primary block" data-act="go" data-id="discover">Back to Discover</button>`:`<button class="btn primary block" data-act="go" data-id="${S.route==='about'&&S.paid?'setup':'welcome'}">Get started</button>`}`
 };
 
-function logo(px){
-  return `<svg width="${px}" height="${px}" viewBox="0 0 64 64" role="img" aria-label="${esc(S.name)} logo" style="flex:none"><rect width="64" height="64" rx="18" fill="var(--accent)"/><rect x="17" y="14" width="13" height="38" rx="6.5" fill="var(--on-accent)" transform="rotate(14 23.5 33)"/><rect x="34" y="14" width="13" height="38" rx="6.5" fill="var(--on-accent)" opacity=".72" transform="rotate(-14 40.5 33)"/></svg>`;
+function logo(px, bg){
+  return `<svg width="${px}" height="${px}" viewBox="0 0 64 64" role="img" aria-label="${esc(S.name)} logo" style="flex:none"><rect width="64" height="64" rx="18" fill="${bg||'var(--accent)'}"/><rect x="17" y="14" width="13" height="38" rx="6.5" fill="var(--on-accent)" transform="rotate(14 23.5 33)"/><rect x="34" y="14" width="13" height="38" rx="6.5" fill="var(--on-accent)" opacity=".72" transform="rotate(-14 40.5 33)"/></svg>`;
 }
 function back(to){ return `<div><button class="btn sm icon" data-act="go" data-id="${to}" aria-label="Back"><i class="ti ti-arrow-left"></i></button></div>`; }
 // Names shared strengths by their category word only (spec 5.1/5.2): no ranking, nothing when there are none.
@@ -1006,8 +1247,8 @@ function cityList(q){
 function demoStart(g, into){
   const keep = {brand:S.brand, name:S.name, theme:'light'}, per = PERSONA[g];
   S = Object.assign(fresh(), keep, {paid:true, verified:true, video:true,
-    me:{name:per.name, age:per.age, g, gdesc:'', orient:orientFor(g,into), into:[...into], style:'mono', job:per.job, bio:'New in town. Big on long walks and bad puns.',
-      photos:[PHOTO(per.img),'https://picsum.photos/seed/reach-me1/480/640','https://picsum.photos/seed/reach-me2/480/640'], prompts:{0:'Coffee, a bookstore, and no plans after noon.'}, goal:'long', kids:'open', done:true},
+    me:{name:per.name, age:per.age, g, gdesc:'', orient:orientFor(g,into), into:[...into], style:'mono', job:per.job, bio:'New in town. Big on long walks, bad puns, and finding the best tacos.',
+      photos:[PHOTO(per.img),'https://picsum.photos/seed/reach-me1/480/640','https://picsum.photos/seed/reach-me2/480/640'], prompts:{0:'Coffee, a bookstore, and no plans after noon.',1:'Old maps and where the streets got their names.',2:'Remember the small thing I mentioned last week.'}, goal:'long', kids:'open', done:true},
     answers:Object.fromEntries(ITEMS.map(it=>{ const v=it.options.map(o=>o.value).sort((x,y)=>x-y); return [it.id, v[it.reverse ? Math.floor((v.length-1)*0.3) : Math.ceil((v.length-1)*0.7)]]; }))});
   // Every demo starts with a few connections already made, chosen from people who fit this user.
   const fitsMe = p => p.city===HOME && p.into.includes(g) && into.includes(p.g);
@@ -1028,14 +1269,16 @@ const CAPS = ['Last summer','Sunday morning','My favorite spot','Out with friend
 const galleryOf = p => { const k = P.indexOf(p); return [0,1,2,3,4].map(i => ({src:`https://picsum.photos/seed/reach-${p.id}-g${i}/700/700`, cap:CAPS[(k * 5 + i * 7) % CAPS.length]})); };
 const galleryBlock = p => { const g = galleryOf(p); return `<div><h3 style="margin-bottom:8px">${p.n}'s gallery</h3><div class="gal">${g.slice(0,3).map((x,i)=>`<button data-act="gal" data-id="${p.id}:${i}" aria-label="Open photo ${i+1} of ${g.length}: ${x.cap}"><img src="${x.src}" alt="" loading="lazy" onerror="this.remove()">${i===2?`<span class="more">+${g.length-3}</span>`:''}</button>`).join('')}</div></div>`; };
 const VIEW = {pid:null, i:0};
+const CHAT = {typing:null, pop:false};
 function renderViewer(){
   const el = $('#viewer'); if(!VIEW.pid){ el.innerHTML = ''; return; }
   const p = byId(VIEW.pid), g = galleryOf(p), x = g[VIEW.i];
-  el.innerHTML = `<div class="vw" role="dialog" aria-label="${p.n}'s gallery">
+  el.innerHTML = `<div class="vw${VIEW.anim?' open':''}" role="dialog" aria-label="${p.n}'s gallery">
     <div class="top"><span>${p.n}, photo ${VIEW.i+1} of ${g.length}</span><button class="x" data-act="galclose" aria-label="Close gallery"><i class="ti ti-x"></i></button></div>
     <div class="stage"><img src="${x.src}" alt="${esc(x.cap)}"><div class="segs">${g.map((_,i)=>`<i class="${i===VIEW.i?'on':''}"></i>`).join('')}</div>
       <button class="pz l" data-act="galnav" data-id="-1" aria-label="Previous photo"></button><button class="pz r" data-act="galnav" data-id="1" aria-label="Next photo"></button></div>
     <div class="cap">${esc(x.cap)}</div></div>`;
+  VIEW.anim = false; hydrate(el);
 }
 function fitText(){ const n = deck().length; return `${n} ${n===1?'person':'people'} in ${here()} ${n===1?'fits':'fit'} right now.`; }
 function starter(p){
@@ -1046,21 +1289,23 @@ function profile(p, reached, connected){
   const s = score(p);
   // Button option C: the actions sit on the photo, and repeat once at the end of the profile.
   const acts = connected ? `<div class="acts"><button class="rb big" data-act="go" data-id="chat:${p.id}"><i class="ti ti-message"></i>Message ${p.n}</button></div>`
-    : `<div class="acts"><button class="rb" data-act="pass" data-id="${p.id}" aria-label="${reached?'Not now':'Pass'}"><i class="ti ti-x"></i></button><button class="rb big" data-act="go" data-id="reach:${p.id}"><i class="ti ti-hand-stop"></i>${reached?'reach back':'reach out'}</button></div>`;
+    : `<div class="acts"><button class="rb" data-act="pass" data-id="${p.id}" aria-label="${reached?'Not now':'Pass'}">${ic('x',26)}</button><button class="rb big" data-act="go" data-id="reach:${p.id}">${ic('reach',22)}${reached?'reach back':'reach out'}</button></div>`;
   const pics = photosOf(p), k = Math.min(PHI[p.id]||0, pics.length-1);
-  return `<div class="photo big" style="background:${color(p)}" id="photo">${p.n[0]}<img id="pimg" src="${pics[k]}" alt="Photo ${k+1} of ${pics.length} of ${p.n}" onerror="this.remove()">
+  return `${connected?'':`<div class="cardwrap" id="card" data-id="${p.id}">`}<div class="photo big" style="background:${color(p)}" id="photo">${p.n[0]}<img id="pimg" draggable="false" src="${pics[k]}" alt="Photo ${k+1} of ${pics.length} of ${p.n}" onerror="this.remove()">
       <div class="segs">${pics.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>
       <button class="pz l" data-act="photo" data-id="${p.id}:-1" aria-label="Previous photo"></button>
       <button class="pz r" data-act="photo" data-id="${p.id}:1" aria-label="Next photo"></button>
       <span class="pill tl"><i class="ti ti-rosette-discount-check"></i>Photo verified</span>
       <button class="pill tr" data-act="go" data-id="safety:${p.id}" aria-label="Report or block ${p.n}"><i class="ti ti-dots"></i></button>
       <span class="play"></span>
+      ${connected?'':`<span class="stamp yes" id="st-yes">${reached?'reach back':'reach out'}</span><span class="stamp no" id="st-no">${reached?'not now':'pass'}</span>`}
       <div class="over"><div><div class="nm">${p.n}, ${p.a}</div><div>${esc(p.job)}, ${visiting(p)?'visiting from '+p.city:S.travel.on?p.city:p.d+(p.d===1?' mile away':' miles away')}</div>${visiting(p)?`<div><span class="pill"><i class="ti ti-plane"></i>Here ${span(p.visit)}</span></div>`:''}</div>
         <div class="hstack"><span class="pill">Fit: ${s.band.label}</span><button class="pill" data-act="intro"><i class="ti ti-player-play"></i><span id="introL">Watch intro</span></button></div>
         ${acts}</div></div>
-    ${reached&&p.msg?`<div class="note" style="color:var(--text)"><i class="ti ti-hand-stop" style="color:var(--accent)"></i><span>“${esc(p.msg)}”</span></div>`:''}
+    ${reached&&p.msg?`<div class="note" style="color:var(--text)">${ic('reach',22,'var(--warm)')}<span>“${esc(p.msg)}”</span></div>`:''}
     ${aboutCard(p.n, p.bio)}
     <div class="hstack">${basics(p)}</div>
+    ${sharesPortrait(p)?connectCard(p.n, profAns(p)):''}
     ${promptCard(...p.pr[0])}
     <div class="card" style="display:flex;flex-direction:column;gap:14px">
       <div><div class="between" style="margin-bottom:10px"><span class="small muted">How your answers fit together</span><b style="color:var(--accent)">${s.band.label}</b></div>
@@ -1074,7 +1319,7 @@ function profile(p, reached, connected){
     ${galleryBlock(p)}
     <div class="hstack">${p.soc.map(k=>`<span class="pill"><i class="ti ti-brand-${k}"></i>${SOC[k]}</span>`).join('')}</div>
     ${acts}
-    <div style="height:52px" aria-hidden="true"></div>`;
+    <div style="height:52px" aria-hidden="true"></div>${connected?'':'</div>'}`;
 }
 
 function render(){
@@ -1089,21 +1334,29 @@ function render(){
   if(bk) bk.parentElement.remove();
   const h = scr.firstElementChild && scr.firstElementChild.tagName==='H2' ? scr.firstElementChild : null;
   if(h) h.remove();
-  tb.innerHTML = `<span class="hstack" style="flex-wrap:nowrap;min-width:0${!bk&&!h&&name!=='about'?';cursor:pointer" data-act="go" data-id="about" role="link" aria-label="Reach for someone real':''}">${bk?bk.outerHTML:''}${logo(30)}${h?`<h2 class="tb-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.innerHTML}</h2>`:`<span class="wordmark">${esc(S.name)}</span>`}</span>` +
+  const active = {view:'likes',chat:'chats',person:'chats',trip:'travel',match:'discover',prefs:'discover',safety:'discover',report:'discover',reach:'discover',preview:'me',answers:'me',settings:'me',delete:'me',about:'me',portrait:'me'}[name]||name;
+  const cx = active==='chats'; tb.classList.toggle('cx', cx);
+  tb.innerHTML = `<span class="hstack" style="flex-wrap:nowrap;min-width:0${!bk&&!h&&name!=='about'?';cursor:pointer" data-act="go" data-id="about" role="link" aria-label="Reach for someone real':''}">${bk?bk.outerHTML:''}${logo(30, cx?'var(--warm)':'')}${h?`<h2 class="tb-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.innerHTML}</h2>`:`<span class="wordmark">${esc(S.name)}</span>`}</span>` +
     (name==='discover' ? `<span class="hstack" style="flex-wrap:nowrap"><button class="pill ${S.travel.on?'acc':''}" style="border:0;cursor:pointer" data-act="go" data-id="travel" aria-label="Travel mode, currently ${here()}"><i class="ti ti-${S.travel.on?'plane':'map-pin'}"></i>${here()}</button><button class="btn sm icon" data-act="go" data-id="prefs" aria-label="Preferences"><i class="ti ti-adjustments-horizontal"></i></button></span>`
-     : `<span class="hstack" style="flex-wrap:nowrap">${S.travel.on?`<span class="pill acc"><i class="ti ti-plane"></i>${S.travel.city}</span>`:''}${name==='about'||name==='match'?'':`<button class="pill acc" style="border:0;cursor:pointer" data-act="go" data-id="about" aria-label="Reach for someone real: our ${PROMISES.length} promises"><i class="ti ti-sparkles"></i>${PROMISES.length} promises</button>`}</span>`);
-  const tabs = [['discover','cards','Discover'],['likes','hand-stop','For you'],['chats','heart-handshake','Connections'],['travel','plane','Travel'],['me','user','You']];
-  const active = {view:'likes',chat:'chats',person:'chats',trip:'travel',match:'discover',prefs:'discover',safety:'discover',report:'discover',reach:'discover',preview:'me',answers:'me',settings:'me',delete:'me',about:'me'}[name]||name;
+     : `<span class="hstack" style="flex-wrap:nowrap">${S.travel.on?`<span class="pill acc"><i class="ti ti-plane"></i>${S.travel.city}</span>`:''}${name==='about'||name==='match'||name==='portrait'?'':`<button class="pill acc" style="border:0;cursor:pointer" data-act="go" data-id="about" aria-label="Reach for someone real: our ${PROMISES.length} promises"><i class="ti ti-sparkles"></i>${PROMISES.length} promises</button>`}</span>`);
+  const tabs = [['discover','discover','Discover'],['likes','reach','For you'],['chats','connections','Connections'],['travel','travel','Travel'],['me','you','You']];
   const n = likesYou().length;
-  $('#tabbar').style.display = setupDone() && (gated.includes(name) || name==='about') && name!=='match' ? 'flex' : 'none';
-  $('#tabbar').innerHTML = tabs.map(([r,i,l])=>`<button class="${active===r?'on':''}" data-act="go" data-id="${r}"><i class="ti ti-${i}"></i>${l}${r==='likes'&&n?`<span class="dot">${n}</span>`:''}</button>`).join('');
+  $('#tabbar').style.display = setupDone() && (gated.includes(name) || name==='about' || name==='portrait') && name!=='match' ? 'flex' : 'none';
+  // Only redraw the tab bar when it changes, so the active tab's little pop plays once.
+  const tabHtml = tabs.map(([r,i,l])=>`<button class="${active===r?'on':''}${r==='chats'?' cxt':''}" data-act="go" data-id="${r}">${ic(i,24)}${l}${r==='likes'&&n?`<span class="dot">${n}</span>`:''}</button>`).join('');
+  if(render.tabs !== tabHtml){ $('#tabbar').innerHTML = tabHtml; render.tabs = tabHtml; }
   if(VIEW.pid){ VIEW.pid = null; renderViewer(); }
+  // The first-time drag hint takes the place of Eve's hint, so the two don't overlap.
+  if(name==='discover' && !S.hinted) EVE.nudged.add('discover');
   renderEve();
+  hydrate(scr);
+  // First time on Discover: the card rocks once, to show it can be dragged.
+  if(name==='discover' && !S.hinted && $('#card')){ S.hinted = true; save(); $('#card').classList.add('hint'); setTimeout(()=>toast('Drag left to pass, right to reach out'), 900); }
 }
 
 const A = {
-  go: id => go(id),
-  gal: id => { const [pid, i] = id.split(':'); VIEW.pid = pid; VIEW.i = Number(i); renderViewer(); },
+  go: (id, el) => go(id, null, /^(person|view):/.test(id) && el ? (el.classList.contains('av') ? el : el.querySelector('.av')) : null),
+  gal: id => { const [pid, i] = id.split(':'); VIEW.pid = pid; VIEW.i = Number(i); VIEW.anim = true; renderViewer(); },
   galnav: id => { const n = galleryOf(byId(VIEW.pid)).length; VIEW.i = Math.max(0, Math.min(n-1, VIEW.i + Number(id))); renderViewer(); },
   galclose: () => { VIEW.pid = null; renderViewer(); },
   eveopen: () => eveOpenWith(),
@@ -1123,44 +1376,62 @@ const A = {
     if(k === (PHI[pid]||0)) return; PHI[pid] = k;
     const ph = $('#photo'); let img = $('#pimg');
     if(!img){ img = document.createElement('img'); img.id = 'pimg'; img.onerror = () => img.remove(); ph.insertBefore(img, ph.querySelector('.segs')); }
-    img.src = pics[k]; img.alt = `Photo ${k+1} of ${pics.length} of ${byId(pid).n}`;
+    img.classList.remove('in','now'); img.src = pics[k]; img.alt = `Photo ${k+1} of ${pics.length} of ${byId(pid).n}`;
     ph.querySelectorAll('.segs i').forEach((el, i) => el.classList.toggle('on', i === k)); },
   hback: () => { if(history.state && history.length>1) history.back(); else go(setupDone()?'me':'welcome'); },
   skip: () => demoStart('w', ALLG),
   dg: id => { S.dg=id; stay(); },
   di: id => { const a=S.di, i=a.indexOf(id); if(i<0) a.push(id); else a.splice(i,1); stay(); },
   startdemo: () => { const e = !S.dg ? 'Choose how you identify.' : !S.di.length ? 'Choose who you want to see.' : ''; if(e){ $('#d-err').textContent=e; return; } demoStart(S.dg, S.di); },
-  pay: () => { S.paid=true; toast('Payment complete'); go('setup'); },
-  verify: () => { $('#vbtn').disabled=true; $('#vbtn').textContent='Checking…'; setTimeout(()=>{ S.verified=true; toast('Photos verified'); go('setup'); },1200); },
+  pay: (id, el) => { el.disabled=true; el.innerHTML=lean(22,'load')+' Processing…'; setTimeout(()=>{ S.paid=true; buzz(10); toast('Payment complete'); go('setup'); },900); },
+  scanid: (id, el) => { const dob = $('#v-dob').value, age = dob ? ageFrom(dob) : NaN;
+    const e = !dob || isNaN(age) || age > 120 ? 'Enter the date of birth shown on the ID.' : age < 18 ? `You must be 18 or older to use ${S.name}.` : '';
+    if(e){ $('#v-err').textContent = e; return; }
+    el.disabled = true; el.innerHTML = lean(22,'load')+' Reading your ID…';
+    setTimeout(()=>{ S.dob = dob; S.idOk = true; buzz(8); stay(); }, 1200); },
+  verify: () => { $('#vbtn').disabled=true; $('#vbtn').innerHTML=lean(22,'load')+' Matching your selfie…'; setTimeout(()=>{ S.verified=true; S.me.age=String(ageFrom(S.dob)); buzz(10); toast('Verified. Age confirmed as '+S.me.age); go('setup'); },1300); },
   record: () => { const b=$('#rbtn'); b.disabled=true; let t=0; $('#vf').insertAdjacentHTML('beforeend','<span class="rec" id="rec">0:00</span>'); $('#vfl').textContent='Recording, no filters'; b.textContent='Recording…';
     const iv=setInterval(()=>{ t++; const r=$('#rec'); if(!r){clearInterval(iv);return;} r.textContent='0:0'+t; if(t>=4){ clearInterval(iv); S.video=true; toast('Intro saved'); go('setup'); } },700); },
-  answer: id => { S.answers[ITEMS[S.q].id]=Number(id); if(S.q<ITEMS.length-1){ S.q++; go('quiz'); } else { S.q=0; toast('Questions complete'); go('setup'); } },
-  prevq: () => { S.q--; go('quiz'); },
-  redo: () => { S.q=0; go('quiz'); },
+  // The chosen answer shows for a beat, then the next question slides in. The last question of a chapter leads to Eve's reflection.
+  answer: (id, el) => { if(A.answer.busy) return; A.answer.busy = true; S.answers[ITEMS[S.q].id]=Number(id); save(); buzz(6);
+    el.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel', x===el));
+    setTimeout(()=>{ A.answer.busy = false; const ci = chOf(S.q), ch = CH[ci]; if(S.q === ch.start + ch.items.length - 1) go('chapter:'+ci,'fwd'); else { S.q++; go('quiz','fwd'); } }, 240); },
+  prevq: () => { S.q--; go('quiz','back'); },
+  // A retake turns sharing off until you've seen the new portrait and chosen again (spec 5.3).
+  redo: () => { S.q=0; S.sharePortrait=false; go('quiz'); },
+  resumeq: () => { if(quizDone()) return A.redo(); S.q = firstOpen(); go('quiz'); },
+  quizsave: () => { toast('Saved. Pick up where you left off.'); go(setupDone()?'me':'setup'); },
+  nextch: id => { const ci = Number(id); if(ci === CH.length-1){ buzz([10,50,16]); go('portrait','fwd'); } else { S.q = CH[ci+1].start; go('quiz','fwd'); } },
+  shareportrait: () => { S.sharePortrait = !S.sharePortrait; toast(S.sharePortrait?'Your style is on your profile':'Removed from your profile'); stay(); },
   intro: () => { const ph=$('#photo'); if(ph.classList.contains('playing')) return; ph.classList.add('playing'); $('#introL').textContent='Playing intro (placeholder)'; setTimeout(()=>{ const x=$('#photo'); if(x){x.classList.remove('playing'); $('#introL').textContent='Watch intro';} },4100); },
-  pass: id => { S.seen.push(id); go(byId(id).likes?'likes':'discover'); },
+  pass: id => { S.seen.push(id); buzz(8); if(byId(id).likes) go('likes'); else go('discover','card'); },
   rc: id => { S.rc=Number(id); const t=$('#reachMsg').value; stay(); const el=$('#reachMsg'); el.value=t; el.dispatchEvent(new Event('input',{bubbles:true})); },
   lt: id => { S.lt=id; stay(); },
   // Every reach needs words. Demo rule: people marked back:true, or who reached out first, reach back at once.
   sendreach: id => { const p=byId(id), el=$('#reachMsg'), msg=el.value.trim();
     if(msg.length<MIN_REACH){ $('#rc-err').textContent=`Write at least ${MIN_REACH} characters. You have ${msg.length}.`; el.focus(); return; }
     S.seen.push(id); S.rc=0;
-    if(p.likes||p.back){ const m=[]; if(p.likes) m.push({t:p.msg}); m.push({me:1,t:msg}); if(!p.likes) m.push({t:p.replies[0]}); S.matches[id]=m; go('match:'+id); }
+    if(p.likes||p.back){ buzz([14,70,26]); const m=[]; if(p.likes) m.push({t:p.msg}); m.push({me:1,t:msg}); if(!p.likes) m.push({t:p.replies[0]}); S.matches[id]=m; go('match:'+id); }
     else { S.sent.push({id,msg}); toast('Reach sent'); go('discover'); } },
-  view: id => go('view:'+id),
-  send: id => { const el=$('#chatMsg'), t=el.value.trim(); if(!t){ el.focus(); return; } const m=S.matches[id]; m.push({me:1,t}); go('chat:'+id);
-    const p=byId(id), k=m.filter(x=>!x.me&&x.t!==p.msg).length; if(p.replies[k]) setTimeout(()=>{ m.push({t:p.replies[k]}); save(); if(S.route==='chat:'+id) render(); },1000); },
+  view: (id, el) => go('view:'+id, null, el && el.querySelector('.av')),
+  // After you send, the other person "types" for a moment before their reply lands.
+  send: id => { const el=$('#chatMsg'), t=el.value.trim(); if(!t){ el.focus(); return; } const m=S.matches[id]; m.push({me:1,t}); buzz(8);
+    const p=byId(id), k=m.filter(x=>!x.me&&x.t!==p.msg).length, bottom=()=>{ const sc=$('#screen'); sc.scrollTop=sc.scrollHeight; };
+    CHAT.pop=true; go('chat:'+id); CHAT.pop=false;
+    if(p.replies[k]) setTimeout(()=>{ if(S.route!=='chat:'+id){ m.push({t:p.replies[k]}); save(); return; }
+      CHAT.typing=id; render(); bottom();
+      setTimeout(()=>{ CHAT.typing=null; m.push({t:p.replies[k]}); save(); if(S.route==='chat:'+id){ CHAT.pop=true; render(); CHAT.pop=false; bottom(); buzz(6); } },1300); },500); },
   meg: id => { S.me.g=id; stay(); },
   megoal: id => { S.me.goal=id; stay(); },
-  mekids: id => { S.me.kids = S.me.kids===id ? '' : id; stay(); },
+  mekids: id => { S.me.kids=id; stay(); },
   addphoto: () => { $('#f-file').click(); },
   meorient: id => { S.me.orient = S.me.orient===id ? '' : id; stay(); },
   mestyle: id => { S.me.style=id; stay(); },
   meinto: id => { const a=S.me.into, i=a.indexOf(id); if(i<0) a.push(id); else if(a.length>1 || $('#f-name')) a.splice(i,1); else { toast('Choose at least one'); return; } stay(); },
   pstyle: id => { S.prefs.style=id; stay(); },
   delphoto: id => { S.me.photos.splice(Number(id),1); stay(); },
-  saveme: () => { const m=S.me, age=Number(m.age), was=setupDone();
-    const e = !m.name ? 'Enter your first name.' : !/^\d+$/.test(m.age) ? 'Enter your age as a number.' : age<18 ? 'You must be 18 or older to use '+S.name+'.' : !m.g ? 'Choose how you identify.' : !m.into.length ? "Choose who you're interested in." : !m.style ? 'Choose a relationship style.' : m.photos.length<2 ? 'Add at least 2 photos.' : !Object.keys(m.prompts).length ? 'Answer at least 1 prompt.' : !m.goal ? "Choose what you're looking for." : '';
+  saveme: () => { const m=S.me, was=setupDone();
+    const e = !m.name ? 'Enter your first name.' : !m.g ? 'Choose how you identify.' : !m.into.length ? "Choose who you're interested in." : !m.style ? 'Choose a relationship style.' : m.photos.length<2 ? 'Add at least 2 photos.' : m.bio.length<MIN_BIO ? `Write at least ${MIN_BIO} characters about yourself. You have ${m.bio.length}.` : Object.keys(m.prompts).length<PROMPTS.length ? `Answer all ${PROMPTS.length} prompts.` : !m.goal ? "Choose what you're looking for." : !m.kids ? 'Choose an answer about kids.' : '';
     if(e){ save(); const el=$('#f-err'); el.textContent=e; el.scrollIntoView({block:'center'}); return; }
     m.done=true; toast('Profile saved'); go(was?'me':'setup'); },
   pgoal: id => { S.prefs.goal=id; stay(); },
@@ -1193,7 +1464,29 @@ const A = {
   reset: () => { const keep={brand:S.brand,name:S.name,theme:S.theme}; S=Object.assign(fresh(),keep); go('welcome'); }
 };
 
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b&&!b.disabled){ stash(); A[b.dataset.act](b.dataset.id); } });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b&&!b.disabled){ stash(); A[b.dataset.act](b.dataset.id, b); } });
+// ----- Dragging a profile card: left to pass, right to open the reach composer. Up and down still scrolls. -----
+let DRAG = null, ATE = false;
+document.addEventListener('click', e => { if(ATE){ ATE = false; e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('pointerdown', e => { const card = e.target.closest('#card'); if(!card || e.button || DRAG) return;
+  DRAG = {card, id:card.dataset.id, x:e.clientX, y:e.clientY, dx:0, on:false, pid:e.pointerId, t:performance.now(), vx:0}; });
+document.addEventListener('pointermove', e => { const d = DRAG; if(!d || e.pointerId!==d.pid) return;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y, now = performance.now();
+  if(!d.on){ if(Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    d.on = true; d.card.classList.remove('hint'); d.card.classList.add('dragging'); d.card.style.transition = 'none'; try{ d.card.setPointerCapture(d.pid); }catch(err){} }
+  d.vx = (dx - d.dx) / Math.max(1, now - d.t); d.t = now; d.dx = dx;
+  d.card.style.transform = `translate(${dx}px,${dy * 0.12}px) rotate(${dx / 20}deg)`;
+  const k = Math.min(1, Math.abs(dx) / 90), yes = $('#st-yes'), no = $('#st-no');
+  if(yes) yes.style.opacity = dx > 0 ? k : 0; if(no) no.style.opacity = dx < 0 ? k : 0; });
+function dragEnd(e, cancelled){ const d = DRAG; if(!d || (e && e.pointerId!==d.pid)) return; DRAG = null; if(!d.on) return;
+  ATE = true; setTimeout(() => ATE = false, 60);
+  const c = d.card, out = !cancelled && (Math.abs(d.dx) > 110 || (Math.abs(d.vx) > 0.5 && Math.abs(d.dx) > 40)), right = d.dx > 0;
+  c.classList.remove('dragging');
+  if(!out){ c.style.transition = 'transform .5s var(--spring)'; c.style.transform = ''; ['#st-yes','#st-no'].forEach(q => { const x = $(q); if(x){ x.style.transition = 'opacity .2s'; x.style.opacity = 0; } }); return; }
+  c.style.transition = 'transform .24s ease-in, opacity .24s ease-in'; c.style.transform = `translate(${right?130:-130}%,20px) rotate(${right?18:-18}deg)`; c.style.opacity = 0;
+  setTimeout(() => { if(right){ buzz(10); go('reach:'+d.id); } else A.pass(d.id); }, 210); }
+document.addEventListener('pointerup', e => dragEnd(e));
+document.addEventListener('pointercancel', e => dragEnd(e, true));
 // Photo picker: shrink the chosen image and keep it in this browser only.
 document.addEventListener('change',e=>{ const t=e.target; if(t.id!=='f-file' || !t.files[0]) return;
   const img = new Image(), url = URL.createObjectURL(t.files[0]);
@@ -1203,6 +1496,7 @@ document.addEventListener('change',e=>{ const t=e.target; if(t.id!=='f-file' || 
   img.onerror = () => { URL.revokeObjectURL(url); toast("Couldn't read that image"); };
   img.src = url; });
 document.addEventListener('input',e=>{ const f=S.prefs, t=e.target;
+  if(t.id==='f-bio'){ $('#bio-count').textContent = bioCount(t.value); return; }
   if(t.id==='t-search'){ $('#t-list').innerHTML = cityList(t.value); return; }
   if(t.id==='reachMsg'){ const n=t.value.trim().length; $('#rc-count').textContent = n<MIN_REACH ? `At least ${MIN_REACH} characters. ${n} so far.` : 'Good to send.'; $('#rc-err').textContent=''; return; }
   if(t.id==='r-min'){ f.ageMin=Number(t.value); if(f.ageMax<f.ageMin){ f.ageMax=f.ageMin; $('#r-max').value=f.ageMax; } }

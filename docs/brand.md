@@ -15,6 +15,17 @@ The rules the prototype follows. Change a rule here first, then in `prototype.ht
 - Two rounded bars leaning toward each other, on a teal rounded square.
 - Source geometry and all icon files come from `tools/make_icons.py`.
 
+## The leaning lines
+
+The two lines from the logo are the brand's motif, and they appear without the teal square in four places:
+
+- **Loader**: the lines trade places while something is being checked or saved.
+- **Empty states**: a large, pale pair with a small icon badge.
+- **Match meter**: the marker is a white dot holding the two lines.
+- **Icons**: the "reach" icon, on reach buttons and the For you tab.
+
+Eve is the only version that is teal, large, and always moving. The other uses stay quiet so they aren't mistaken for her.
+
 ## Eve
 
 - Eve is Reach's AI guide. Her avatar is the logo's two leaning lines on their own, with no background shape and no outline, so they can move.
@@ -32,6 +43,11 @@ The rules the prototype follows. Change a rule here first, then in `prototype.ht
 | `--sunken` | `#F4F2EE` | `#232120` | Fields, quiet cards |
 | `--text` | `#161514` | `#F3F1EC` | Body text |
 | `--muted` | `#6B6862` | `#A29E96` | Supporting text |
+| `--warm` | `#C24E30` | `#F4A07F` | Moments of connection only: the "you reached each other" screen, the count of people reaching for you, a reach someone sent you, the "How they connect" card, and Connections |
+
+Teal is for actions and navigation. Warm is for the moments when two people connect. Don't use warm for buttons, links, or errors.
+
+Connections is always warm: the word wherever it appears on a light or dark background, the Connections tab, and the logo and page header on the Connections tab's screens.
 
 ## Typography
 
@@ -69,7 +85,16 @@ Text fields are 16px, because iPhone Safari zooms the page on anything smaller.
 
 - Headings use a line height of 1.2 and letter spacing of -0.01em. Body text uses a line height of 1.45.
 - Sentence case everywhere except the lowercase page headers and wordmark above.
-- Icons are not type. They use the Tabler outline set at 18 to 28px, and 40px in empty states.
+- Icons are not type. The five tab icons, the reach icon, and the pass icon are Reach's own, drawn with rounded ends like the logo. Everything else uses the Tabler outline set at 18 to 28px until it is redrawn to match.
+
+## Motion
+
+- Going deeper slides in from the right, going back slides in from the left, switching tabs rises gently, and the next person in Discover scales up into place.
+- A profile card follows the finger: left to pass, right to open the reach composer. Letting go early springs it back. The buttons always do the same things, so nobody has to drag.
+- The connection moment is the one big animation: the two lines lean together, two rings spread out, and the photos slide in.
+- Buttons shrink slightly when pressed. Photos fade in over a moving placeholder. Chat shows a typing indicator before a reply.
+- Standard timings: 0.14s for presses, 0.3s for screens, and one easing curve for movement plus one springy curve for arrivals (`--ease`, `--spring`).
+- All motion stops for people who have asked their device to reduce motion.
 
 ## Before launch
 

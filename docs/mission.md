@@ -79,7 +79,7 @@ Feature: the word-only match meter.
 - **Every reach gets seen.** Everyone who reaches out to you appears under Reaching for you, which is always free to see.
 - **Every reach comes with words.** Nobody can reach out to you without writing a message of at least 10 characters.
 - **No numbers on people.** The match meter uses words. It will never give you or anyone else a percentage.
-- **Your answers stay yours.** Other people never see your individual answers to the relationship questions. You can retake them or delete them.
+- **Your answers stay yours.** Other people never see your individual answers to the relationship questions. If you choose to, you can show a short summary of your style on your profile. It's off unless you turn it on. You can retake or delete your answers.
 - **The meter doesn't decide who you see.** Today, the match meter is shown to you and that's all. It doesn't hide or rank anyone. If that ever changes, we'll tell you first.
 - **We'll check our own work.** We're studying whether the questions and meter actually help people connect, and we'll report honestly on what we find.
 
@@ -159,6 +159,6 @@ All of these were checked against PubMed, the publisher, or the DOI resolver on 
 - Reaching for you is always free to see, with nobody hidden, blurred or held back.
 - The match meter never shows a number (spec Section 5).
 - The score is not used to rank, hide or filter profiles (spec Section 9). If this changes, users must be told first, as promised above.
-- Raw quiz answers are never shown to other users, and users can retake or delete them (spec Section 9).
+- Raw quiz answers are never shown to other users, and users can retake or delete them (spec Section 9). A user can choose to show a short summary of their style on their profile; it is off by default (spec Section 5.3).
 
 **Deliberately left out.** The popular "86% versus 33%" turning-toward statistic and the "83% / 90%+ divorce prediction" figures. I could not verify the first against a primary source, and the second is the kind of after-the-fact accuracy figure Heyman and Slep (2001) cautioned against. Neither belongs in marketing.

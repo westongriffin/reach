@@ -531,6 +531,50 @@ Use the construct names from the Section 2 table. "Worth talking about" should l
 
 **`steadiness` is never shown to the other person**, as a word or otherwise. It counts toward the overall only. Reason: it is close to mental-health information (Section 9).
 
+### 5.3 Chapter reflections and the "how you connect" portrait
+
+Added 2026-12-01. The quiz is shown as 8 chapters, one per construct, in `CONSTRUCTS` order. After each chapter the in-app guide (labelled an AI) shows one pre-written line about the person's own answers. At the end the person gets a portrait: one short phrase per construct. This is a display feature only. It does not change `scorePair`, and nothing here is validated (grade: **speculative**; cut-points provisional until the pilot).
+
+**D1. Level bucket.** Uses the person's own construct level from rule S3 (for `shared_meaning`, the mean of the person's four item scores).
+```
+bucket(level):
+  if level === null or not a finite number: return null   // show no line and no phrase
+  if level + EPS >= 0.7: return "high"
+  if level + EPS >= 0.4: return "mid"
+  return "low"
+```
+The words "low", "mid" and "high" and the level itself are never shown to anyone, including the person.
+
+**D2. Style constructs have no better end.** For `conflict_style`, `meta_emotion` and `shared_meaning`, low and high are two ends of a style. Copy for all three levels must be neutral and must not describe one end using a negative word for the other (for example "dwelling", "dodging").
+
+**D3. `shared_meaning` mid is a mix, not a middle.** Rule S5 scores this construct item by item because averaging hides people who want a lot of one thing and little of another. The portrait does average, so the mid copy must say "a mix", never "a medium amount of everything".
+
+**D4. Skill constructs are described, not graded.** Copy for `startup`, `repair`, `turning_toward`, `influence` and `steadiness` describes what the person reported, at construct level, without naming a specific answer, and never uses diagnostic or clinical words, "should", "red flag", "score", "low" or "weak". Low-level lines pair the description with a normalizing or practical remark. Low `influence` and low `repair` lines must not tell the person to give way or to reconnect (Section 9, people recovering from abusive relationships).
+
+**D5. No prediction language.** Lines say "You told me" or "Your answers", and never say what the answers mean for a future relationship. Section 1.3 word rules apply.
+
+**D6. Required caption on every reflection:** "Based only on your answers in this chapter. A reflection, not an assessment. Only you see this."
+
+**D7. Who sees what.**
+
+| construct | reflection and portrait phrase, to the person | portrait phrase on the public profile |
+|---|---|---|
+| `conflict_style`, `meta_emotion`, `shared_meaning` | yes | only if the person turns sharing on; any level |
+| `startup`, `repair`, `turning_toward`, `influence` | yes, labelled private | never, at any level |
+| `steadiness` | yes, labelled private | never, at any level |
+
+Reasons the four skill constructs stay private even at "high": a public "high" works as a badge, its absence then reveals "not high", and a visible reward for skill answers encourages people to inflate the same answers that feed the match meter (Section 3.2).
+
+**D8. Sharing rules.**
+- Off by default. One explicit action turns it on; it can be turned off at any time and the phrases disappear at once.
+- A profile with sharing off shows no portrait section and no placeholder, so not sharing is not visible.
+- After a retake, sharing goes back to off until the person has seen the new portrait and turned it on again. Deleting answers removes the portrait.
+- Public phrases are never used to search, filter, sort, rank or hide profiles (Section 9).
+- Public caption under the phrases: "Based on [name]'s own answers, shared by choice. A style, not a score."
+- Individual answers are never shown (Section 9, Data). `docs/mission.md` promise 6 was reworded to mention the opt-in summary (founder decision, 2026-12-01).
+
+**D9. Pilot check.** Because people can go back and change answers after seeing a reflection, log answer changes made after a reflection is shown, per construct, and report them with the gaming checks in Section 8.1.
+
 ---
 
 ## 6. Invariants
